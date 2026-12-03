@@ -1,28 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import ProjectGrid from '@/components/marketing/ProjectGrid';
+import Pillars from '@/components/marketing/Pillars';
 
 export const metadata: Metadata = {
   title: 'Web design, siti e identità visiva',
 };
-
-const pillars = [
-  {
-    number: '01',
-    title: 'Prima le persone',
-    text: <>Ascolto ciò che ti serve e progetto esperienze <strong>accessibili, intuitive e vicine alle persone</strong>.</>,
-  },
-  {
-    number: '02',
-    title: 'Bellezza con un perché',
-    text: <>Ogni scelta visiva ha un obiettivo: <strong>raccontare il tuo valore</strong> e rendere il messaggio riconoscibile.</>,
-  },
-  {
-    number: '03',
-    title: 'Soluzioni che durano',
-    text: <>Un progetto <strong>curato, veloce e facile da gestire</strong>, costruito per crescere insieme alla tua attività.</>,
-  },
-];
 
 export default function Home() {
   return (
@@ -66,15 +49,7 @@ export default function Home() {
               <strong>Strategia, design e tecnologia lavorano insieme.</strong> Il risultato deve avere senso per la tua attività e per le persone che vuoi raggiungere.
             </p>
           </div>
-          <div className="pillars">
-            {pillars.map((pillar) => (
-              <article className="pillar" key={pillar.number}>
-                <span className="pillar__number">{pillar.number}</span>
-                <h3>{pillar.title}</h3>
-                <p>{pillar.text}</p>
-              </article>
-            ))}
-          </div>
+          <Pillars />
         </div>
       </section>
 
