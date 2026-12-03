@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import ProjectGrid from '@/components/marketing/ProjectGrid';
 import Pillars from '@/components/marketing/Pillars';
@@ -30,10 +31,15 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="hero-art" aria-label="Composizione astratta in verde e terracotta" role="img">
-            <span className="hero-art__sun" />
-            <span className="hero-art__shape" />
-            <span className="hero-art__note">Design con intenzione</span>
+          <div className="hero-art">
+            <Image
+              alt="Logo Maria Teresa — Web Graphic Design, Umanesimo Digitale"
+              className="hero-art__logo"
+              fill
+              priority
+              sizes="(min-width: 900px) 40vw, (min-width: 700px) 38vw, 100vw"
+              src="/maria-teresa-rogani-logo.png"
+            />
           </div>
         </div>
       </section>
