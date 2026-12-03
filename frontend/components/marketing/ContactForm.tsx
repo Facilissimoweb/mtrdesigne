@@ -36,14 +36,14 @@ export default function ContactForm() {
         <textarea id="contact-message" name="message" required rows={5} />
       </div>
       <p className="form-note">
-        Il modulo è pronto per essere collegato a EmailJS o Supabase. Al momento non invia né archivia i dati.
+        Il modulo è pronto per essere collegato a EmailJS o Supabase. <strong>Al momento non invia né archivia i dati.</strong>
       </p>
       <button className="button-link" type="submit">
         Verifica il messaggio <span aria-hidden="true">↗</span>
       </button>
       {showNotice && (
         <p aria-live="polite" className="form-status" role="status">
-          I campi sono compilati correttamente, ma il modulo non è ancora collegato a un servizio di invio. Nessun dato è stato trasmesso.
+          I campi sono compilati correttamente, ma il modulo non è ancora collegato a un servizio di invio. <strong>Nessun dato è stato trasmesso.</strong>
         </p>
       )}
     </form>

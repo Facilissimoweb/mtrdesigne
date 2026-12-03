@@ -12,7 +12,7 @@ export default function AboutPage() {
         <span className="eyebrow">Chi sono & Metodo</span>
         <h1 className="display-title">Progetto il digitale con <em>sguardo umano.</em></h1>
         <p className="page-intro__copy">
-          Credo in una tecnologia che avvicina, semplifica e lascia spazio alle persone. Per questo unisco sensibilità visiva e pensiero progettuale.
+          Credo in una tecnologia che <strong>avvicina, semplifica e lascia spazio alle persone</strong>. Per questo unisco sensibilità visiva e pensiero progettuale.
         </p>
       </section>
 
@@ -21,10 +21,10 @@ export default function AboutPage() {
         <div className="about-copy">
           <h2>Piacere, sono Teresa.</h2>
           <p>
-            Mi occupo di comunicazione visiva e progetti digitali, accompagnando ogni realtà a trovare il proprio modo di stare online. Mi interessa capire cosa rende speciale un progetto, prima ancora di decidere come farlo apparire.
+            Mi occupo di comunicazione visiva e progetti digitali, accompagnando ogni realtà a trovare il proprio modo di stare online. <strong>Mi interessa capire cosa rende speciale un progetto</strong>, prima ancora di decidere come farlo apparire.
           </p>
           <p>
-            Il mio percorso parte dalla Grafica Pubblicitaria e prosegue con la Laurea in Tecniche della Comunicazione Visiva all’Accademia di Belle Arti di Macerata. Formazione e curiosità mi aiutano a tenere insieme contenuto, forma e tecnologia.
+            Il mio percorso parte dalla Grafica Pubblicitaria e prosegue con la Laurea in Tecniche della Comunicazione Visiva all’Accademia di Belle Arti di Macerata. <strong>Formazione e curiosità mi aiutano a tenere insieme contenuto, forma e tecnologia.</strong>
           </p>
           <div className="education-card">
             <strong>Formazione visiva, sguardo aperto</strong>
@@ -39,7 +39,7 @@ export default function AboutPage() {
             <span className="eyebrow">Umanesimo digitale</span>
             <h2>La tecnologia ha valore quando migliora la vita di chi la usa.</h2>
             <p>
-              Per me significa progettare strumenti accessibili, rispettosi del tempo e delle esigenze delle persone. Un sito non deve solo essere bello: deve farsi capire, funzionare bene su mobile e aiutare a raggiungere un obiettivo.
+              Per me significa progettare <strong>strumenti accessibili, rispettosi del tempo e delle esigenze delle persone</strong>. Un sito non deve solo essere bello: deve farsi capire, funzionare bene su mobile e aiutare a raggiungere un obiettivo.
             </p>
             <Link className="text-link" href="/servizi">
               Scopri come posso aiutarti <span aria-hidden="true">↗</span>
@@ -48,15 +48,15 @@ export default function AboutPage() {
           <div className="method-steps">
             <article className="method-step">
               <span>01</span>
-              <div><h3>Ascolto e direzione</h3><p>Definiamo insieme obiettivi, persone e priorità prima di passare alle soluzioni.</p></div>
+              <div><h3>Ascolto e direzione</h3><p>Definiamo insieme <strong>obiettivi, persone e priorità</strong> prima di passare alle soluzioni.</p></div>
             </article>
             <article className="method-step">
               <span>02</span>
-              <div><h3>Progetto e costruisco</h3><p>Do forma a un’esperienza chiara, curata e coerente con la tua identità.</p></div>
+              <div><h3>Progetto e costruisco</h3><p>Do forma a un’esperienza <strong>chiara, curata e coerente</strong> con la tua identità.</p></div>
             </article>
             <article className="method-step">
               <span>03</span>
-              <div><h3>Verifico e accompagno</h3><p>Controllo il progetto su schermi diversi e ti aiuto a gestirlo con serenità.</p></div>
+              <div><h3>Verifico e accompagno</h3><p>Controllo il progetto su schermi diversi e ti aiuto a <strong>gestirlo con serenità</strong>.</p></div>
             </article>
           </div>
         </div>

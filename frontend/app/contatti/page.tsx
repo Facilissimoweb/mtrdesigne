@@ -12,14 +12,14 @@ export default function ContactPage() {
         <span className="eyebrow">Contatti</span>
         <h1 className="display-title">Il prossimo progetto potrebbe <em>iniziare qui.</em></h1>
         <p className="page-intro__copy">
-          Hai un’idea, una domanda o vuoi capire da dove partire? Raccontamela: ogni buon progetto comincia con un confronto.
+          Hai un’idea, una domanda o vuoi capire da dove partire? <strong>Raccontamela: ogni buon progetto comincia con un confronto.</strong>
         </p>
       </section>
       <section className="shell contact-layout">
         <aside className="contact-details">
           <h2>Una prima chiacchierata, senza impegno.</h2>
           <p>
-            Conosciamoci e mettiamo a fuoco quello che ti serve. Ti aiuterò a individuare i prossimi passi, con chiarezza e senza fretta.
+            Conosciamoci e <strong>mettiamo a fuoco quello che ti serve</strong>. Ti aiuterò a individuare i prossimi passi, con chiarezza e senza fretta.
           </p>
           <p className="contact-details__place">
             <strong>Macerata, Marche</strong><br />

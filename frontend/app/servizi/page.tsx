@@ -9,25 +9,25 @@ const services = [
   {
     number: '01',
     title: 'Consulenza strategica & UX/UI',
-    description: 'Mettiamo ordine nelle idee, definiamo le priorità e progettiamo percorsi digitali che siano intuitivi per le persone e utili per la tua attività.',
+    description: <>Mettiamo ordine nelle idee, definiamo le priorità e progettiamo percorsi digitali che siano <strong>intuitivi per le persone</strong> e utili per la tua attività.</>,
     tag: 'Direzione e progettazione',
   },
   {
     number: '02',
     title: 'Siti web & web app su misura',
-    description: 'Realizzo siti e applicazioni web responsive, veloci e accessibili. Ogni dettaglio, dai contenuti alla navigazione, lavora per raccontarti meglio.',
+    description: <>Realizzo siti e applicazioni web <strong>responsive, veloci e accessibili</strong>. Ogni dettaglio, dai contenuti alla navigazione, lavora per raccontarti meglio.</>,
     tag: 'Progetto personalizzato',
   },
   {
     number: '03',
     title: 'Formula “Sito Gestito”',
-    description: 'Una formula in abbonamento (WaaS) per avere il tuo sito online senza preoccuparti degli aspetti tecnici ricorrenti. La soluzione e le attività incluse si definiscono insieme.',
+    description: <>Una formula in abbonamento (WaaS) per avere il tuo sito online <strong>senza preoccuparti degli aspetti tecnici ricorrenti</strong>. La soluzione e le attività incluse si definiscono insieme.</>,
     tag: 'WaaS · Senza pensieri tecnici',
   },
   {
     number: '04',
     title: 'Identità visiva & grafica',
-    description: 'Costruiamo un linguaggio visivo coerente e riconoscibile: identità, materiali digitali e strumenti per comunicare con continuità.',
+    description: <>Costruiamo un <strong>linguaggio visivo coerente e riconoscibile</strong>: identità, materiali digitali e strumenti per comunicare con continuità.</>,
     tag: 'Identità e comunicazione',
   },
 ];
@@ -39,7 +39,7 @@ export default function ServicesPage() {
         <span className="eyebrow">Servizi & Formule</span>
         <h1 className="display-title">Le idee migliori meritano <em>la forma giusta.</em></h1>
         <p className="page-intro__copy">
-          Dalla prima intuizione alla presenza online completa, scegliamo insieme ciò che serve davvero al tuo progetto.
+          Dalla prima intuizione alla presenza online completa, <strong>scegliamo insieme ciò che serve davvero</strong> al tuo progetto.
         </p>
       </section>
 
@@ -59,7 +59,7 @@ export default function ServicesPage() {
       <section className="shell service-note">
         <h2>Una formula davvero su misura.</h2>
         <p>
-          Ogni attività ha tempi e necessità diversi. Per questo definisco insieme a te obiettivi, contenuti e modalità di collaborazione, con un percorso chiaro fin dall’inizio.
+          Ogni attività ha tempi e necessità diversi. Per questo definisco insieme a te <strong>obiettivi, contenuti e modalità di collaborazione</strong>, con un percorso chiaro fin dall’inizio.
         </p>
       </section>
 

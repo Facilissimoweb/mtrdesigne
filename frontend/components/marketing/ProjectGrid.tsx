@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
 const categories = ['Tutti', 'Web App', 'Siti Vetrina', 'Identità Visiva'] as const;
 type ProjectCategory = (typeof categories)[number];
@@ -8,43 +8,43 @@ type ProjectCategory = (typeof categories)[number];
 const projects: {
   name: string;
   category: Exclude<ProjectCategory, 'Tutti'>;
-  description: string;
+  description: ReactNode;
   artwork: string;
 }[] = [
   {
     name: 'Nido',
     category: 'Siti Vetrina',
-    description: 'Un luogo digitale caldo e accogliente',
+    description: <>Un luogo digitale <strong>caldo e accogliente</strong></>,
     artwork: 'nido',
   },
   {
     name: 'Lume',
     category: 'Web App',
-    description: 'Un’esperienza semplice, pensata per le persone',
+    description: <>Un’esperienza <strong>semplice, pensata per le persone</strong></>,
     artwork: 'lume',
   },
   {
     name: 'Terra Forma',
     category: 'Identità Visiva',
-    description: 'Un’identità ispirata alla materia naturale',
+    description: <>Un’identità <strong>ispirata alla materia naturale</strong></>,
     artwork: 'terra',
   },
   {
     name: 'Onda',
     category: 'Web App',
-    description: 'Contenuti e strumenti in un unico spazio',
+    description: <><strong>Contenuti e strumenti</strong> in un unico spazio</>,
     artwork: 'onda',
   },
   {
     name: 'Carta Viva',
     category: 'Identità Visiva',
-    description: 'Un sistema visivo essenziale e riconoscibile',
+    description: <>Un sistema visivo <strong>essenziale e riconoscibile</strong></>,
     artwork: 'carta',
   },
   {
     name: 'Studio Comune',
     category: 'Siti Vetrina',
-    description: 'Una presenza online chiara per uno studio creativo',
+    description: <>Una presenza online <strong>chiara per uno studio creativo</strong></>,
     artwork: 'studio',
   },
 ];
@@ -98,7 +98,7 @@ export default function ProjectGrid({
         ))}
       </div>
       <p className="concept-note">
-        I progetti mostrati sono concept dimostrativi, creati per illustrare direzione creativa e approccio.
+        I progetti mostrati sono <strong>concept dimostrativi</strong>, creati per illustrare direzione creativa e approccio.
       </p>
     </>
   );

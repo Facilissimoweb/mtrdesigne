@@ -10,17 +10,17 @@ const pillars = [
   {
     number: '01',
     title: 'Prima le persone',
-    text: 'Ascolto ciò che ti serve e progetto esperienze accessibili, intuitive e vicine a chi le userà.',
+    text: <>Ascolto ciò che ti serve e progetto esperienze <strong>accessibili, intuitive e vicine alle persone</strong>.</>,
   },
   {
     number: '02',
     title: 'Bellezza con un perché',
-    text: 'Ogni scelta visiva ha un obiettivo: raccontare il tuo valore e rendere il messaggio riconoscibile.',
+    text: <>Ogni scelta visiva ha un obiettivo: <strong>raccontare il tuo valore</strong> e rendere il messaggio riconoscibile.</>,
   },
   {
     number: '03',
     title: 'Soluzioni che durano',
-    text: 'Un progetto curato, veloce e facile da gestire, costruito per crescere insieme alla tua attività.',
+    text: <>Un progetto <strong>curato, veloce e facile da gestire</strong>, costruito per crescere insieme alla tua attività.</>,
   },
 ];
 
@@ -36,7 +36,7 @@ export default function Home() {
             </h1>
             <p className="hero__copy">
               Sono Teresa, web e graphic designer. Aiuto professioniste e piccole realtà a trasformare idee
-              in esperienze digitali chiare, belle da vivere e semplici da usare.
+              in <strong>esperienze digitali chiare, belle da vivere e semplici da usare</strong>.
             </p>
             <div className="hero__actions">
               <Link className="button-link" href="/contatti">
@@ -63,7 +63,7 @@ export default function Home() {
               <h2 className="section-title">Un buon progetto parte <em>dalle domande giuste.</em></h2>
             </div>
             <p className="section-heading__aside">
-              Strategia, design e tecnologia lavorano insieme. Il risultato deve avere senso per la tua attività e per le persone che vuoi raggiungere.
+              <strong>Strategia, design e tecnologia lavorano insieme.</strong> Il risultato deve avere senso per la tua attività e per le persone che vuoi raggiungere.
             </p>
           </div>
           <div className="pillars">
@@ -99,7 +99,7 @@ export default function Home() {
             <span className="eyebrow">Hai un’idea in mente?</span>
             <h2>Facciamole spazio, insieme.</h2>
             <p>
-              Partiamo da una chiacchierata senza impegno: mettiamo a fuoco le tue esigenze e capiamo quale strada può funzionare.
+              Partiamo da una chiacchierata senza impegno: <strong>mettiamo a fuoco le tue esigenze</strong> e capiamo quale strada può funzionare.
             </p>
             <Link className="button-link button-link--light" href="/contatti">
               Richiedi una consulenza <span aria-hidden="true">↗</span>
