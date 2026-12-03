@@ -1,0 +1,79 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: 'Servizi & Formule',
+};
+
+const services = [
+  {
+    number: '01',
+    title: 'Consulenza strategica & UX/UI',
+    description: 'Mettiamo ordine nelle idee, definiamo le priorità e progettiamo percorsi digitali che siano intuitivi per le persone e utili per la tua attività.',
+    tag: 'Direzione e progettazione',
+  },
+  {
+    number: '02',
+    title: 'Siti web & web app su misura',
+    description: 'Realizzo siti e applicazioni web responsive, veloci e accessibili. Ogni dettaglio, dai contenuti alla navigazione, lavora per raccontarti meglio.',
+    tag: 'Progetto personalizzato',
+  },
+  {
+    number: '03',
+    title: 'Formula “Sito Gestito”',
+    description: 'Una formula in abbonamento (WaaS) per avere il tuo sito online senza preoccuparti degli aspetti tecnici ricorrenti. La soluzione e le attività incluse si definiscono insieme.',
+    tag: 'WaaS · Senza pensieri tecnici',
+  },
+  {
+    number: '04',
+    title: 'Identità visiva & grafica',
+    description: 'Costruiamo un linguaggio visivo coerente e riconoscibile: identità, materiali digitali e strumenti per comunicare con continuità.',
+    tag: 'Identità e comunicazione',
+  },
+];
+
+export default function ServicesPage() {
+  return (
+    <>
+      <section className="shell page-intro">
+        <span className="eyebrow">Servizi & Formule</span>
+        <h1 className="display-title">Le idee migliori meritano <em>la forma giusta.</em></h1>
+        <p className="page-intro__copy">
+          Dalla prima intuizione alla presenza online completa, scegliamo insieme ciò che serve davvero al tuo progetto.
+        </p>
+      </section>
+
+      <section className="shell service-list" aria-label="Servizi disponibili">
+        {services.map((service) => (
+          <article className="service-card" key={service.number}>
+            <span className="service-card__number">{service.number}</span>
+            <div>
+              <h2>{service.title}</h2>
+              <p>{service.description}</p>
+            </div>
+            <span className="service-card__tag">{service.tag}</span>
+          </article>
+        ))}
+      </section>
+
+      <section className="shell service-note">
+        <h2>Una formula davvero su misura.</h2>
+        <p>
+          Ogni attività ha tempi e necessità diversi. Per questo definisco insieme a te obiettivi, contenuti e modalità di collaborazione, con un percorso chiaro fin dall’inizio.
+        </p>
+      </section>
+
+      <section className="shell section">
+        <div className="cta-panel">
+          <div className="cta-panel__content">
+            <span className="eyebrow">Da dove cominciamo?</span>
+            <h2>Raccontami cosa vuoi realizzare.</h2>
+            <Link className="button-link button-link--light" href="/contatti">
+              Parliamone <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -1,0 +1,23 @@
+import type { Metadata } from 'next';
+import ProjectGrid from '@/components/marketing/ProjectGrid';
+
+export const metadata: Metadata = {
+  title: 'Progetti',
+};
+
+export default function ProjectsPage() {
+  return (
+    <>
+      <section className="shell page-intro">
+        <span className="eyebrow">Portfolio · Casi studio</span>
+        <h1 className="display-title">Progetti pensati per <em>farsi ricordare.</em></h1>
+        <p className="page-intro__copy">
+          Una raccolta di direzioni creative tra esperienze digitali, siti vetrina e identità visive. Ogni progetto comincia dalle persone a cui si rivolge.
+        </p>
+      </section>
+      <section className="shell portfolio-section" aria-label="Portfolio filtrabile">
+        <ProjectGrid />
+      </section>
+    </>
+  );
+}

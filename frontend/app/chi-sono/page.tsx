@@ -1,0 +1,78 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: 'Chi sono & Metodo',
+};
+
+export default function AboutPage() {
+  return (
+    <>
+      <section className="shell page-intro">
+        <span className="eyebrow">Chi sono & Metodo</span>
+        <h1 className="display-title">Progetto il digitale con <em>sguardo umano.</em></h1>
+        <p className="page-intro__copy">
+          Credo in una tecnologia che avvicina, semplifica e lascia spazio alle persone. Per questo unisco sensibilità visiva e pensiero progettuale.
+        </p>
+      </section>
+
+      <section className="shell about-layout">
+        <div className="about-art" aria-hidden="true"><span className="about-art__sun" /></div>
+        <div className="about-copy">
+          <h2>Piacere, sono Teresa.</h2>
+          <p>
+            Mi occupo di comunicazione visiva e progetti digitali, accompagnando ogni realtà a trovare il proprio modo di stare online. Mi interessa capire cosa rende speciale un progetto, prima ancora di decidere come farlo apparire.
+          </p>
+          <p>
+            Il mio percorso parte dalla Grafica Pubblicitaria e prosegue con la Laurea in Tecniche della Comunicazione Visiva all’Accademia di Belle Arti di Macerata. Formazione e curiosità mi aiutano a tenere insieme contenuto, forma e tecnologia.
+          </p>
+          <div className="education-card">
+            <strong>Formazione visiva, sguardo aperto</strong>
+            <span>Grafica Pubblicitaria · Laurea in Tecniche della Comunicazione Visiva, Accademia di Belle Arti di Macerata</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="method-band">
+        <div className="shell method-layout">
+          <div className="method-copy">
+            <span className="eyebrow">Umanesimo digitale</span>
+            <h2>La tecnologia ha valore quando migliora la vita di chi la usa.</h2>
+            <p>
+              Per me significa progettare strumenti accessibili, rispettosi del tempo e delle esigenze delle persone. Un sito non deve solo essere bello: deve farsi capire, funzionare bene su mobile e aiutare a raggiungere un obiettivo.
+            </p>
+            <Link className="text-link" href="/servizi">
+              Scopri come posso aiutarti <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+          <div className="method-steps">
+            <article className="method-step">
+              <span>01</span>
+              <div><h3>Ascolto e direzione</h3><p>Definiamo insieme obiettivi, persone e priorità prima di passare alle soluzioni.</p></div>
+            </article>
+            <article className="method-step">
+              <span>02</span>
+              <div><h3>Progetto e costruisco</h3><p>Do forma a un’esperienza chiara, curata e coerente con la tua identità.</p></div>
+            </article>
+            <article className="method-step">
+              <span>03</span>
+              <div><h3>Verifico e accompagno</h3><p>Controllo il progetto su schermi diversi e ti aiuto a gestirlo con serenità.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="shell section">
+        <div className="cta-panel">
+          <div className="cta-panel__content">
+            <span className="eyebrow">Ogni progetto inizia da una conversazione</span>
+            <h2>Parliamo della tua idea.</h2>
+            <Link className="button-link button-link--light" href="/contatti">
+              Contattami <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
