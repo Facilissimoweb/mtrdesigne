@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 
 const categories = ['Tutti', 'Web App', 'Siti Vetrina', 'Identità Visiva'] as const;
 type ProjectCategory = (typeof categories)[number];
@@ -10,24 +10,28 @@ const projects: {
   category: Exclude<ProjectCategory, 'Tutti'>;
   description: ReactNode;
   artwork: string;
+  detail?: string;
 }[] = [
   {
     name: 'Nido',
     category: 'Siti Vetrina',
     description: <>Un luogo digitale <strong>caldo e accogliente</strong></>,
     artwork: 'nido',
+    detail: 'Pensato per studi, botteghe e piccole attività che vogliono presentarsi con chiarezza e autenticità. Struttura essenziale, gerarchia leggibile da smartphone, presentazione dei servizi senza fronzoli e percorsi diretti per farsi contattare, con una base semplice da aggiornare nel tempo.',
   },
   {
     name: 'Lume',
     category: 'Web App',
     description: <>Un’esperienza <strong>semplice, pensata per le persone</strong></>,
     artwork: 'lume',
+    detail: "Progettato per trasformare un flusso quotidiano o un servizio digitale in un percorso fluido e intuitivo, riducendo passaggi inutili e confusione visiva. Interfaccia chiara, ritmi calmi, leggibilità immediata su mobile e un'architettura pensata per crescere gradualmente insieme all'attività.",
   },
   {
     name: 'Terra Forma',
     category: 'Identità Visiva',
     description: <>Un’identità <strong>ispirata alla materia naturale</strong></>,
     artwork: 'terra',
+    detail: "Costruito attorno a palette materiche, tipografia espressiva e spaziature equilibrate per dare al progetto una voce riconoscibile e coerente su ogni punto di contatto. Ogni scelta visiva ha un ruolo preciso: valorizzare il messaggio, trasmettere solidità e restare chiara e gestibile anche nell'uso quotidiano.",
   },
   {
     name: 'Onda',
@@ -59,9 +63,55 @@ export default function ProjectGrid({
   showFilters = true,
 }: ProjectGridProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('Tutti');
+  const [activeProject, setActiveProject] = useState<(typeof projects)[number] | null>(null);
+  const openerRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const visibleProjects = projects
     .filter((project) => activeCategory === 'Tutti' || project.category === activeCategory)
     .slice(0, limit);
+
+  const closeDialog = useCallback(() => {
+    setActiveProject(null);
+    requestAnimationFrame(() => openerRef.current?.focus());
+  }, []);
+
+  useEffect(() => {
+    if (!activeProject) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeDialog();
+        return;
+      }
+
+      if (event.key !== 'Tab' || !dialogRef.current) return;
+      const focusableElements = dialogRef.current.querySelectorAll<HTMLElement>(
+        'button:not([disabled])',
+      );
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement?.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement?.focus();
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activeProject, closeDialog]);
 
   return (
     <>
@@ -94,12 +144,53 @@ export default function ProjectGrid({
               </div>
               <span aria-hidden="true" className="project-card__arrow">↗</span>
             </div>
+            {project.detail && (
+              <button
+                aria-label={`Leggi l'approfondimento: ${project.name}`}
+                className="project-card__trigger"
+                onClick={(event) => {
+                  openerRef.current = event.currentTarget;
+                  setActiveProject(project);
+                }}
+                type="button"
+              />
+            )}
           </article>
         ))}
       </div>
       <p className="concept-note">
         I progetti mostrati sono <strong>concept dimostrativi</strong>, creati per illustrare direzione creativa e approccio.
       </p>
+      {activeProject && (
+        <div
+          className="pillar-modal-backdrop"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) closeDialog();
+          }}
+        >
+          <div
+            aria-labelledby="project-modal-title"
+            aria-modal="true"
+            className="pillar-modal project-modal"
+            ref={dialogRef}
+            role="dialog"
+            tabIndex={-1}
+          >
+            <button
+              aria-label="Chiudi la finestra"
+              className="pillar-modal__close"
+              onClick={closeDialog}
+              ref={closeButtonRef}
+              type="button"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+            <span className="eyebrow">{activeProject.category} · Concept</span>
+            <h2 id="project-modal-title">{activeProject.name}</h2>
+            <p className="project-modal__detail">{activeProject.detail}</p>
+          </div>
+        </div>
+      )}
     </>
   );
 }
