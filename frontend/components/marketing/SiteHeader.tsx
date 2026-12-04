@@ -6,10 +6,10 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 
 const links = [
-  { href: '/', label: 'Home' },
-  { href: '/chi-sono', label: 'Chi sono' },
-  { href: '/servizi', label: 'Servizi' },
-  { href: '/progetti', label: 'Progetti' },
+  { href: '/', label: 'Home', description: 'Il digitale, più umano.' },
+  { href: '/chi-sono', label: 'Chi sono', description: 'Progetto il digitale con sguardo umano.' },
+  { href: '/servizi', label: 'Servizi', description: 'Le idee migliori meritano la forma giusta.' },
+  { href: '/progetti', label: 'Progetti', description: 'Progetti pensati per farsi ricordare.' },
 ];
 
 export default function SiteHeader() {
@@ -57,7 +57,11 @@ export default function SiteHeader() {
               key={link.href}
               onClick={() => setMenuOpen(false)}
             >
-              {link.label}
+              <span aria-hidden="true" className="nav-link__marker" />
+              <span className="nav-link__copy">
+                <span className="nav-link__label">{link.label}</span>
+                <small className="nav-link__description">{link.description}</small>
+              </span>
             </Link>
           ))}
           <Link
@@ -66,7 +70,12 @@ export default function SiteHeader() {
             href="/contatti"
             onClick={() => setMenuOpen(false)}
           >
-            Parliamone <span aria-hidden="true">↗</span>
+            <span aria-hidden="true" className="nav-link__marker" />
+            <span className="nav-link__copy">
+              <span className="nav-link__label">Parliamone</span>
+              <small className="nav-link__description">Il prossimo progetto potrebbe iniziare qui.</small>
+            </span>
+            <span aria-hidden="true">↗</span>
           </Link>
         </nav>
       </div>
