@@ -33,12 +33,12 @@ export default function Home() {
           </div>
           <div className="hero-art">
             <Image
-              alt="Logo Maria Teresa — Web Graphic Design, Umanesimo Digitale"
+              alt="Logo Maria Teresa Rogani, Umanesimo Digitale"
               className="hero-art__logo"
               fill
               priority
               sizes="(min-width: 900px) 40vw, (min-width: 700px) 38vw, 100vw"
-              src="/maria-teresa-rogani-logo.png"
+              src="/mtrdesign-logo.webp"
             />
           </div>
         </div>
