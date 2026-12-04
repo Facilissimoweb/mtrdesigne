@@ -110,7 +110,7 @@ export default function ProjectGrid({
 
       if (event.key !== 'Tab' || !dialogRef.current) return;
       const focusableElements = dialogRef.current.querySelectorAll<HTMLElement>(
-        'button:not([disabled])',
+        'button:not([disabled]), a[href], summary, iframe',
       );
       const firstElement = focusableElements[0];
       const lastElement = focusableElements[focusableElements.length - 1];
@@ -191,7 +191,7 @@ export default function ProjectGrid({
       </p>
       {activeProject && (
         <div
-          className="pillar-modal-backdrop"
+          className={`pillar-modal-backdrop${activeProject.previewUrl ? ' pillar-modal-backdrop--app' : ''}`}
           onClick={(event) => {
             if (event.target === event.currentTarget) closeDialog();
           }}
@@ -199,7 +199,7 @@ export default function ProjectGrid({
           <div
             aria-labelledby="project-modal-title"
             aria-modal="true"
-            className="pillar-modal project-modal"
+            className={`pillar-modal project-modal${activeProject.previewUrl ? ' project-modal--app' : ''}`}
             ref={dialogRef}
             role="dialog"
             tabIndex={-1}
@@ -217,10 +217,28 @@ export default function ProjectGrid({
             <h2 id="project-modal-title">{activeProject.name}</h2>
             {activeProject.previewUrl || activeProject.landingUrl ? (
               <>
-                {activeProject.highlights && (
+                {activeProject.highlights && activeProject.previewUrl && (
+                  <details className="project-modal__features">
+                    <summary>Caratteristiche principali</summary>
+                    <ul className="project-modal__highlights">
+                      {activeProject.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                    </ul>
+                  </details>
+                )}
+                {activeProject.highlights && !activeProject.previewUrl && (
                   <ul className="project-modal__highlights">
                     {activeProject.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
                   </ul>
+                )}
+                {activeProject.previewUrl && (
+                  <a
+                    className="project-modal__app-link"
+                    href={activeProject.previewUrl}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    Apri l’app in una scheda dedicata <span aria-hidden="true">↗</span>
+                  </a>
                 )}
                 <div className={`project-modal__embed${activeProject.previewUrl ? ' project-modal__embed--app' : ''}`}>
                   <iframe
