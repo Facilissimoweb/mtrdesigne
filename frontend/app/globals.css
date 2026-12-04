@@ -954,6 +954,10 @@ textarea:focus-visible {
   font-weight: 400;
 }
 
+.cookie-banner__brand {
+  margin-bottom: 12px;
+}
+
 .cookie-banner__copy p {
   margin: 0 0 8px;
   color: var(--muted);

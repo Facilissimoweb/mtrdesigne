@@ -104,6 +104,10 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
       {bannerOpen && (
         <aside aria-label="Preferenze cookie" className="cookie-banner" role="region">
           <div className="cookie-banner__copy">
+            <div className="brand cookie-banner__brand">
+              M. Teresa Rogani
+              <small>Web &amp; Graphic Designer</small>
+            </div>
             <h2>Le tue preferenze cookie</h2>
             <p>
               Il sito non integra analytics proprietari. Le anteprime caricano servizi esterni solo se lo
