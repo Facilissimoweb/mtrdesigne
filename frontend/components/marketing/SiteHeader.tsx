@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
@@ -18,9 +19,19 @@ export default function SiteHeader() {
   return (
     <header className="site-header">
       <div className="shell nav-wrap">
-        <Link className="brand" href="/" onClick={() => setMenuOpen(false)}>
-          M. Teresa Rogani
-          <small>Web & Graphic Designer</small>
+        <Link className="brand site-header__brand" href="/" onClick={() => setMenuOpen(false)}>
+          <Image
+            alt=""
+            className="site-header__logo"
+            height={44}
+            priority
+            src="/mtrdesign-symbol.png"
+            width={44}
+          />
+          <span className="site-header__brand-text">
+            M. Teresa Rogani
+            <small>Web & Graphic Designer</small>
+          </span>
         </Link>
         <button
           aria-controls="site-navigation"

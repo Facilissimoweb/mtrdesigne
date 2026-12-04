@@ -214,6 +214,26 @@ textarea:focus-visible {
   letter-spacing: -0.04em;
 }
 
+.site-header__brand {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-header__brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.site-header__logo {
+  display: block;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
 .brand small {
   color: var(--muted);
   font-family: Arial, Helvetica, sans-serif;
