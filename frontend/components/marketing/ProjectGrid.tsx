@@ -13,6 +13,7 @@ const projects: {
   artwork: string;
   detail?: string;
   previewImage?: string;
+  previewUrl?: string;
   landingUrl?: string;
   highlights?: string[];
 }[] = [
@@ -30,11 +31,18 @@ const projects: {
     ],
   },
   {
-    name: 'Lume',
+    name: 'Flusso',
     category: 'Web App',
-    description: <>Un’esperienza <strong>semplice, pensata per le persone</strong></>,
+    description: <>Una dashboard interattiva per <strong>gestire i flussi di cassa</strong></>,
     artwork: 'lume',
-    detail: "Progettato per trasformare un flusso quotidiano o un servizio digitale in un percorso fluido e intuitivo, riducendo passaggi inutili e confusione visiva. Interfaccia chiara, ritmi calmi, leggibilità immediata su mobile e un'architettura pensata per crescere gradualmente insieme all'attività.",
+    previewImage: '/flusso-cashflow-preview.png',
+    previewUrl: '/flusso-cashflow.html',
+    highlights: [
+      'KPI per liquidità netta, entrate, uscite, medie e margine',
+      'Grafico D3 interattivo con entrate, uscite e saldo cumulativo',
+      'Simulatore What-If per stimare l’effetto della riduzione delle spese',
+      'Movimenti modificabili, filtri, ricerca, salvataggio locale ed export CSV',
+    ],
   },
   {
     name: 'Terra Forma',
@@ -164,9 +172,9 @@ export default function ProjectGrid({
               </div>
               <span aria-hidden="true" className="project-card__arrow">↗</span>
             </div>
-            {(project.detail || project.landingUrl) && (
+            {(project.detail || project.previewUrl || project.landingUrl) && (
               <button
-                aria-label={project.landingUrl ? `Apri il progetto: ${project.name}` : `Leggi l'approfondimento: ${project.name}`}
+                aria-label={project.previewUrl || project.landingUrl ? `Apri il progetto: ${project.name}` : `Leggi l'approfondimento: ${project.name}`}
                 className="project-card__trigger"
                 onClick={(event) => {
                   openerRef.current = event.currentTarget;
@@ -207,20 +215,20 @@ export default function ProjectGrid({
             </button>
             <span className="eyebrow">{activeProject.category} · Concept</span>
             <h2 id="project-modal-title">{activeProject.name}</h2>
-            {activeProject.landingUrl ? (
+            {activeProject.previewUrl || activeProject.landingUrl ? (
               <>
                 {activeProject.highlights && (
                   <ul className="project-modal__highlights">
                     {activeProject.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
                   </ul>
                 )}
-                <div className="project-modal__embed">
+                <div className={`project-modal__embed${activeProject.previewUrl ? ' project-modal__embed--app' : ''}`}>
                   <iframe
                     allow="fullscreen"
                     allowFullScreen
                     loading="lazy"
-                    src={activeProject.landingUrl}
-                    title={`Landing page ${activeProject.name}`}
+                    src={activeProject.previewUrl ?? activeProject.landingUrl}
+                    title={`Anteprima ${activeProject.name}`}
                   />
                 </div>
               </>

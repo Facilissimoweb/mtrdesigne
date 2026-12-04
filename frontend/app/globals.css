@@ -758,6 +758,12 @@ textarea:focus-visible {
   border: 0;
 }
 
+.project-modal__embed--app {
+  height: min(72vh, 760px);
+  min-height: 360px;
+  aspect-ratio: auto;
+}
+
 .concept-note {
   margin: 20px 0 0;
   color: var(--muted);
