@@ -11,13 +11,14 @@ const projects: {
   description: ReactNode;
   artwork: string;
   detail?: string;
+  embedUrl?: string;
 }[] = [
   {
-    name: 'Nido',
+    name: 'Ristorazione',
     category: 'Siti Vetrina',
-    description: <>Un luogo digitale <strong>caldo e accogliente</strong></>,
+    description: <>Una presenza online <strong>calda e invitante</strong> per la ristorazione</>,
     artwork: 'nido',
-    detail: 'Pensato per studi, botteghe e piccole attività che vogliono presentarsi con chiarezza e autenticità. Struttura essenziale, gerarchia leggibile da smartphone, presentazione dei servizi senza fronzoli e percorsi diretti per farsi contattare, con una base semplice da aggiornare nel tempo.',
+    embedUrl: 'https://www.canva.com/design/DAHcwGZS-qs/zsrJdHK216F6ZIN9GqVkPA/view?embed',
   },
   {
     name: 'Lume',
@@ -144,9 +145,9 @@ export default function ProjectGrid({
               </div>
               <span aria-hidden="true" className="project-card__arrow">↗</span>
             </div>
-            {project.detail && (
+            {(project.detail || project.embedUrl) && (
               <button
-                aria-label={`Leggi l'approfondimento: ${project.name}`}
+                aria-label={project.embedUrl ? `Apri il progetto: ${project.name}` : `Leggi l'approfondimento: ${project.name}`}
                 className="project-card__trigger"
                 onClick={(event) => {
                   openerRef.current = event.currentTarget;
@@ -187,7 +188,19 @@ export default function ProjectGrid({
             </button>
             <span className="eyebrow">{activeProject.category} · Concept</span>
             <h2 id="project-modal-title">{activeProject.name}</h2>
-            <p className="project-modal__detail">{activeProject.detail}</p>
+            {activeProject.embedUrl ? (
+              <div className="project-modal__embed">
+                <iframe
+                  allow="fullscreen"
+                  allowFullScreen
+                  loading="lazy"
+                  src={activeProject.embedUrl}
+                  title={`Anteprima del progetto ${activeProject.name}`}
+                />
+              </div>
+            ) : (
+              <p className="project-modal__detail">{activeProject.detail}</p>
+            )}
           </div>
         </div>
       )}
