@@ -49,6 +49,7 @@ const projects: {
     category: 'Identità Visiva',
     description: <>Un’identità <strong>ispirata alla materia naturale</strong></>,
     artwork: 'terra',
+    previewImage: '/terra-forma.webp',
     detail: "Costruito attorno a palette materiche, tipografia espressiva e spaziature equilibrate per dare al progetto una voce riconoscibile e coerente su ogni punto di contatto. Ogni scelta visiva ha un ruolo preciso: valorizzare il messaggio, trasmettere solidità e restare chiara e gestibile anche nell'uso quotidiano.",
   },
   {
