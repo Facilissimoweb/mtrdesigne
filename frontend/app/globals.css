@@ -678,6 +678,7 @@ textarea:focus-visible {
 
 .project-art__label {
   position: absolute;
+  z-index: 1;
   top: 14px;
   left: 14px;
   padding: 8px 10px;
@@ -688,6 +689,10 @@ textarea:focus-visible {
   font-size: 0.62rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+.project-art__image {
+  object-fit: cover;
 }
 
 .project-card__details {
@@ -726,6 +731,15 @@ textarea:focus-visible {
   color: var(--muted);
   font-size: 1rem;
   line-height: 1.8;
+}
+
+.project-modal__highlights {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding-left: 22px;
+  color: var(--muted);
+  line-height: 1.6;
 }
 
 .project-modal__embed {

@@ -1,8 +1,9 @@
 'use client';
 
+import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 
-const categories = ['Tutti', 'Web App', 'Siti Vetrina', 'Identità Visiva'] as const;
+const categories = ['Tutti', 'Landing Page', 'Web App', 'Siti Vetrina', 'Identità Visiva'] as const;
 type ProjectCategory = (typeof categories)[number];
 
 const projects: {
@@ -11,14 +12,22 @@ const projects: {
   description: ReactNode;
   artwork: string;
   detail?: string;
-  embedUrl?: string;
+  previewImage?: string;
+  landingUrl?: string;
+  highlights?: string[];
 }[] = [
   {
     name: 'Ristorazione',
-    category: 'Siti Vetrina',
-    description: <>Una presenza online <strong>calda e invitante</strong> per la ristorazione</>,
+    category: 'Landing Page',
+    description: <>Landing page di presentazione per il concept <strong>Moka Delo</strong></>,
     artwork: 'nido',
-    embedUrl: 'https://www.canva.com/design/DAHcwGZS-qs/zsrJdHK216F6ZIN9GqVkPA/view?embed',
+    previewImage: '/moka-delo-landing-page.png',
+    landingUrl: 'https://www.canva.com/design/DAHcwGZS-qs/zsrJdHK216F6ZIN9GqVkPA/view?embed',
+    highlights: [
+      'Presentazione del concept Moka Delo e del suo universo legato al caffè',
+      'Palette calda e materica: beige, marrone e rosa scuro',
+      'Headline, immagini del prodotto e invito a scoprire di più',
+    ],
   },
   {
     name: 'Lume',
@@ -136,7 +145,17 @@ export default function ProjectGrid({
           <article className="project-card" key={project.name}>
             <div className={`project-art project-art--${project.artwork}`} aria-hidden="true">
               <span className="project-art__label">{project.category} · Concept</span>
-              <span className="project-art__shape" />
+              {project.previewImage ? (
+                <Image
+                  alt=""
+                  className="project-art__image"
+                  fill
+                  sizes="(min-width: 900px) 30vw, 100vw"
+                  src={project.previewImage}
+                />
+              ) : (
+                <span className="project-art__shape" />
+              )}
             </div>
             <div className="project-card__details">
               <div>
@@ -145,9 +164,9 @@ export default function ProjectGrid({
               </div>
               <span aria-hidden="true" className="project-card__arrow">↗</span>
             </div>
-            {(project.detail || project.embedUrl) && (
+            {(project.detail || project.landingUrl) && (
               <button
-                aria-label={project.embedUrl ? `Apri il progetto: ${project.name}` : `Leggi l'approfondimento: ${project.name}`}
+                aria-label={project.landingUrl ? `Apri il progetto: ${project.name}` : `Leggi l'approfondimento: ${project.name}`}
                 className="project-card__trigger"
                 onClick={(event) => {
                   openerRef.current = event.currentTarget;
@@ -188,16 +207,23 @@ export default function ProjectGrid({
             </button>
             <span className="eyebrow">{activeProject.category} · Concept</span>
             <h2 id="project-modal-title">{activeProject.name}</h2>
-            {activeProject.embedUrl ? (
-              <div className="project-modal__embed">
-                <iframe
-                  allow="fullscreen"
-                  allowFullScreen
-                  loading="lazy"
-                  src={activeProject.embedUrl}
-                  title={`Anteprima del progetto ${activeProject.name}`}
-                />
-              </div>
+            {activeProject.landingUrl ? (
+              <>
+                {activeProject.highlights && (
+                  <ul className="project-modal__highlights">
+                    {activeProject.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                  </ul>
+                )}
+                <div className="project-modal__embed">
+                  <iframe
+                    allow="fullscreen"
+                    allowFullScreen
+                    loading="lazy"
+                    src={activeProject.landingUrl}
+                    title={`Landing page ${activeProject.name}`}
+                  />
+                </div>
+              </>
             ) : (
               <p className="project-modal__detail">{activeProject.detail}</p>
             )}
