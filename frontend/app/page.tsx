@@ -19,7 +19,7 @@ export default function Home() {
               Il digitale, <em>più umano.</em>
             </h1>
             <p className="hero__copy">
-              Sono Teresa, web e graphic designer. Aiuto professioniste e piccole realtà a trasformare idee
+              Sono M.Teresa, web e graphic designer. Aiuto professionisti e piccole realtà a trasformare idee
               in <strong>esperienze digitali chiare, belle da vivere e semplici da usare</strong>.
             </p>
             <div className="hero__actions">
