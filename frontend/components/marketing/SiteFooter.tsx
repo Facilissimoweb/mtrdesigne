@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { CookiePreferencesButton } from './CookieConsent';
 
 export default function SiteFooter() {
   return (
@@ -11,6 +12,10 @@ export default function SiteFooter() {
         <div className="footer-meta">
           <span>Macerata · Lavoro online in tutta Italia</span>
           <Link href="/contatti">Contatti <span aria-hidden="true">↗</span></Link>
+          <Link href="/faq">FAQ</Link>
+          <Link href="/privacy-policy">Privacy</Link>
+          <Link href="/cookie-policy">Cookie</Link>
+          <CookiePreferencesButton />
           <span>© {new Date().getFullYear()} M. Teresa Rogani</span>
         </div>
       </div>

@@ -189,7 +189,8 @@ textarea:focus-visible {
 }
 
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 20;
   border-bottom: 1px solid var(--line);
   background: rgba(245, 244, 238, 0.9);
@@ -914,6 +915,252 @@ textarea:focus-visible {
 
 .footer-meta a:hover {
   color: var(--ink);
+}
+
+.cookie-preferences-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.cookie-preferences-button:hover {
+  color: var(--ink);
+}
+
+.cookie-banner {
+  position: fixed;
+  z-index: 200;
+  bottom: 20px;
+  left: 50%;
+  display: grid;
+  width: min(760px, calc(100% - 32px));
+  grid-template-columns: minmax(0, 1fr) minmax(250px, auto);
+  gap: 20px;
+  padding: 22px;
+  transform: translateX(-50%);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.22);
+}
+
+.cookie-banner__copy h2 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+}
+
+.cookie-banner__copy p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.cookie-banner__copy a {
+  font-size: 0.82rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cookie-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.cookie-button {
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.cookie-button--primary {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.cookie-button--secondary {
+  background: transparent;
+  color: var(--ink);
+}
+
+.cookie-button--text {
+  min-height: auto;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cookie-banner__settings {
+  display: grid;
+  gap: 14px;
+}
+
+.cookie-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.84rem;
+}
+
+.cookie-option input {
+  margin: 4px 0 0;
+  accent-color: var(--ink);
+}
+
+.cookie-option small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.cookie-banner__error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #8d302b;
+  font-size: 0.8rem;
+}
+
+.project-modal__blocked {
+  display: grid;
+  height: 100%;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  background: var(--paper);
+  text-align: center;
+}
+
+.project-modal__blocked p {
+  max-width: 360px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.project-modal__app-link.cookie-button {
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-content,
+.faq-list {
+  width: min(100% - 40px, 860px);
+  margin: 0 auto 70px;
+}
+
+.legal-content {
+  display: grid;
+  gap: 24px;
+}
+
+.legal-notice {
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.legal-section {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.legal-section h2 {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.legal-section p,
+.legal-section li {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.legal-section p {
+  margin: 0 0 12px;
+}
+
+.legal-section a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.faq-item {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.faq-item p {
+  margin: 14px 0 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.faq-contact {
+  justify-self: start;
+  margin-top: 12px;
+}
+
+@media (max-width: 699px) {
+  .cookie-banner {
+    bottom: 12px;
+    left: 12px;
+    width: auto;
+    max-height: calc(100dvh - 24px);
+    grid-template-columns: 1fr;
+    gap: 14px;
+    overflow-y: auto;
+    padding: 18px;
+    transform: none;
+  }
+
+  .cookie-banner__actions {
+    justify-content: flex-start;
+  }
 }
 
 .about-layout {

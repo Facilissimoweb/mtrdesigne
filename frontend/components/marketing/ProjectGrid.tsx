@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCookieConsent } from './CookieConsent';
 
 const categories = ['Tutti', 'Landing Page', 'Web App', 'Siti Vetrina', 'Identità Visiva'] as const;
 type ProjectCategory = (typeof categories)[number];
@@ -81,6 +82,7 @@ export default function ProjectGrid({
   limit,
   showFilters = true,
 }: ProjectGridProps) {
+  const { externalContentAllowed, openCookiePreferences } = useCookieConsent();
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('Tutti');
   const [activeProject, setActiveProject] = useState<(typeof projects)[number] | null>(null);
   const openerRef = useRef<HTMLButtonElement>(null);
@@ -232,23 +234,38 @@ export default function ProjectGrid({
                   </ul>
                 )}
                 {activeProject.previewUrl && (
-                  <a
-                    className="project-modal__app-link"
-                    href={activeProject.previewUrl}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    Apri l’app in una scheda dedicata <span aria-hidden="true">↗</span>
-                  </a>
+                  externalContentAllowed ? (
+                    <a
+                      className="project-modal__app-link"
+                      href={activeProject.previewUrl}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      Apri l’app in una scheda dedicata <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : (
+                    <button className="project-modal__app-link" onClick={openCookiePreferences} type="button">
+                      Gestisci il consenso per aprire l’app
+                    </button>
+                  )
                 )}
                 <div className={`project-modal__embed${activeProject.previewUrl ? ' project-modal__embed--app' : ''}`}>
-                  <iframe
-                    allow="fullscreen"
-                    allowFullScreen
-                    loading="lazy"
-                    src={activeProject.previewUrl ?? activeProject.landingUrl}
-                    title={`Anteprima ${activeProject.name}`}
-                  />
+                  {externalContentAllowed ? (
+                    <iframe
+                      allow="fullscreen"
+                      allowFullScreen
+                      loading="lazy"
+                      src={activeProject.previewUrl ?? activeProject.landingUrl}
+                      title={`Anteprima ${activeProject.name}`}
+                    />
+                  ) : (
+                    <div className="project-modal__blocked">
+                      <p>Per caricare questa anteprima occorre consentire i contenuti esterni.</p>
+                      <button className="cookie-button cookie-button--primary" onClick={openCookiePreferences} type="button">
+                        Gestisci preferenze
+                      </button>
+                    </div>
+                  )}
                 </div>
               </>
             ) : (
