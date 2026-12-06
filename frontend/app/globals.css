@@ -260,9 +260,7 @@ textarea:focus-visible {
   gap: 0;
   padding: 12px 20px 20px;
   border-bottom: 1px solid var(--line);
-  background: rgba(247, 244, 238, 0.88);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
+  background: var(--paper);
 }
 
 .nav-menu--open {
@@ -1376,6 +1374,52 @@ textarea:focus-visible {
   margin-top: 12px;
 }
 
+.faq-list--home {
+  width: 100%;
+  margin: 0;
+}
+
+.blog-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.blog-preview__copy {
+  max-width: 580px;
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+.blog-empty-state {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  margin-bottom: 80px;
+  padding: clamp(24px, 5vw, 52px);
+  border: 1px solid var(--line);
+  border-radius: 4px 36px 4px 4px;
+  background: var(--surface);
+}
+
+.blog-empty-state h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+
+.blog-empty-state p {
+  max-width: 560px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
 @media (max-width: 699px) {
   .cookie-banner {
     bottom: 12px;
@@ -1773,6 +1817,12 @@ textarea:focus-visible {
   }
 
   .section-heading {
+    flex-direction: row;
+    align-items: end;
+    justify-content: space-between;
+  }
+
+  .blog-preview {
     flex-direction: row;
     align-items: end;
     justify-content: space-between;

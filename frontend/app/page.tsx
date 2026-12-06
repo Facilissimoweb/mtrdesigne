@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import FaqAccordion from '@/components/marketing/FaqAccordion';
 import ProjectGrid from '@/components/marketing/ProjectGrid';
 import Pillars from '@/components/marketing/Pillars';
 
@@ -100,6 +101,38 @@ export default function Home() {
             <Link className="button-link button-link--light" href="/contatti">
               Richiedi una consulenza <span aria-hidden="true">↗</span>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--border">
+        <div className="shell blog-preview">
+          <div>
+            <span className="eyebrow">Blog & News</span>
+            <h2 className="section-title">Idee e appunti, <em>in arrivo.</em></h2>
+            <p className="blog-preview__copy">
+              Sto preparando uno spazio dedicato a design, esperienze digitali e progetti. I primi contenuti arriveranno presto.
+            </p>
+          </div>
+          <Link className="text-link" href="/blog">
+            Vai a Blog & News <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+      </section>
+
+      <section className="section section--border">
+        <div className="shell">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">FAQ</span>
+              <h2 className="section-title">Qualche risposta, <em>prima di iniziare.</em></h2>
+            </div>
+            <Link className="text-link" href="/faq">
+              Tutte le FAQ <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+          <div aria-label="Domande frequenti" className="faq-list faq-list--home">
+            <FaqAccordion />
           </div>
         </div>
       </section>

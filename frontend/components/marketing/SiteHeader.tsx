@@ -10,6 +10,7 @@ const links = [
   { href: '/chi-sono', label: 'Chi sono', description: 'Progetto il digitale con sguardo umano.' },
   { href: '/servizi', label: 'Servizi', description: 'Le idee migliori meritano la forma giusta.' },
   { href: '/progetti', label: 'Progetti', description: 'Progetti pensati per farsi ricordare.' },
+  { href: '/blog', label: 'Blog / News', description: 'Appunti su design, web e progetti.' },
 ];
 
 export default function SiteHeader() {

@@ -13,6 +13,7 @@ export default function SiteFooter() {
           <span>Macerata · Lavoro online in tutta Italia</span>
           <Link href="/contatti">Contatti <span aria-hidden="true">↗</span></Link>
           <Link href="/faq">FAQ</Link>
+          <Link href="/blog">Blog & News</Link>
           <Link href="/privacy-policy">Privacy</Link>
           <Link href="/cookie-policy">Cookie</Link>
           <CookiePreferencesButton />
