@@ -47,6 +47,15 @@ export default function Home() {
               </Link>
             </div>
           </div>
+          <div className="hero-art">
+            <Image
+              alt="Postazione di lavoro con laptop e monitor per la progettazione web"
+              className="hero-art__image"
+              fill
+              sizes="(min-width: 900px) 42vw, (min-width: 700px) 38vw, 100vw"
+              src="/images/studio-web-design.webp"
+            />
+          </div>
         </div>
       </section>
 

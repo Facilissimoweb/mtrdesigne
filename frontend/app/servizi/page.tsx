@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
@@ -57,10 +58,20 @@ export default function ServicesPage() {
       </section>
 
       <section className="shell service-note">
-        <h2>Una formula davvero su misura.</h2>
-        <p>
-          Ogni attività ha tempi e necessità diversi. Per questo definisco insieme a te <strong>obiettivi, contenuti e modalità di collaborazione</strong>, con un percorso chiaro fin dall’inizio.
-        </p>
+        <div className="service-note__content">
+          <h2>Una formula davvero su misura.</h2>
+          <p>
+            Ogni attività ha tempi e necessità diversi. Per questo definisco insieme a te <strong>obiettivi, contenuti e modalità di collaborazione</strong>, con un percorso chiaro fin dall’inizio.
+          </p>
+        </div>
+        <Image
+          alt="Scrivania luminosa con laptop, monitor e piante"
+          className="service-note__image"
+          height={900}
+          sizes="(min-width: 700px) 45vw, 100vw"
+          src="/images/creative-workspace.webp"
+          width={1200}
+        />
       </section>
 
       <section className="shell section">

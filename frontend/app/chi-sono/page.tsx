@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
@@ -17,7 +18,15 @@ export default function AboutPage() {
       </section>
 
       <section className="shell about-layout">
-        <div className="about-art" aria-hidden="true"><span className="about-art__sun" /></div>
+        <div className="about-art">
+          <Image
+            alt="Pennelli e colori su una tavolozza, strumenti per il lavoro di identità visiva"
+            className="about-art__image"
+            fill
+            sizes="(min-width: 700px) 40vw, 100vw"
+            src="/images/visual-design-studio.webp"
+          />
+        </div>
         <div className="about-copy">
           <h2>Piacere, sono Teresa.</h2>
           <p>
