@@ -424,6 +424,60 @@ textarea:focus-visible {
   object-position: center;
 }
 
+.hero-art__signature {
+  position: absolute;
+  z-index: 1;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  max-width: calc(100% - 28px);
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid rgba(48, 45, 41, 0.12);
+  border-radius: 4px 18px 4px 4px;
+  background: rgba(247, 244, 238, 0.94);
+  box-shadow: 0 8px 24px rgba(48, 45, 41, 0.12);
+}
+
+.hero-art__signature-logo {
+  display: block;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.hero-art__signature-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hero-art__signature-name {
+  font-family: var(--serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.hero-art__signature-role {
+  color: var(--muted);
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.hero-art__signature-motto {
+  color: var(--coral-deep);
+  font-family: var(--serif);
+  font-size: 0.72rem;
+  font-style: italic;
+}
+
 .hero-art__image,
 .about-art__image,
 .service-note__image,

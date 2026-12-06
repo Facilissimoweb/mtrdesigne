@@ -50,12 +50,26 @@ export default function Home() {
           </div>
           <div className="hero-art">
             <Image
-              alt="Postazione di lavoro con laptop e monitor per la progettazione web"
+              alt="Scrivania di lavoro con laptop, appunti e bozzetti di progettazione"
               className="hero-art__image"
               fill
               sizes="(min-width: 900px) 42vw, (min-width: 700px) 38vw, 100vw"
-              src="/images/studio-web-design.webp"
+              src="/images/mtr-hero.jpg"
             />
+            <div aria-hidden="true" className="hero-art__signature">
+              <Image
+                alt=""
+                className="hero-art__signature-logo"
+                height={40}
+                src="/mtrdesign-symbol.png"
+                width={40}
+              />
+              <div className="hero-art__signature-copy">
+                <span className="hero-art__signature-name">M. Teresa Rogani</span>
+                <span className="hero-art__signature-role">Web Graphic Design</span>
+                <span className="hero-art__signature-motto">Umanesimo Digitale</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
