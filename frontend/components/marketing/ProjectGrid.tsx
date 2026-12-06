@@ -19,8 +19,8 @@ const projects: {
   category: Exclude<ProjectCategory, 'Tutti'>;
   description: ReactNode;
   artwork: string;
+  deviceMockup?: boolean;
   detail?: string;
-  coverUrl?: string;
   coverImage?: string;
   previewImage?: string;
   previewImageFit?: 'contain' | 'cover';
@@ -37,7 +37,7 @@ const projects: {
     category: 'Identità Visiva',
     description: <>La costruzione del marchio Terra Forma, dal segno geometrico <strong>all’identità visiva completa</strong></>,
     artwork: 'terra',
-    coverUrl: '/terra-forma-identita.html',
+    deviceMockup: true,
     previewImage: '/terra-forma.webp',
     landingUrl: '/terra-forma-identita.html',
     openLabel: 'Apri la scheda completa',
@@ -52,7 +52,7 @@ const projects: {
     category: 'Web App',
     description: <>Un’esperienza di acquisto rapida per la collezione <strong>Terra Forma</strong></>,
     artwork: 'terra',
-    coverUrl: '/terra-forma-shop.html',
+    deviceMockup: true,
     previewImage: '/terra-forma.webp',
     previewUrl: '/terra-forma-shop.html',
     highlights: [
@@ -67,7 +67,7 @@ const projects: {
     category: 'Landing Page',
     description: <>Un’esperienza digitale per la ceramica artigianale <strong>Terra Forma</strong></>,
     artwork: 'terra',
-    coverUrl: '/terra-forma-ceramica.html',
+    deviceMockup: true,
     previewImage: '/terra-forma.webp',
     landingUrl: '/terra-forma-ceramica.html',
     highlights: [
@@ -98,7 +98,7 @@ const projects: {
     category: 'Web App',
     description: <>La tua biblioteca digitale personale: trova libri, importa testi gratuiti o file personali e conserva <strong>progressi, segnalibri e appunti</strong>.</>,
     artwork: 'ru',
-    coverUrl: 'https://libreria1.vercel.app/',
+    deviceMockup: true,
     previewImage: '/ru-logo.webp',
     previewImageFit: 'contain',
     previewUrl: 'https://libreria1.vercel.app/',
@@ -206,13 +206,13 @@ export default function ProjectGrid({
         {visibleProjects.map((project) => (
           <article className="project-card" key={project.name}>
             <div
-              className={`project-art project-art--${project.artwork}${project.coverUrl || project.coverImage ? ' project-art--phone' : ''}`}
+              className={`project-art project-art--${project.artwork}${project.deviceMockup || project.coverImage ? ' project-art--phone' : ''}`}
               aria-hidden="true"
             >
               <span className="project-art__label">
                 {project.category} · {project.isConcept === false ? 'Progetto realizzato' : 'Concept'}
               </span>
-              {project.coverUrl || project.coverImage ? (
+              {project.deviceMockup || project.coverImage ? (
                 <div className="project-art__device">
                   <div className="project-art__screen">
                     {project.coverImage ? (
@@ -223,7 +223,7 @@ export default function ProjectGrid({
                         sizes="(max-width: 699px) 85vw, 190px"
                         src={project.coverImage}
                       />
-                    ) : !canLoadProjectUrl(project.coverUrl, externalContentAllowed) && project.previewImage ? (
+                    ) : project.previewImage ? (
                       <Image
                         alt=""
                         className={`project-art__image${project.previewImageFit === 'contain' ? ' project-art__image--contain' : ''}`}
@@ -232,19 +232,6 @@ export default function ProjectGrid({
                         src={project.previewImage}
                       />
                     ) : null}
-                    {project.coverUrl && canLoadProjectUrl(project.coverUrl, externalContentAllowed) && (
-                      <iframe
-                        aria-hidden="true"
-                        className="project-art__cover"
-                        loading="lazy"
-                        sandbox={project.allowSameOrigin
-                          ? 'allow-scripts allow-forms allow-same-origin'
-                          : 'allow-scripts allow-forms'}
-                        src={project.coverUrl}
-                        tabIndex={-1}
-                        title={`Copertina ${project.name}`}
-                      />
-                    )}
                   </div>
                 </div>
               ) : project.previewImage ? (

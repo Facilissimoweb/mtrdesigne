@@ -7,12 +7,7 @@ export default function PageReveal() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      || !('IntersectionObserver' in window)
-    ) {
-      return;
-    }
+    if (!('IntersectionObserver' in window)) return;
 
     const sections = document.querySelectorAll<HTMLElement>('main.site-main > section');
     const observer = new IntersectionObserver(
