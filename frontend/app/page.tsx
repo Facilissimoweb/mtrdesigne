@@ -14,6 +14,22 @@ export default function Home() {
       <section className="hero">
         <div className="shell hero__grid">
           <div className="hero__content">
+            <div className="hero-brand">
+              <Image
+                alt=""
+                className="hero-brand__logo"
+                height={88}
+                priority
+                src="/mtrdesign-symbol.png"
+                width={88}
+              />
+              <div className="hero-brand__copy">
+                <span className="hero-brand__name">M. Teresa Rogani</span>
+                <span className="hero-brand__role">Web Graphic Design</span>
+                <span aria-hidden="true" className="hero-brand__divider" />
+                <span className="hero-brand__motto">Umanesimo Digitale</span>
+              </div>
+            </div>
             <span className="eyebrow">Macerata · Online ovunque</span>
             <h1 className="display-title">
               Il digitale, <em>più umano.</em>
@@ -30,16 +46,6 @@ export default function Home() {
                 Guarda i progetti <span aria-hidden="true">↗</span>
               </Link>
             </div>
-          </div>
-          <div className="hero-art">
-            <Image
-              alt="Logo Maria Teresa Rogani, Umanesimo Digitale"
-              className="hero-art__logo"
-              fill
-              priority
-              sizes="(min-width: 900px) 40vw, (min-width: 700px) 38vw, 100vw"
-              src="/mtrdesign-logo.webp"
-            />
           </div>
         </div>
       </section>
