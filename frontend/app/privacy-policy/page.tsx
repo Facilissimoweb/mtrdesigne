@@ -39,30 +39,30 @@ export default function PrivacyPolicyPage() {
         </article>
 
         <article className="legal-section">
-          <h2>Anteprima dell’app Flusso</h2>
+          <h2>App e anteprime locali</h2>
           <p>
-            La demo Flusso salva i movimenti inseriti nel localStorage del browser, sul dispositivo utilizzato.
-            Secondo l’implementazione attuale, questi dati non vengono inviati a un server. Evita comunque di
-            inserire dati finanziari reali o informazioni riservate. Puoi cancellarli dalle impostazioni dati del
-            browser o usando il comando di ripristino presente nella demo.
+            Le pagine Terra Forma sono file HTML serviti da questo sito e non richiedono l’accettazione di
+            contenuti esterni per essere visualizzate. Lo shop è dimostrativo: il checkout mostra una conferma
+            simulata e non invia ordini o dati a un server.
           </p>
         </article>
 
         <article className="legal-section">
-          <h2>Contenuti e risorse di terze parti</h2>
+          <h2>Risorse di terze parti</h2>
           <p>
-            Le anteprime si caricano solo dopo il consenso ai contenuti esterni. A quel punto il browser si
-            collega a Canva per il progetto Moka Delo e a Google Fonts, Tailwind CSS CDN, Lucide e D3.js per
-            la demo Flusso. Tali fornitori possono ricevere dati tecnici della connessione e applicano le
-            proprie informative. Il sito non integra attualmente strumenti di analytics o marketing.
+            Anche se le pagine Terra Forma sono ospitate sul sito, richiamano attualmente Google Fonts, Tailwind
+            CSS CDN e immagini Unsplash. Quando vengono caricate, questi fornitori possono ricevere dati tecnici
+            della connessione e applicano le proprie informative. Il consenso richiesto dal sito riguarda invece
+            le anteprime il cui indirizzo è direttamente ospitato su un dominio esterno.
           </p>
         </article>
 
         <article className="legal-section">
           <h2>Preferenze</h2>
           <p>
-            La scelta del banner viene salvata nel localStorage del browser e può essere modificata in qualsiasi
-            momento dal link “Preferenze cookie” nel footer.
+            La preferenza sulle anteprime ospitate su domini esterni viene salvata nel localStorage del browser e
+            può essere modificata in qualsiasi momento dal link “Preferenze cookie” nel footer. Le pagine locali
+            restano accessibili senza tale preferenza.
           </p>
         </article>
 
@@ -73,7 +73,7 @@ export default function PrivacyPolicyPage() {
             verificato l’attivazione. Questa informativa dovrà essere aggiornata se verranno attivati l’invio
             del modulo, strumenti di analisi o nuove integrazioni.
           </p>
-          <p>Ultimo aggiornamento: 4 dicembre 2026.</p>
+          <p>Ultimo aggiornamento: 6 dicembre 2026.</p>
         </article>
       </section>
     </>

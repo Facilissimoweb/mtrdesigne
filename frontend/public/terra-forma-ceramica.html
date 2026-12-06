@@ -73,7 +73,7 @@
 
     <!-- HEADER EDITORIALE -->
     <header class="sticky top-0 z-40 bg-carta/90 backdrop-blur-md border-b border-bordo/80">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-3 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-2 sm:gap-4">
             <!-- Marchio Geometrico + Logotipo -->
             <a href="#top" class="flex items-center gap-3.5 group">
                 <!-- Marchio geometrico costruito su archi, cerchi e semicerchi -->
@@ -88,7 +88,7 @@
                     </svg>
                 </div>
                 <div>
-                    <span class="font-serif text-2xl sm:text-[26px] tracking-[0.06em] uppercase font-medium text-carbone block leading-none">Terra Forma</span>
+                    <span class="font-serif text-xl sm:text-[26px] tracking-[0.06em] uppercase font-medium text-carbone block leading-none">Terra Forma</span>
                     <span class="text-[10px] uppercase tracking-[0.22em] text-carboneSoft block mt-1">Ceramica per la casa</span>
                 </div>
             </a>
@@ -102,13 +102,31 @@
             </nav>
 
             <!-- Azioni Carrello / Selezione -->
-            <div class="flex items-center gap-3">
-                <button id="openBagBtn" type="button" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-travertino hover:bg-terracotta hover:text-carta border border-bordo hover:border-terracotta text-carbone text-xs uppercase tracking-[0.12em] font-medium transition-all duration-200">
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button
+                    id="mobileMenuToggle"
+                    type="button"
+                    aria-label="Apri il menu di navigazione"
+                    aria-controls="mobileMenu"
+                    aria-expanded="false"
+                    class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-bordo text-carbone hover:bg-travertino md:hidden"
+                >
+                    <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+                <button id="openBagBtn" type="button" aria-label="Apri la selezione" class="inline-flex items-center gap-2.5 px-3 sm:px-4 py-2.5 rounded-full bg-travertino hover:bg-terracotta hover:text-carta border border-bordo hover:border-terracotta text-carbone text-xs uppercase tracking-[0.12em] font-medium transition-all duration-200">
                     <span>Selezione</span>
                     <span id="bagCountBadge" class="w-5 h-5 rounded-full bg-carbone text-carta text-[11px] flex items-center justify-center font-sans">0</span>
                 </button>
             </div>
         </div>
+        <nav id="mobileMenu" aria-label="Navigazione mobile" class="hidden flex-col gap-1 border-t border-bordo/80 bg-carta px-4 py-3 md:hidden">
+            <a href="#collezione" class="rounded-xl px-3 py-3 text-xs uppercase tracking-[0.12em] text-carboneSoft hover:bg-travertino">Collezione</a>
+            <a href="#filosofia" class="rounded-xl px-3 py-3 text-xs uppercase tracking-[0.12em] text-carboneSoft hover:bg-travertino">Materia &amp; Tornio</a>
+            <a href="#identita" class="rounded-xl px-3 py-3 text-xs uppercase tracking-[0.12em] text-carboneSoft hover:bg-travertino">Identità Visiva</a>
+            <a href="#cura" class="rounded-xl px-3 py-3 text-xs uppercase tracking-[0.12em] text-carboneSoft hover:bg-travertino">Cura &amp; Packaging</a>
+        </nav>
     </header>
 
     <!-- HERO SECTION: POSIZIONAMENTO & ANIMA DEL BRAND -->
@@ -969,6 +987,22 @@
 
             // Event Listeners
             document.addEventListener('DOMContentLoaded', () => {
+                const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+                const mobileMenu = document.getElementById('mobileMenu');
+                mobileMenuToggle.addEventListener('click', () => {
+                    const isOpen = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+                    mobileMenuToggle.setAttribute('aria-expanded', String(!isOpen));
+                    mobileMenuToggle.setAttribute('aria-label', isOpen ? 'Apri il menu di navigazione' : 'Chiudi il menu di navigazione');
+                    mobileMenu.classList.toggle('hidden', isOpen);
+                });
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                        mobileMenuToggle.setAttribute('aria-label', 'Apri il menu di navigazione');
+                    });
+                });
+
                 renderProducts();
                 updateBagUI();
 

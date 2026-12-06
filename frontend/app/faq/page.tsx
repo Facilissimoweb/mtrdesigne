@@ -32,9 +32,9 @@ const questions = [
       'Costi e tempi dipendono da obiettivi, contenuti e complessità del progetto. Vengono definiti insieme dopo aver chiarito le esigenze; non ci sono tariffe o scadenze standard indicate sul sito.',
   },
   {
-    question: 'La demo Flusso salva i dati inseriti?',
+    question: 'Le app dimostrative inviano ordini o dati?',
     answer:
-      'Sì, li salva nel localStorage del browser sul dispositivo in uso; il codice attuale non li invia a un server. È una demo: non inserire dati finanziari reali o informazioni riservate.',
+      'No. Lo shop Terra Forma mostra un checkout simulato e non invia ordini o dati a un server. Non inserire informazioni personali reali nelle app dimostrative.',
   },
 ];
 

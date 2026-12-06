@@ -7,6 +7,13 @@ import { useCookieConsent } from './CookieConsent';
 const categories = ['Tutti', 'Landing Page', 'Web App', 'Siti Vetrina', 'Identità Visiva'] as const;
 type ProjectCategory = (typeof categories)[number];
 
+function canLoadProjectUrl(url: string | undefined, externalContentAllowed: boolean): boolean {
+  if (!url) return false;
+  const isRelativeUrl = !/^[a-z][a-z\d+.-]*:/i.test(url) && !url.startsWith('//');
+  const isExternalWebUrl = /^https?:\/\//i.test(url) || url.startsWith('//');
+  return isRelativeUrl || (isExternalWebUrl && externalContentAllowed);
+}
+
 const projects: {
   name: string;
   category: Exclude<ProjectCategory, 'Tutti'>;
@@ -89,6 +96,8 @@ export default function ProjectGrid({
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('Tutti');
   const [activeProject, setActiveProject] = useState<(typeof projects)[number] | null>(null);
   const hasPreview = Boolean(activeProject?.previewUrl || activeProject?.landingUrl);
+  const activePreviewUrl = activeProject?.previewUrl ?? activeProject?.landingUrl;
+  const canLoadActivePreview = canLoadProjectUrl(activePreviewUrl, externalContentAllowed);
   const openerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -166,7 +175,7 @@ export default function ProjectGrid({
               {project.coverUrl ? (
                 <div className="project-art__device">
                   <div className="project-art__screen">
-                    {!externalContentAllowed && project.previewImage && (
+                    {!canLoadProjectUrl(project.coverUrl, externalContentAllowed) && project.previewImage && (
                       <Image
                         alt=""
                         className="project-art__image"
@@ -175,7 +184,7 @@ export default function ProjectGrid({
                         src={project.previewImage}
                       />
                     )}
-                    {externalContentAllowed && (
+                    {canLoadProjectUrl(project.coverUrl, externalContentAllowed) && (
                       <iframe
                         aria-hidden="true"
                         className="project-art__cover"
@@ -263,10 +272,10 @@ export default function ProjectGrid({
                   </details>
                 )}
                 {hasPreview && (
-                  externalContentAllowed ? (
+                  canLoadActivePreview ? (
                     <a
                       className="project-modal__app-link"
-                      href={activeProject.previewUrl ?? activeProject.landingUrl}
+                      href={activePreviewUrl}
                       rel="noopener noreferrer"
                       target="_blank"
                     >
@@ -282,7 +291,7 @@ export default function ProjectGrid({
                   )
                 )}
                 <div className={`project-modal__embed${hasPreview ? ' project-modal__embed--preview' : ''}`}>
-                  {externalContentAllowed ? (
+                  {canLoadActivePreview ? (
                     <iframe
                       allow="fullscreen"
                       allowFullScreen

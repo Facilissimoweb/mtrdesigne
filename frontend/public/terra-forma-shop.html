@@ -75,7 +75,7 @@
 
     <!-- HEADER NEGOZIO -->
     <header class="sticky top-0 z-40 bg-carta/92 backdrop-blur-md border-b border-bordo/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
+        <div class="max-w-7xl mx-auto px-3 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-2 sm:gap-4">
             <!-- Marchio Geometrico + Logotipo -->
             <a href="#top" class="flex items-center gap-3 group shrink-0">
                 <div class="w-10 h-10 rounded-full bg-travertino border border-bordo flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
@@ -86,7 +86,7 @@
                     </svg>
                 </div>
                 <div>
-                    <span class="font-serif text-2xl tracking-[0.06em] uppercase font-medium text-carbone block leading-none">Terra Forma</span>
+                    <span class="font-serif text-xl sm:text-2xl tracking-[0.06em] uppercase font-medium text-carbone block leading-none">Terra Forma</span>
                     <span class="text-[10px] uppercase tracking-[0.2em] text-carboneSoft block mt-1">Bottega Online</span>
                 </div>
             </a>
@@ -109,15 +109,15 @@
             </div>
 
             <!-- Azioni Cliente: Preferiti & Carrello -->
-            <div class="flex items-center gap-2.5 sm:gap-3">
-                <button id="openWishlistBtn" type="button" title="I tuoi pezzi salvati" class="relative p-2.5 rounded-full bg-avorio hover:bg-travertino border border-bordo text-carbone transition">
+            <div class="flex items-center gap-1 sm:gap-3">
+                <button id="openWishlistBtn" type="button" title="I tuoi pezzi salvati" aria-label="Apri i preferiti" class="relative p-2 rounded-full bg-avorio hover:bg-travertino border border-bordo text-carbone transition">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                         <path d="M12 20.5s-7-4.5-9-9.2C1.6 8.1 3.8 5 7 5c2 0 3.7 1.1 5 2.7C13.3 6.1 15 5 17 5c3.2 0 5.4 3.1 4 6.3-2 4.7-9 9.2-9 9.2z"/>
                     </svg>
                     <span id="wishlistBadge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-terracotta text-carta text-[10px] font-medium flex items-center justify-center">0</span>
                 </button>
 
-                <button id="openCartBtn" type="button" class="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full bg-carbone hover:bg-terracotta text-carta text-xs uppercase tracking-[0.14em] font-medium transition-colors duration-200 shadow-tattile">
+                <button id="openCartBtn" type="button" aria-label="Apri il carrello" class="inline-flex items-center gap-1 sm:gap-2.5 px-2 sm:px-5 py-2.5 rounded-full bg-carbone hover:bg-terracotta text-carta text-xs uppercase tracking-[0.14em] font-medium transition-colors duration-200 shadow-tattile">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                         <path d="M6 7h12l1 13H5L6 7z"/>
                         <path d="M9 7V5a3 3 0 016 0v2"/>
@@ -125,8 +125,24 @@
                     <span class="hidden sm:inline">Carrello</span>
                     <span id="cartCountBadge" class="px-1.5 py-0.5 rounded-full bg-carta text-carbone text-[11px] font-semibold leading-none">0</span>
                 </button>
+                <button
+                    id="mobileMenuToggle"
+                    type="button"
+                    aria-label="Apri il menu di navigazione"
+                    aria-controls="mobileMenu"
+                    aria-expanded="false"
+                    class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-bordo text-carbone hover:bg-travertino md:hidden"
+                >
+                    <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
             </div>
         </div>
+        <nav id="mobileMenu" aria-label="Navigazione mobile" class="hidden flex-col gap-1 border-t border-bordo/80 bg-carta px-4 py-3 md:hidden">
+            <a href="#top" class="rounded-xl px-3 py-3 text-xs uppercase tracking-[0.12em] text-carboneSoft hover:bg-travertino">Inizio</a>
+            <a href="#catalogo" class="rounded-xl px-3 py-3 text-xs uppercase tracking-[0.12em] text-carboneSoft hover:bg-travertino">Catalogo</a>
+        </nav>
     </header>
 
     <!-- HERO STOREFRONT COMPATTO E MATERICO -->
@@ -1027,6 +1043,22 @@
 
             // Event Listeners
             document.addEventListener('DOMContentLoaded', () => {
+                const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+                const mobileMenu = document.getElementById('mobileMenu');
+                mobileMenuToggle.addEventListener('click', () => {
+                    const isOpen = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+                    mobileMenuToggle.setAttribute('aria-expanded', String(!isOpen));
+                    mobileMenuToggle.setAttribute('aria-label', isOpen ? 'Apri il menu di navigazione' : 'Chiudi il menu di navigazione');
+                    mobileMenu.classList.toggle('hidden', isOpen);
+                });
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                        mobileMenuToggle.setAttribute('aria-label', 'Apri il menu di navigazione');
+                    });
+                });
+
                 renderShop();
                 updateCartUI();
 

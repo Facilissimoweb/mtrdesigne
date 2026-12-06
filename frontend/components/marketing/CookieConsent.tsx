@@ -41,7 +41,6 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
     try {
       const savedPreference = window.localStorage.getItem(CONSENT_STORAGE_KEY);
       if (savedPreference === null) {
-        setBannerOpen(true);
         return;
       }
 
@@ -56,7 +55,6 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
     } catch (error) {
       console.error('Unable to read cookie preferences:', error);
       setStorageError('Non è stato possibile leggere o salvare la preferenza in questo browser.');
-      setBannerOpen(true);
     }
   }, []);
 
@@ -110,8 +108,8 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
             </div>
             <h2>Le tue preferenze cookie</h2>
             <p>
-              Il sito non integra analytics proprietari. Le anteprime caricano servizi esterni solo se lo
-              consenti; puoi cambiare scelta in qualsiasi momento dal footer.
+              Le pagine locali sono sempre disponibili. Il consenso viene richiesto solo per anteprime ospitate
+              direttamente su siti esterni; puoi cambiare scelta dal footer.
             </p>
             <Link href="/cookie-policy">Leggi la Cookie policy</Link>
           </div>
@@ -126,7 +124,7 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
                 />
                 <span>
                   <strong>Contenuti esterni</strong>
-                  <small>Consente le anteprime Canva e Flusso e il caricamento delle relative risorse.</small>
+                  <small>Consente di caricare anteprime ospitate direttamente su siti esterni, come Canva.</small>
                 </span>
               </label>
               <div className="cookie-banner__actions">
