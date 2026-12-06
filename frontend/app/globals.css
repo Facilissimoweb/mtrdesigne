@@ -743,6 +743,10 @@ textarea:focus-visible {
   background: #e7debd;
 }
 
+.project-art--amala {
+  background: #211e1d;
+}
+
 .project-art--terra .project-art__shape {
   width: 68%;
   height: 50%;

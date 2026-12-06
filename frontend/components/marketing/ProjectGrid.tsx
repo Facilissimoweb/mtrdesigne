@@ -21,10 +21,13 @@ const projects: {
   artwork: string;
   detail?: string;
   coverUrl?: string;
+  coverImage?: string;
   previewImage?: string;
   previewUrl?: string;
   landingUrl?: string;
   openLabel?: string;
+  embedPreview?: boolean;
+  isConcept?: boolean;
   highlights?: string[];
 }[] = [
   {
@@ -72,6 +75,23 @@ const projects: {
     ],
   },
   {
+    name: 'A.M.A. La Pizza',
+    category: 'Siti Vetrina',
+    description: <>Sito vetrina e <strong>logo riprogettati da me</strong> quando lavoravo come Facilissimo Web</>,
+    artwork: 'amala',
+    coverImage: '/ama-la-pizza-preview.jpeg',
+    landingUrl: 'https://amalapizza.it/',
+    openLabel: 'Visita il sito A.M.A. La Pizza',
+    embedPreview: false,
+    isConcept: false,
+    highlights: [
+      'Progettazione e realizzazione del sito vetrina per A.M.A. La Pizza',
+      'Riprogettazione del logo del locale',
+      'Contenuti aggiornabili in autonomia dal cliente',
+      'Lavoro realizzato da me quando la mia attività si chiamava Facilissimo Web',
+    ],
+  },
+  {
     name: 'Onda',
     category: 'Web App',
     description: <><strong>Contenuti e strumenti</strong> in un unico spazio</>,
@@ -104,6 +124,7 @@ export default function ProjectGrid({
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('Tutti');
   const [activeProject, setActiveProject] = useState<(typeof projects)[number] | null>(null);
   const hasPreview = Boolean(activeProject?.previewUrl || activeProject?.landingUrl);
+  const hasEmbeddedPreview = hasPreview && activeProject?.embedPreview !== false;
   const activePreviewUrl = activeProject?.previewUrl ?? activeProject?.landingUrl;
   const canLoadActivePreview = canLoadProjectUrl(activePreviewUrl, externalContentAllowed);
   const openerRef = useRef<HTMLButtonElement>(null);
@@ -176,23 +197,33 @@ export default function ProjectGrid({
         {visibleProjects.map((project) => (
           <article className="project-card" key={project.name}>
             <div
-              className={`project-art project-art--${project.artwork}${project.coverUrl ? ' project-art--phone' : ''}`}
+              className={`project-art project-art--${project.artwork}${project.coverUrl || project.coverImage ? ' project-art--phone' : ''}`}
               aria-hidden="true"
             >
-              <span className="project-art__label">{project.category} · Concept</span>
-              {project.coverUrl ? (
+              <span className="project-art__label">
+                {project.category} · {project.isConcept === false ? 'Progetto realizzato' : 'Concept'}
+              </span>
+              {project.coverUrl || project.coverImage ? (
                 <div className="project-art__device">
                   <div className="project-art__screen">
-                    {!canLoadProjectUrl(project.coverUrl, externalContentAllowed) && project.previewImage && (
+                    {project.coverImage ? (
                       <Image
                         alt=""
                         className="project-art__image"
                         fill
-                        sizes="190px"
+                        sizes="(max-width: 699px) 85vw, 190px"
+                        src={project.coverImage}
+                      />
+                    ) : !canLoadProjectUrl(project.coverUrl, externalContentAllowed) && project.previewImage ? (
+                      <Image
+                        alt=""
+                        className="project-art__image"
+                        fill
+                        sizes="(max-width: 699px) 85vw, 190px"
                         src={project.previewImage}
                       />
-                    )}
-                    {canLoadProjectUrl(project.coverUrl, externalContentAllowed) && (
+                    ) : null}
+                    {project.coverUrl && canLoadProjectUrl(project.coverUrl, externalContentAllowed) && (
                       <iframe
                         aria-hidden="true"
                         className="project-art__cover"
@@ -239,11 +270,11 @@ export default function ProjectGrid({
         ))}
       </div>
       <p className="concept-note">
-        I progetti mostrati sono <strong>concept dimostrativi</strong>, creati per illustrare direzione creativa e approccio.
+        Il portfolio raccoglie <strong>concept dimostrativi e lavori realizzati per clienti</strong>, indicati come tali nelle schede.
       </p>
       {activeProject && (
         <div
-          className={`pillar-modal-backdrop${hasPreview ? ' pillar-modal-backdrop--preview' : ''}`}
+          className={`pillar-modal-backdrop${hasEmbeddedPreview ? ' pillar-modal-backdrop--preview' : ''}`}
           onClick={(event) => {
             if (event.target === event.currentTarget) closeDialog();
           }}
@@ -251,7 +282,7 @@ export default function ProjectGrid({
           <div
             aria-labelledby="project-modal-title"
             aria-modal="true"
-            className={`pillar-modal project-modal${hasPreview ? ' project-modal--preview' : ''}`}
+            className={`pillar-modal project-modal${hasEmbeddedPreview ? ' project-modal--preview' : ''}`}
             ref={dialogRef}
             role="dialog"
             tabIndex={-1}
@@ -265,7 +296,9 @@ export default function ProjectGrid({
             >
               <span aria-hidden="true">×</span>
             </button>
-            <span className="eyebrow">{activeProject.category} · Concept</span>
+            <span className="eyebrow">
+              {activeProject.category} · {activeProject.isConcept === false ? 'Progetto realizzato' : 'Concept'}
+            </span>
             <h2 id="project-modal-title">{activeProject.name}</h2>
             {activeProject.previewUrl || activeProject.landingUrl ? (
               <>
@@ -294,29 +327,33 @@ export default function ProjectGrid({
                     </a>
                   ) : (
                     <button className="project-modal__app-link" onClick={openCookiePreferences} type="button">
-                      Gestisci il consenso per aprire l’anteprima
+                      {activeProject.embedPreview === false
+                        ? 'Gestisci il consenso per visitare il sito'
+                        : 'Gestisci il consenso per aprire l’anteprima'}
                     </button>
                   )
                 )}
-                <div className={`project-modal__embed${hasPreview ? ' project-modal__embed--preview' : ''}`}>
-                  {canLoadActivePreview ? (
-                    <iframe
-                      allow="fullscreen"
-                      allowFullScreen
-                      loading="lazy"
-                      sandbox="allow-scripts allow-forms"
-                      src={activeProject.previewUrl ?? activeProject.landingUrl}
-                      title={`Anteprima ${activeProject.name}`}
-                    />
-                  ) : (
-                    <div className="project-modal__blocked">
-                      <p>Per caricare questa anteprima occorre consentire i contenuti esterni.</p>
-                      <button className="cookie-button cookie-button--primary" onClick={openCookiePreferences} type="button">
-                        Gestisci preferenze
-                      </button>
-                    </div>
-                  )}
-                </div>
+                {hasEmbeddedPreview && (
+                  <div className={`project-modal__embed${hasPreview ? ' project-modal__embed--preview' : ''}`}>
+                    {canLoadActivePreview ? (
+                      <iframe
+                        allow="fullscreen"
+                        allowFullScreen
+                        loading="lazy"
+                        sandbox="allow-scripts allow-forms"
+                        src={activeProject.previewUrl ?? activeProject.landingUrl}
+                        title={`Anteprima ${activeProject.name}`}
+                      />
+                    ) : (
+                      <div className="project-modal__blocked">
+                        <p>Per caricare questa anteprima occorre consentire i contenuti esterni.</p>
+                        <button className="cookie-button cookie-button--primary" onClick={openCookiePreferences} type="button">
+                          Gestisci preferenze
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
               </>
             ) : (
               <p className="project-modal__detail">{activeProject.detail}</p>
