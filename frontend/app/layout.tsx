@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { CookieConsentProvider } from '@/components/marketing/CookieConsent';
+import PageReveal from '@/components/marketing/PageReveal';
 import SiteFooter from '@/components/marketing/SiteFooter';
 import SiteHeader from '@/components/marketing/SiteHeader';
 import './globals.css';
@@ -23,6 +24,7 @@ export default function RootLayout({
       <body>
         <CookieConsentProvider>
           <SiteHeader />
+          <PageReveal />
           <main id="contenuto" className="site-main">{children}</main>
           <SiteFooter />
         </CookieConsentProvider>
