@@ -123,13 +123,14 @@ export default function Home() {
         <div className="shell blog-preview">
           <div>
             <span className="eyebrow">Blog & News</span>
-            <h2 className="section-title">Idee e appunti, <em>in arrivo.</em></h2>
+            <h2 className="section-title">Intelligenza artificiale e <em>design umano.</em></h2>
             <p className="blog-preview__copy">
-              Sto preparando uno spazio dedicato a design, esperienze digitali e progetti. I primi contenuti arriveranno presto.
+              Nel primo articolo esploro come l’AI può affiancare il lavoro di design senza sostituire ascolto,
+              sensibilità e scelte consapevoli.
             </p>
           </div>
-          <Link className="text-link" href="/blog">
-            Vai a Blog & News <span aria-hidden="true">↗</span>
+          <Link className="text-link" href="/blog/intelligenza-artificiale-design">
+            Leggi il primo articolo <span aria-hidden="true">↗</span>
           </Link>
         </div>
       </section>

@@ -54,7 +54,9 @@ export default function PrivacyPolicyPage() {
             Anche se le pagine Terra Forma sono ospitate sul sito, richiamano attualmente Google Fonts, Tailwind
             CSS CDN e immagini Unsplash. Quando vengono caricate, questi fornitori possono ricevere dati tecnici
             della connessione e applicano le proprie informative. Il consenso richiesto dal sito riguarda invece
-            le anteprime il cui indirizzo è direttamente ospitato su un dominio esterno.
+            le anteprime il cui indirizzo è direttamente ospitato su un dominio esterno. I pulsanti di condivisione
+            degli articoli aprono WhatsApp, LinkedIn o Facebook solo quando li selezioni; il servizio scelto riceve
+            l’indirizzo dell’articolo secondo le proprie informative.
           </p>
         </article>
 
