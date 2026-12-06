@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createWhatsAppLink } from '@/lib/contact';
 
 const pillars = [
   {
@@ -61,8 +62,6 @@ const pillars = [
     ],
   },
 ];
-
-const whatsappNumber = '393793603321';
 
 export default function Pillars() {
   const [activePillar, setActivePillar] = useState<(typeof pillars)[number] | null>(null);
@@ -172,7 +171,7 @@ export default function Pillars() {
             <div className="pillar-modal__footer">
               <a
                 className="pillar-modal__whatsapp"
-                href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Ciao Teresa, vorrei saperne di più su ${activePillar.title.toLowerCase()}.`)}`}
+                href={createWhatsAppLink(`Ciao Teresa, vorrei saperne di più su ${activePillar.title.toLowerCase()}.`)}
                 rel="noopener noreferrer"
                 target="_blank"
               >

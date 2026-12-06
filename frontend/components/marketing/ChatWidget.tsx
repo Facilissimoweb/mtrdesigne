@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { createWhatsAppLink } from '@/lib/contact';
 
 type ChatMessage = {
   role: 'user' | 'assistant';
@@ -31,6 +32,15 @@ export default function ChatWidget() {
   const messagesRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const wasOpenRef = useRef(false);
+  const projectNotes = messages
+    .filter((message) => message.role === 'user')
+    .slice(-4)
+    .map((message) => message.content.trim())
+    .join('\n')
+    .slice(0, 1600);
+  const whatsappMessage = projectNotes
+    ? `Ciao Teresa, arrivo dalla chat del sito e vorrei parlare di un possibile progetto.\n\nQuello che ho raccontato:\n${projectNotes}`
+    : 'Ciao Teresa, arrivo dalla chat del sito e vorrei parlare di un possibile progetto.';
 
   useEffect(() => {
     if (isOpen) inputRef.current?.focus();
@@ -103,7 +113,7 @@ export default function ChatWidget() {
         <header className="chat-panel__header">
           <div>
             <span className="eyebrow">Assistente virtuale</span>
-            <h2 id="chat-panel-title">Parliamone</h2>
+            <h2 id="chat-panel-title">Parliamone / Contatti</h2>
           </div>
           <button
             aria-label="Chiudi la chat"
@@ -140,9 +150,18 @@ export default function ChatWidget() {
           </button>
         </form>
         <p className="chat-panel__notice">
-          Risposte generate con AI tramite Groq. Non inserire dati personali o sensibili.{' '}
+          Sono un’assistente AI per un primo confronto, non sostituisco Teresa. Non inserire dati personali o sensibili.{' '}
           <a href="/privacy-policy">Privacy</a>
+          {' '}· Il passaggio a WhatsApp include i tuoi messaggi: controllali prima di inviarli.
         </p>
+        <a
+          className="chat-panel__whatsapp"
+          href={createWhatsAppLink(whatsappMessage)}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          Continua su WhatsApp <span aria-hidden="true">↗</span>
+        </a>
       </section>
       <button
         aria-controls="groq-chat-panel"
@@ -157,7 +176,7 @@ export default function ChatWidget() {
           <path d="M4.5 5.5h15v11h-8l-5.5 3v-14Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.7" />
           <path d="M8 9.5h8M8 13h5" stroke="currentColor" strokeLinecap="round" strokeWidth="1.7" />
         </svg>
-        <span>{isOpen ? 'Chiudi chat' : 'Chatta'}</span>
+        <span>{isOpen ? 'Chiudi chat' : 'Parliamone'}</span>
       </button>
     </div>
   );

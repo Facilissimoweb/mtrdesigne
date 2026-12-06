@@ -1,16 +1,17 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import ContactForm from '@/components/marketing/ContactForm';
+import { createWhatsAppLink, PHONE_LINK } from '@/lib/contact';
 
 export const metadata: Metadata = {
-  title: 'Contatti',
+  title: 'Parliamone / Contatti',
 };
 
 export default function ContactPage() {
   return (
     <>
       <section className="shell page-intro">
-        <span className="eyebrow">Contatti</span>
+        <span className="eyebrow">Parliamone / Contatti</span>
         <h1 className="display-title">Il prossimo progetto potrebbe <em>iniziare qui.</em></h1>
         <p className="page-intro__copy">
           Hai un’idea, una domanda o vuoi capire da dove partire? <strong>Raccontamela: ogni buon progetto comincia con un confronto.</strong>
@@ -35,6 +36,18 @@ export default function ContactPage() {
               <strong>Macerata, Marche</strong><br />
               Incontro online disponibile ovunque.
             </p>
+            <p className="contact-details__phone">
+              <strong>Telefono e WhatsApp</strong><br />
+              <a href={`tel:${PHONE_LINK}`}>379 360 3321</a>
+            </p>
+            <a
+              className="contact-details__whatsapp"
+              href={createWhatsAppLink('Ciao Teresa, arrivo dal sito e vorrei parlare di un possibile progetto.')}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Scrivimi su WhatsApp <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </aside>
         <ContactForm />

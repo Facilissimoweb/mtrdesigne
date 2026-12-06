@@ -33,8 +33,9 @@ export default function PrivacyPolicyPage() {
         <article className="legal-section">
           <h2>Dati e modulo contatti</h2>
           <p>
-            Il modulo presente sul sito è attualmente dimostrativo: la compilazione non invia né archivia i dati.
-            Non inserire informazioni personali in attesa che il modulo venga collegato a un servizio di invio.
+            Compilando il modulo, i dati inseriti vengono usati per preparare un messaggio su WhatsApp. Non vengono
+            inviati dal sito: si apre WhatsApp e il messaggio viene trasmesso solo se premi “Invia” nell’app.
+            Dopo l’invio, il trattamento avviene secondo l’informativa di WhatsApp.
           </p>
         </article>
 
@@ -64,7 +65,8 @@ export default function PrivacyPolicyPage() {
             una risposta. La chat non salva la conversazione nel sito; l’indirizzo IP viene usato temporaneamente
             in memoria per limitare gli invii e non viene archiviato in un database. Groq e il provider che
             ospita il sito possono trattare dati tecnici secondo le rispettive informative. Non inserire dati
-            personali o sensibili nella chat. Per maggiori informazioni consulta l’
+            personali o sensibili nella chat. Il pulsante WhatsApp apre un messaggio che viene inviato solo dopo
+            la tua conferma nell’app. Per maggiori informazioni consulta l’
             <a href="https://groq.com/privacy-policy/" rel="noopener noreferrer" target="_blank">informativa privacy di Groq</a>.
           </p>
         </article>

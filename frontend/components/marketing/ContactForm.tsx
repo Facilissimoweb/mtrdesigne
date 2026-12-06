@@ -1,12 +1,39 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
+import { createWhatsAppLink } from '@/lib/contact';
 
 export default function ContactForm() {
   const [showNotice, setShowNotice] = useState(false);
+  const [whatsappFallback, setWhatsappFallback] = useState('');
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const projectTypes: Record<string, string> = {
+      strategia: 'Consulenza strategica & UX/UI',
+      web: 'Sito web o web app',
+      gestito: 'Formula Sito Gestito',
+      identita: 'Identità visiva & grafica',
+      altro: 'Da definire insieme',
+    };
+    const projectType = projectTypes[String(formData.get('projectType'))] ?? 'Da definire insieme';
+    const message = [
+      `Ciao Teresa, mi chiamo ${String(formData.get('name')).trim()}.`,
+      `Vorrei parlare di un possibile progetto: ${projectType}.`,
+      `La mia email è ${String(formData.get('email')).trim()}.`,
+      '',
+      String(formData.get('message')).trim(),
+    ].join('\n');
+
+    const whatsappUrl = createWhatsAppLink(message);
+    const whatsappWindow = window.open(whatsappUrl, '_blank');
+    if (whatsappWindow) {
+      whatsappWindow.opener = null;
+      setWhatsappFallback('');
+    } else {
+      setWhatsappFallback(whatsappUrl);
+    }
     setShowNotice(true);
   }
 
@@ -36,15 +63,29 @@ export default function ContactForm() {
         <textarea id="contact-message" name="message" required rows={5} />
       </div>
       <p className="form-note">
-        Il modulo è pronto per essere collegato a EmailJS o Supabase. <strong>Al momento non invia né archivia i dati.</strong>
+        Si aprirà WhatsApp con il messaggio già pronto. Controllalo e premi <strong>Invia</strong> per contattarmi.
       </p>
       <button className="button-link" type="submit">
-        Verifica il messaggio <span aria-hidden="true">↗</span>
+        Continua su WhatsApp <span aria-hidden="true">↗</span>
       </button>
       {showNotice && (
-        <p aria-live="polite" className="form-status" role="status">
-          I campi sono compilati correttamente, ma il modulo non è ancora collegato a un servizio di invio. <strong>Nessun dato è stato trasmesso.</strong>
-        </p>
+        <>
+          <p aria-live="polite" className="form-status" role="status">
+            {whatsappFallback
+              ? 'Il browser ha bloccato l’apertura automatica. Usa il link qui sotto; il messaggio sarà inviato solo quando premerai Invia in WhatsApp.'
+              : 'WhatsApp si è aperto con il messaggio pronto. Sarà inviato solo quando premerai Invia nell’app.'}
+          </p>
+          {whatsappFallback && (
+            <a
+              className="button-link contact-form__whatsapp-fallback"
+              href={whatsappFallback}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Apri WhatsApp <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </>
       )}
     </form>
   );

@@ -73,8 +73,8 @@ export default function SiteHeader() {
           >
             <span aria-hidden="true" className="nav-link__marker" />
             <span className="nav-link__copy">
-              <span className="nav-link__label">Parliamone</span>
-              <small className="nav-link__description">Il prossimo progetto potrebbe iniziare qui.</small>
+              <span className="nav-link__label">Parliamone / Contatti</span>
+              <small className="nav-link__description">Un primo confronto sul tuo progetto.</small>
             </span>
             <span aria-hidden="true">↗</span>
           </Link>
