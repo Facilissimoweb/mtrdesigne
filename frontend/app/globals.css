@@ -654,6 +654,55 @@ textarea:focus-visible {
   transition: transform 220ms ease;
 }
 
+.project-art--phone {
+  min-height: 360px;
+}
+
+.project-art--phone .project-art__label {
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.project-art__device {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  width: min(190px, 58vw);
+  height: 316px;
+  padding: 12px 6px 6px;
+  transform: translateY(18px);
+  border: 2px solid #30312e;
+  border-radius: 28px;
+  background: #30312e;
+  box-shadow: 0 14px 28px rgba(30, 31, 29, 0.22);
+  box-sizing: border-box;
+}
+
+.project-art__device::before {
+  position: absolute;
+  z-index: 2;
+  top: 5px;
+  left: 50%;
+  width: 28px;
+  height: 3px;
+  border-radius: 999px;
+  background: #62635f;
+  content: '';
+  transform: translateX(-50%);
+}
+
+.project-art__screen {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--paper);
+}
+
 .project-card:hover .project-art {
   transform: translateY(-4px);
 }
@@ -1630,6 +1679,10 @@ textarea:focus-visible {
     min-height: 340px;
   }
 
+  .project-art--phone {
+    min-height: 360px;
+  }
+
   .cta-panel {
     padding: 70px 60px;
   }
@@ -1764,6 +1817,10 @@ textarea:focus-visible {
 
   .project-grid--preview .project-art {
     min-height: 300px;
+  }
+
+  .project-grid--preview .project-art--phone {
+    min-height: 360px;
   }
 }
 

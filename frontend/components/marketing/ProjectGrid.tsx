@@ -158,9 +158,37 @@ export default function ProjectGrid({
       <div className={`project-grid${limit ? ' project-grid--preview' : ''}`}>
         {visibleProjects.map((project) => (
           <article className="project-card" key={project.name}>
-            <div className={`project-art project-art--${project.artwork}`} aria-hidden="true">
+            <div
+              className={`project-art project-art--${project.artwork}${project.coverUrl ? ' project-art--phone' : ''}`}
+              aria-hidden="true"
+            >
               <span className="project-art__label">{project.category} · Concept</span>
-              {project.previewImage ? (
+              {project.coverUrl ? (
+                <div className="project-art__device">
+                  <div className="project-art__screen">
+                    {!externalContentAllowed && project.previewImage && (
+                      <Image
+                        alt=""
+                        className="project-art__image"
+                        fill
+                        sizes="190px"
+                        src={project.previewImage}
+                      />
+                    )}
+                    {externalContentAllowed && (
+                      <iframe
+                        aria-hidden="true"
+                        className="project-art__cover"
+                        loading="lazy"
+                        sandbox="allow-scripts allow-forms"
+                        src={project.coverUrl}
+                        tabIndex={-1}
+                        title={`Copertina ${project.name}`}
+                      />
+                    )}
+                  </div>
+                </div>
+              ) : project.previewImage ? (
                 <Image
                   alt=""
                   className="project-art__image"
@@ -170,17 +198,6 @@ export default function ProjectGrid({
                 />
               ) : (
                 <span className="project-art__shape" />
-              )}
-              {project.coverUrl && externalContentAllowed && (
-                <iframe
-                  aria-hidden="true"
-                  className="project-art__cover"
-                  loading="lazy"
-                  sandbox="allow-scripts allow-forms"
-                  src={project.coverUrl}
-                  tabIndex={-1}
-                  title={`Copertina ${project.name}`}
-                />
               )}
             </div>
             <div className="project-card__details">
