@@ -2331,8 +2331,40 @@ textarea:focus-visible {
     bottom: 14px;
   }
 
+  .chat-widget--open {
+    inset: 0;
+    z-index: 210;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    align-items: stretch;
+    gap: 0;
+  }
+
   .chat-panel {
     width: min(390px, calc(100vw - 28px));
     height: min(560px, calc(100dvh - 96px));
+  }
+
+  .chat-widget--open .chat-panel {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .chat-widget--open .chat-widget__toggle {
+    display: none;
+  }
+
+  .chat-widget--open .chat-panel__header {
+    padding-top: max(18px, env(safe-area-inset-top));
+  }
+
+  .chat-widget--open .chat-panel__form {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
   }
 }

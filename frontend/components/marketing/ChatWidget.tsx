@@ -100,7 +100,7 @@ export default function ChatWidget() {
   }
 
   return (
-    <div className="chat-widget">
+    <div className={`chat-widget${isOpen ? ' chat-widget--open' : ''}`}>
       <section
         aria-labelledby="chat-panel-title"
         className="chat-panel"
