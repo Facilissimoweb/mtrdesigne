@@ -1624,6 +1624,23 @@ textarea:focus-visible {
   cursor: pointer;
 }
 
+@media (max-width: 699px) {
+  .project-art--phone {
+    min-height: clamp(475px, 136vw, 560px);
+  }
+
+  .project-art__device {
+    width: min(340px, 88vw, calc(100vw - 60px));
+    height: clamp(430px, 126vw, 500px);
+    transform: translateY(16px);
+    border-radius: 36px;
+  }
+
+  .project-art__screen {
+    border-radius: 25px;
+  }
+}
+
 @media (min-width: 700px) {
   .shell {
     width: min(100% - 72px, 1180px);

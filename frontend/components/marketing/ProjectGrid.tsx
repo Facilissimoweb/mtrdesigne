@@ -28,17 +28,18 @@ const projects: {
   highlights?: string[];
 }[] = [
   {
-    name: 'Terra Forma · Landing',
-    category: 'Landing Page',
-    description: <>Un’esperienza digitale per la ceramica artigianale <strong>Terra Forma</strong></>,
+    name: 'Terra Forma · Identità Visiva',
+    category: 'Identità Visiva',
+    description: <>La costruzione del marchio Terra Forma, dal segno geometrico <strong>all’identità visiva completa</strong></>,
     artwork: 'terra',
-    coverUrl: '/terra-forma-ceramica.html',
+    coverUrl: '/terra-forma-identita.html',
     previewImage: '/terra-forma.webp',
-    landingUrl: '/terra-forma-ceramica.html',
+    landingUrl: '/terra-forma-identita.html',
+    openLabel: 'Apri la scheda completa',
     highlights: [
-      'Collezione interattiva di ceramiche artigianali',
-      'Identità visiva ispirata a materiali e colori naturali',
-      'Dettagli di prodotto, filosofia del brand e cura del packaging',
+      'Costruzione geometrica del marchio e varianti del logotipo',
+      'Palette cromatica materica e sistema tipografico',
+      'Applicazioni digitali, line art e packaging',
     ],
   },
   {
@@ -57,18 +58,17 @@ const projects: {
     ],
   },
   {
-    name: 'Terra Forma · Identità Visiva',
-    category: 'Identità Visiva',
-    description: <>La costruzione del marchio Terra Forma, dal segno geometrico <strong>all’identità visiva completa</strong></>,
+    name: 'Terra Forma · Landing',
+    category: 'Landing Page',
+    description: <>Un’esperienza digitale per la ceramica artigianale <strong>Terra Forma</strong></>,
     artwork: 'terra',
-    coverUrl: '/terra-forma-identita.html',
+    coverUrl: '/terra-forma-ceramica.html',
     previewImage: '/terra-forma.webp',
-    landingUrl: '/terra-forma-identita.html',
-    openLabel: 'Apri la scheda completa',
+    landingUrl: '/terra-forma-ceramica.html',
     highlights: [
-      'Costruzione geometrica del marchio e varianti del logotipo',
-      'Palette cromatica materica e sistema tipografico',
-      'Applicazioni digitali, line art e packaging',
+      'Collezione interattiva di ceramiche artigianali',
+      'Identità visiva ispirata a materiali e colori naturali',
+      'Dettagli di prodotto, filosofia del brand e cura del packaging',
     ],
   },
   {
