@@ -24,6 +24,7 @@ const projects: {
   previewImage?: string;
   previewUrl?: string;
   landingUrl?: string;
+  openLabel?: string;
   highlights?: string[];
 }[] = [
   {
@@ -58,10 +59,17 @@ const projects: {
   {
     name: 'Terra Forma · Identità Visiva',
     category: 'Identità Visiva',
-    description: <>Un’identità <strong>ispirata alla materia naturale</strong></>,
+    description: <>La costruzione del marchio Terra Forma, dal segno geometrico <strong>all’identità visiva completa</strong></>,
     artwork: 'terra',
+    coverUrl: '/terra-forma-identita.html',
     previewImage: '/terra-forma.webp',
-    detail: "Costruito attorno a palette materiche, tipografia espressiva e spaziature equilibrate per dare al progetto una voce riconoscibile e coerente su ogni punto di contatto. Ogni scelta visiva ha un ruolo preciso: valorizzare il messaggio, trasmettere solidità e restare chiara e gestibile anche nell'uso quotidiano.",
+    landingUrl: '/terra-forma-identita.html',
+    openLabel: 'Apri la scheda completa',
+    highlights: [
+      'Costruzione geometrica del marchio e varianti del logotipo',
+      'Palette cromatica materica e sistema tipografico',
+      'Applicazioni digitali, line art e packaging',
+    ],
   },
   {
     name: 'Onda',
@@ -279,9 +287,9 @@ export default function ProjectGrid({
                       rel="noopener noreferrer"
                       target="_blank"
                     >
-                      {activeProject.previewUrl
+                      {activeProject.openLabel ?? (activeProject.previewUrl
                         ? 'Apri l’app in una scheda dedicata'
-                        : 'Apri la landing in una scheda dedicata'}{' '}
+                        : 'Apri la landing in una scheda dedicata')}{' '}
                       <span aria-hidden="true">↗</span>
                     </a>
                   ) : (
