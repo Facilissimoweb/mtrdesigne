@@ -88,6 +88,7 @@ export default function ProjectGrid({
   const { externalContentAllowed, openCookiePreferences } = useCookieConsent();
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('Tutti');
   const [activeProject, setActiveProject] = useState<(typeof projects)[number] | null>(null);
+  const hasPreview = Boolean(activeProject?.previewUrl || activeProject?.landingUrl);
   const openerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -208,7 +209,7 @@ export default function ProjectGrid({
       </p>
       {activeProject && (
         <div
-          className={`pillar-modal-backdrop${activeProject.previewUrl ? ' pillar-modal-backdrop--app' : ''}`}
+          className={`pillar-modal-backdrop${hasPreview ? ' pillar-modal-backdrop--preview' : ''}`}
           onClick={(event) => {
             if (event.target === event.currentTarget) closeDialog();
           }}
@@ -216,7 +217,7 @@ export default function ProjectGrid({
           <div
             aria-labelledby="project-modal-title"
             aria-modal="true"
-            className={`pillar-modal project-modal${activeProject.previewUrl ? ' project-modal--app' : ''}`}
+            className={`pillar-modal project-modal${hasPreview ? ' project-modal--preview' : ''}`}
             ref={dialogRef}
             role="dialog"
             tabIndex={-1}
@@ -234,36 +235,36 @@ export default function ProjectGrid({
             <h2 id="project-modal-title">{activeProject.name}</h2>
             {activeProject.previewUrl || activeProject.landingUrl ? (
               <>
-                {activeProject.highlights && activeProject.previewUrl && (
+                {activeProject.highlights && (
                   <details className="project-modal__features">
-                    <summary>Caratteristiche principali</summary>
+                    <summary>
+                      {activeProject.previewUrl ? 'Caratteristiche principali' : 'Dettagli del progetto'}
+                    </summary>
                     <ul className="project-modal__highlights">
                       {activeProject.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
                     </ul>
                   </details>
                 )}
-                {activeProject.highlights && !activeProject.previewUrl && (
-                  <ul className="project-modal__highlights">
-                    {activeProject.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
-                  </ul>
-                )}
-                {activeProject.previewUrl && (
+                {hasPreview && (
                   externalContentAllowed ? (
                     <a
                       className="project-modal__app-link"
-                      href={activeProject.previewUrl}
+                      href={activeProject.previewUrl ?? activeProject.landingUrl}
                       rel="noopener noreferrer"
                       target="_blank"
                     >
-                      Apri l’app in una scheda dedicata <span aria-hidden="true">↗</span>
+                      {activeProject.previewUrl
+                        ? 'Apri l’app in una scheda dedicata'
+                        : 'Apri la landing in una scheda dedicata'}{' '}
+                      <span aria-hidden="true">↗</span>
                     </a>
                   ) : (
                     <button className="project-modal__app-link" onClick={openCookiePreferences} type="button">
-                      Gestisci il consenso per aprire l’app
+                      Gestisci il consenso per aprire l’anteprima
                     </button>
                   )
                 )}
-                <div className={`project-modal__embed${activeProject.previewUrl ? ' project-modal__embed--app' : ''}`}>
+                <div className={`project-modal__embed${hasPreview ? ' project-modal__embed--preview' : ''}`}>
                   {externalContentAllowed ? (
                     <iframe
                       allow="fullscreen"

@@ -830,17 +830,17 @@ textarea:focus-visible {
   border: 0;
 }
 
-.project-modal__embed--app {
+.project-modal__embed--preview {
   min-height: 0;
   flex: 1 1 auto;
   aspect-ratio: auto;
 }
 
-.pillar-modal-backdrop--app {
+.pillar-modal-backdrop--preview {
   overflow: hidden;
 }
 
-.project-modal--app {
+.project-modal--preview {
   display: flex;
   width: min(100%, 1000px);
   height: min(90vh, 900px);
@@ -851,7 +851,7 @@ textarea:focus-visible {
   padding: 24px;
 }
 
-.project-modal--app h2 {
+.project-modal--preview h2 {
   margin: 0 54px 0 0;
   font-size: clamp(1.8rem, 4vw, 2.4rem);
 }
@@ -885,12 +885,12 @@ textarea:focus-visible {
 }
 
 @media (max-width: 699px) {
-  .pillar-modal-backdrop--app {
+  .pillar-modal-backdrop--preview {
     padding: 0;
     place-items: stretch;
   }
 
-  .project-modal--app {
+  .project-modal--preview {
     width: 100%;
     height: 100vh;
     height: 100dvh;
@@ -900,14 +900,31 @@ textarea:focus-visible {
     border-radius: 0;
   }
 
-  .project-modal--app .pillar-modal__close {
+  .project-modal--preview h2 {
+    margin-right: 46px;
+    font-size: clamp(1.45rem, 6vw, 1.9rem);
+    line-height: 1.1;
+  }
+
+  .project-modal--preview .pillar-modal__close {
     top: max(10px, env(safe-area-inset-top));
     right: 12px;
   }
 
-  .project-modal__embed--app {
+  .project-modal__embed--preview {
+    width: min(100%, 430px);
+    align-self: center;
     min-height: 0;
-    border-radius: 10px;
+    border: 6px solid #30312e;
+    border-radius: 30px;
+    background: #30312e;
+  }
+
+  .project-modal__embed--preview iframe {
+    inset: 5px;
+    width: calc(100% - 10px);
+    height: calc(100% - 10px);
+    border-radius: 20px;
   }
 }
 
