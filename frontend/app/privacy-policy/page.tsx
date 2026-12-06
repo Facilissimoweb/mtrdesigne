@@ -58,6 +58,18 @@ export default function PrivacyPolicyPage() {
         </article>
 
         <article className="legal-section">
+          <h2>Chat con assistente AI</h2>
+          <p>
+            Se invii un messaggio nella chat, il testo della conversazione viene trasmesso a Groq per generare
+            una risposta. La chat non salva la conversazione nel sito; l’indirizzo IP viene usato temporaneamente
+            in memoria per limitare gli invii e non viene archiviato in un database. Groq e il provider che
+            ospita il sito possono trattare dati tecnici secondo le rispettive informative. Non inserire dati
+            personali o sensibili nella chat. Per maggiori informazioni consulta l’
+            <a href="https://groq.com/privacy-policy/" rel="noopener noreferrer" target="_blank">informativa privacy di Groq</a>.
+          </p>
+        </article>
+
+        <article className="legal-section">
           <h2>Preferenze</h2>
           <p>
             La preferenza sulle anteprime ospitate su domini esterni viene salvata nel localStorage del browser e

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import ChatWidget from '@/components/marketing/ChatWidget';
 import { CookieConsentProvider } from '@/components/marketing/CookieConsent';
 import PageReveal from '@/components/marketing/PageReveal';
 import SiteFooter from '@/components/marketing/SiteFooter';
@@ -27,6 +28,7 @@ export default function RootLayout({
           <PageReveal />
           <main id="contenuto" className="site-main">{children}</main>
           <SiteFooter />
+          <ChatWidget />
         </CookieConsentProvider>
       </body>
     </html>
