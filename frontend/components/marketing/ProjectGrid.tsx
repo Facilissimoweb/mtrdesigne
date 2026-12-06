@@ -23,10 +23,12 @@ const projects: {
   coverUrl?: string;
   coverImage?: string;
   previewImage?: string;
+  previewImageFit?: 'contain' | 'cover';
   previewUrl?: string;
   landingUrl?: string;
   openLabel?: string;
   embedPreview?: boolean;
+  allowSameOrigin?: boolean;
   isConcept?: boolean;
   highlights?: string[];
 }[] = [
@@ -92,22 +94,29 @@ const projects: {
     ],
   },
   {
-    name: 'Onda',
+    name: 'Rù · Biblioteca Digitale',
     category: 'Web App',
-    description: <><strong>Contenuti e strumenti</strong> in un unico spazio</>,
-    artwork: 'onda',
+    description: <>La tua biblioteca digitale personale: trova libri, importa testi gratuiti o file personali e conserva <strong>progressi, segnalibri e appunti</strong>.</>,
+    artwork: 'ru',
+    coverUrl: 'https://libreria1.vercel.app/',
+    previewImage: '/ru-logo.webp',
+    previewImageFit: 'contain',
+    previewUrl: 'https://libreria1.vercel.app/',
+    openLabel: 'Apri Rù',
+    allowSameOrigin: true,
+    isConcept: false,
+    highlights: [
+      'Ricerca e scoperta di libri',
+      'Aggiunta di testi gratuiti e file personali',
+      'Lettura integrata e salvataggio dei progressi',
+      'Segnalibri e appunti personali',
+    ],
   },
   {
     name: 'Carta Viva',
     category: 'Identità Visiva',
     description: <>Un sistema visivo <strong>essenziale e riconoscibile</strong></>,
     artwork: 'carta',
-  },
-  {
-    name: 'Studio Comune',
-    category: 'Siti Vetrina',
-    description: <>Una presenza online <strong>chiara per uno studio creativo</strong></>,
-    artwork: 'studio',
   },
 ];
 
@@ -217,7 +226,7 @@ export default function ProjectGrid({
                     ) : !canLoadProjectUrl(project.coverUrl, externalContentAllowed) && project.previewImage ? (
                       <Image
                         alt=""
-                        className="project-art__image"
+                        className={`project-art__image${project.previewImageFit === 'contain' ? ' project-art__image--contain' : ''}`}
                         fill
                         sizes="(max-width: 699px) 85vw, 190px"
                         src={project.previewImage}
@@ -228,7 +237,9 @@ export default function ProjectGrid({
                         aria-hidden="true"
                         className="project-art__cover"
                         loading="lazy"
-                        sandbox="allow-scripts allow-forms"
+                        sandbox={project.allowSameOrigin
+                          ? 'allow-scripts allow-forms allow-same-origin'
+                          : 'allow-scripts allow-forms'}
                         src={project.coverUrl}
                         tabIndex={-1}
                         title={`Copertina ${project.name}`}
@@ -340,7 +351,9 @@ export default function ProjectGrid({
                         allow="fullscreen"
                         allowFullScreen
                         loading="lazy"
-                        sandbox="allow-scripts allow-forms"
+                        sandbox={activeProject.allowSameOrigin
+                          ? 'allow-scripts allow-forms allow-same-origin'
+                          : 'allow-scripts allow-forms'}
                         src={activeProject.previewUrl ?? activeProject.landingUrl}
                         title={`Anteprima ${activeProject.name}`}
                       />

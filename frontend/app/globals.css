@@ -743,6 +743,10 @@ textarea:focus-visible {
   background: #e7debd;
 }
 
+.project-art--ru {
+  background: #e7e8dc;
+}
+
 .project-art--amala {
   background: #211e1d;
 }
@@ -809,6 +813,11 @@ textarea:focus-visible {
 
 .project-art__image {
   object-fit: cover;
+}
+
+.project-art__image--contain {
+  object-fit: contain;
+  padding: 18px;
 }
 
 .project-art__cover {
