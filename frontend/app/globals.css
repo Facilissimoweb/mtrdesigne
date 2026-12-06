@@ -2226,6 +2226,34 @@ textarea:focus-visible {
   color: white;
 }
 
+.chat-message__paragraph {
+  margin: 0;
+}
+
+.chat-message__title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.chat-message__list {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.chat-message__list li {
+  padding-left: 2px;
+}
+
+.chat-message__link {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .chat-panel__status,
 .chat-panel__error {
   margin: 0;

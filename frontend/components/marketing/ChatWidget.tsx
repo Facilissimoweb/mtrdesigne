@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import Link from 'next/link';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { createWhatsAppLink } from '@/lib/contact';
 
 type ChatMessage = {
@@ -15,6 +16,150 @@ type ChatApiResponse = {
 
 function isChatApiResponse(value: unknown): value is ChatApiResponse {
   return typeof value === 'object' && value !== null;
+}
+
+const inlineTokenPattern = /\*\*[^*]+\*\*|\[[^\]]+\]\(\/[^)\s]+\)|\/(?:chi-sono|servizi|progetti|contatti|blog|faq|privacy-policy|cookie-policy)\/?|\b(?:Blog\s*(?:\/|&)\s*News|Chi\s+sono|Contatti|Servizi|Progetti|Blog|FAQ|Privacy|Cookie)\b/gi;
+
+const pageRoutes: Record<string, string> = {
+  'chi sono': '/chi-sono',
+  servizi: '/servizi',
+  progetti: '/progetti',
+  contatti: '/contatti',
+  blog: '/blog',
+  'blog / news': '/blog',
+  'blog & news': '/blog',
+  faq: '/faq',
+  privacy: '/privacy-policy',
+  cookie: '/cookie-policy',
+  '/chi-sono': '/chi-sono',
+  '/servizi': '/servizi',
+  '/progetti': '/progetti',
+  '/contatti': '/contatti',
+  '/blog': '/blog',
+  '/faq': '/faq',
+  '/privacy-policy': '/privacy-policy',
+  '/cookie-policy': '/cookie-policy',
+};
+
+function renderInlineText(text: string, keyPrefix: string, strong = false): ReactNode[] {
+  const tokenPattern = new RegExp(inlineTokenPattern.source, 'gi');
+  const parts: ReactNode[] = [];
+  let cursor = 0;
+  let tokenIndex = 0;
+  let match = tokenPattern.exec(text);
+
+  while (match) {
+    if (match.index > cursor) {
+      parts.push(text.slice(cursor, match.index).replace(/\*\*/g, ''));
+    }
+
+    const token = match[0];
+    const key = `${keyPrefix}-${tokenIndex}`;
+    if (token.startsWith('**')) {
+      parts.push(
+        <strong key={key}>
+          {renderInlineText(token.slice(2, -2), key, true)}
+        </strong>,
+      );
+    } else if (token.startsWith('[')) {
+      const linkMatch = token.match(/^\[([^\]]+)\]\((\/[^)\s]+)\)$/);
+      if (linkMatch) {
+        const href = pageRoutes[linkMatch[2].replace(/\/$/, '').toLowerCase()];
+        parts.push(
+          href
+            ? <Link className="chat-message__link" href={href} key={key}>{linkMatch[1]}</Link>
+            : <span key={key}>{linkMatch[1]}</span>,
+        );
+      }
+    } else {
+      const href = pageRoutes[token.replace(/\/$/, '').toLowerCase()];
+      parts.push(
+        href
+          ? <Link className="chat-message__link" href={href} key={key}>{strong ? <strong>{token}</strong> : token}</Link>
+          : <span key={key}>{token}</span>,
+      );
+    }
+
+    cursor = match.index + token.length;
+    tokenIndex += 1;
+    match = tokenPattern.exec(text);
+  }
+
+  if (cursor < text.length) {
+    parts.push(text.slice(cursor).replace(/\*\*/g, ''));
+  }
+
+  return parts;
+}
+
+function renderMessageContent(content: string): ReactNode[] {
+  const blocks: ReactNode[] = [];
+  const paragraph: string[] = [];
+  const listItems: string[] = [];
+  let blockIndex = 0;
+
+  const flushParagraph = () => {
+    if (!paragraph.length) return;
+    blocks.push(
+      <p className="chat-message__paragraph" key={`paragraph-${blockIndex}`}>
+        {renderInlineText(paragraph.join(' '), `paragraph-${blockIndex}`)}
+      </p>,
+    );
+    paragraph.length = 0;
+    blockIndex += 1;
+  };
+
+  const flushList = () => {
+    if (!listItems.length) return;
+    blocks.push(
+      <ul className="chat-message__list" key={`list-${blockIndex}`}>
+        {listItems.map((item, index) => (
+          <li key={`list-${blockIndex}-${index}`}>
+            {renderInlineText(item, `list-${blockIndex}-${index}`)}
+          </li>
+        ))}
+      </ul>,
+    );
+    listItems.length = 0;
+    blockIndex += 1;
+  };
+
+  content.replace(/\r\n?/g, '\n').split('\n').forEach((rawLine) => {
+    const line = rawLine.trim();
+    if (!line) {
+      flushParagraph();
+      flushList();
+      return;
+    }
+
+    const heading = line.match(/^#{1,3}\s+(.+)$/);
+    const boldTitle = line.match(/^\*\*([^*]+)\*\*$/);
+    if (heading || boldTitle) {
+      flushParagraph();
+      flushList();
+      blocks.push(
+        <h3 className="chat-message__title" key={`title-${blockIndex}`}>
+          {renderInlineText(heading?.[1] ?? boldTitle?.[1] ?? '', `title-${blockIndex}`)}
+        </h3>,
+      );
+      blockIndex += 1;
+      return;
+    }
+
+    const bullet = line.match(/^(?:[-*•]|\d+[.)])\s+(.+)$/);
+    if (bullet) {
+      flushParagraph();
+      listItems.push(bullet[1]);
+      return;
+    }
+
+    flushList();
+    paragraph.push(line);
+  });
+
+  flushParagraph();
+  flushList();
+  return blocks;
 }
 
 export default function ChatWidget() {
@@ -126,9 +271,9 @@ export default function ChatWidget() {
         </header>
         <div aria-live="polite" className="chat-panel__messages" ref={messagesRef}>
           {messages.map((message, index) => (
-            <p className={`chat-message chat-message--${message.role}`} key={`${message.role}-${index}`}>
-              {message.content}
-            </p>
+            <div className={`chat-message chat-message--${message.role}`} key={`${message.role}-${index}`}>
+              {renderMessageContent(message.content)}
+            </div>
           ))}
           {isSending && <p className="chat-panel__status">Sto preparando una risposta…</p>}
           {error && <p className="chat-panel__error" role="alert">{error}</p>}
