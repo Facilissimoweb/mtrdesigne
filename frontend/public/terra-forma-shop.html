@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terra Forma — Shop Online | Ceramica Artigianale per la Casa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Editoriale (Cormorant Garamond) & Sans-Serif Pulito (Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        terracotta: '#C17C65',
+                        terracottaDark: '#A6634D',
+                        travertino: '#E8E2D5',
+                        avorio: '#F4F1EA',
+                        carta: '#FAF8F4',
+                        muschio: '#7F8566',
+                        muschioDark: '#656B4F',
+                        carbone: '#3B3B3B',
+                        carboneSoft: '#63605B',
+                        bordo: '#D8D0C1',
+                    },
+                    boxShadow: {
+                        tattile: '0 4px 20px -4px rgba(59, 59, 59, 0.06)',
+                        sospeso: '0 24px 48px -12px rgba(59, 59, 59, 0.16)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF8F4;
+            color: #3B3B3B;
+            background-image: radial-gradient(rgba(59, 59, 59, 0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        .line-art {
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .shop-card:hover .line-art {
+            transform: translateY(-3px) scale(1.03);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-terracotta/25 selection:text-carbone">
+
+    <!-- BARRA ANNUNCIO ARTIGIANALE -->
+    <div class="bg-carbone text-travertino text-[11px] tracking-[0.14em] uppercase py-2 px-4 text-center">
+        Spedizione assicurata in packaging plastic-free • Consegna in 4–6 giorni lavorativi • Scheda cura inclusa
+    </div>
+
+    <!-- HEADER NEGOZIO -->
+    <header class="sticky top-0 z-40 bg-carta/92 backdrop-blur-md border-b border-bordo/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
+            <!-- Marchio Geometrico + Logotipo -->
+            <a href="#top" class="flex items-center gap-3 group shrink-0">
+                <div class="w-10 h-10 rounded-full bg-travertino border border-bordo flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                    <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <path d="M8 14C8 9.58172 11.5817 6 16 6C20.4183 6 24 9.58172 24 14" stroke="#3B3B3B" stroke-width="1.6"/>
+                        <path d="M7 17H25C25 21.9706 20.9706 26 16 26C11.0294 26 7 21.9706 7 17Z" fill="#C17C65"/>
+                        <circle cx="16" cy="12.5" r="2.5" fill="#7F8566"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-serif text-2xl tracking-[0.06em] uppercase font-medium text-carbone block leading-none">Terra Forma</span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-carboneSoft block mt-1">Bottega Online</span>
+                </div>
+            </a>
+
+            <!-- Barra di Ricerca Rapida Desktop -->
+            <div class="hidden md:flex items-center flex-1 max-w-md mx-6">
+                <div class="relative w-full">
+                    <input
+                        id="searchInput"
+                        type="search"
+                        placeholder="Cerca tazza in gres, vaso, caraffa, ciotola..."
+                        aria-label="Cerca nel catalogo"
+                        class="w-full bg-avorio/80 border border-bordo focus:border-carbone rounded-full pl-10 pr-4 py-2 text-xs text-carbone placeholder:text-carboneSoft/70 focus:outline-none transition"
+                    >
+                    <svg class="w-4 h-4 text-carboneSoft absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="M20 20l-3.5-3.5"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Azioni Cliente: Preferiti & Carrello -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <button id="openWishlistBtn" type="button" title="I tuoi pezzi salvati" class="relative p-2.5 rounded-full bg-avorio hover:bg-travertino border border-bordo text-carbone transition">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                        <path d="M12 20.5s-7-4.5-9-9.2C1.6 8.1 3.8 5 7 5c2 0 3.7 1.1 5 2.7C13.3 6.1 15 5 17 5c3.2 0 5.4 3.1 4 6.3-2 4.7-9 9.2-9 9.2z"/>
+                    </svg>
+                    <span id="wishlistBadge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-terracotta text-carta text-[10px] font-medium flex items-center justify-center">0</span>
+                </button>
+
+                <button id="openCartBtn" type="button" class="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full bg-carbone hover:bg-terracotta text-carta text-xs uppercase tracking-[0.14em] font-medium transition-colors duration-200 shadow-tattile">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                        <path d="M6 7h12l1 13H5L6 7z"/>
+                        <path d="M9 7V5a3 3 0 016 0v2"/>
+                    </svg>
+                    <span class="hidden sm:inline">Carrello</span>
+                    <span id="cartCountBadge" class="px-1.5 py-0.5 rounded-full bg-carta text-carbone text-[11px] font-semibold leading-none">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO STOREFRONT COMPATTO E MATERICO -->
+    <section id="top" class="border-b border-bordo/80 bg-travertino/45">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-14">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-carta border border-bordo text-[11px] uppercase tracking-[0.16em] text-carboneSoft">
+                        <span class="w-2 h-2 rounded-full bg-muschio"></span>
+                        <span>Collezione Casa • Piccoli Lotti Numerati</span>
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-normal text-carbone leading-[1.08]">
+                        Ceramica fatta a mano per <span class="italic text-terracotta">i gesti di ogni giorno.</span>
+                    </h1>
+                    <p class="text-sm sm:text-base text-carboneSoft font-light max-w-xl leading-relaxed">
+                        Scegli il tuo pezzo, personalizza lo smalto naturale e ricevilo in scatola avana con il suo cartellino d’archivio e la scheda di cura.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="#catalogo" class="px-6 py-3 rounded-full bg-carbone hover:bg-terracotta text-carta text-xs uppercase tracking-[0.15em] font-medium transition">
+                            Acquista la collezione
+                        </a>
+                        <button id="openBundleModalBtn" type="button" class="px-5 py-3 rounded-full bg-carta hover:bg-travertino border border-bordo text-carbone text-xs uppercase tracking-[0.15em] font-medium transition">
+                            Componi il tuo Set Tavola (-10%)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card In Evidenza: Prodotto + Hangtag -->
+                <div class="lg:col-span-5">
+                    <div class="bg-carta border border-bordo rounded-3xl p-4 sm:p-5 shadow-tattile flex items-center gap-4 sm:gap-5">
+                        <div class="w-28 sm:w-36 aspect-[3/4] rounded-2xl overflow-hidden bg-travertino shrink-0 border border-bordo">
+                            <img
+                                src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=600&q=85"
+                                onerror="this.onerror=null;this.src='https://placehold.co/400x530/E8E2D5/3B3B3B?text=Set+Terra+Forma';"
+                                alt="Tazze e ciotole Terra Forma"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <div class="space-y-2.5 py-1">
+                            <span class="text-[10px] uppercase tracking-[0.18em] text-terracotta font-semibold block">Più richiesto</span>
+                            <h2 class="font-serif text-2xl text-carbone leading-tight">Tazza in Gres &amp; Piattino</h2>
+                            <p class="text-xs text-carboneSoft leading-relaxed">
+                                Argilla rossa sabbiata con smalto interno Pietra Travertino. Con tagliandino istruzioni legato a mano.
+                            </p>
+                            <div class="pt-1 flex items-center justify-between gap-2">
+                                <span class="font-serif text-xl text-carbone">€ 38,00</span>
+                                <button type="button" onclick="quickAdd('tf-cup-02')" class="px-3.5 py-2 rounded-full bg-travertino hover:bg-carbone text-carbone hover:text-carta text-[11px] uppercase tracking-[0.12em] font-medium transition">
+                                    + Aggiungi
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BARRA FILTRI & ORDINAMENTO CATALOGO -->
+    <section id="catalogo" class="max-w-7xl w-full mx-auto px-4 sm:px-8 lg:px-12 pt-10 pb-20 flex-1">
+        <!-- Ricerca Mobile -->
+        <div class="md:hidden mb-5">
+            <input
+                id="searchInputMobile"
+                type="search"
+                placeholder="Cerca tazza, vaso, caraffa..."
+                aria-label="Cerca nel catalogo"
+                class="w-full bg-carta border border-bordo focus:border-carbone rounded-full px-4 py-2.5 text-xs text-carbone focus:outline-none"
+            >
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-8 border-b border-bordo/80">
+            <!-- Filtri Categoria -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button type="button" data-cat="all" class="cat-btn active px-4 py-2 rounded-full text-xs uppercase tracking-[0.12em] font-medium bg-carbone text-carta shrink-0 transition">
+                    Tutti i pezzi (8)
+                </button>
+                <button type="button" data-cat="tavola" class="cat-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.12em] font-medium bg-avorio hover:bg-travertino text-carboneSoft hover:text-carbone border border-bordo shrink-0 transition">
+                    Tavola &amp; Colazione
+                </button>
+                <button type="button" data-cat="vasellame" class="cat-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.12em] font-medium bg-avorio hover:bg-travertino text-carboneSoft hover:text-carbone border border-bordo shrink-0 transition">
+                    Vasi &amp; Caraffe
+                </button>
+                <button type="button" data-cat="contenzione" class="cat-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.12em] font-medium bg-avorio hover:bg-travertino text-carboneSoft hover:text-carbone border border-bordo shrink-0 transition">
+                    Ciotole &amp; Barattoli
+                </button>
+            </div>
+
+            <!-- Filtro Smalto & Ordinamento -->
+            <div class="flex flex-wrap items-center gap-3">
+                <!-- Filtro Smalto Materico -->
+                <div class="flex items-center gap-1.5 bg-avorio px-3 py-1.5 rounded-full border border-bordo">
+                    <span class="text-[11px] text-carboneSoft mr-1">Smalto:</span>
+                    <button type="button" data-glaze="all" title="Tutti gli smalti" class="glaze-filter active px-2 py-0.5 rounded-full text-[11px] font-medium bg-carbone text-carta">Tutti</button>
+                    <button type="button" data-glaze="Terracotta" title="Terracotta Calda" class="glaze-filter w-5 h-5 rounded-full border border-bordo" style="background-color:#C17C65;"></button>
+                    <button type="button" data-glaze="Travertino" title="Pietra Travertino" class="glaze-filter w-5 h-5 rounded-full border border-bordo" style="background-color:#E8E2D5;"></button>
+                    <button type="button" data-glaze="Muschio" title="Verde Muschio" class="glaze-filter w-5 h-5 rounded-full border border-bordo" style="background-color:#7F8566;"></button>
+                </div>
+
+                <!-- Ordinamento -->
+                <select id="sortSelect" aria-label="Ordina prodotti" class="bg-carta border border-bordo rounded-full px-3.5 py-2 text-xs text-carbone focus:outline-none cursor-pointer">
+                    <option value="featured">Consigliati</option>
+                    <option value="price-asc">Prezzo: crescente</option>
+                    <option value="price-desc">Prezzo: decrescente</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Griglia Prodotti E-Commerce -->
+        <div id="shopGrid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+            <!-- Popolata dinamicamente -->
+        </div>
+
+        <!-- Stato Nessun Risultato -->
+        <div id="emptyCatalog" class="hidden py-16 text-center space-y-3">
+            <p class="font-serif text-2xl text-carbone">Nessun pezzo corrisponde ai filtri selezionati</p>
+            <p class="text-xs text-carboneSoft">Prova a cambiare smalto o categoria per esplorare l'intera collezione.</p>
+            <button id="resetFiltersBtn" type="button" class="px-5 py-2.5 rounded-full bg-carbone text-carta text-xs uppercase tracking-[0.12em]">
+                Mostra tutti i prodotti
+            </button>
+        </div>
+    </section>
+
+    <!-- SEZIONE GARANZIE ACQUISTO & CURA -->
+    <section class="border-t border-bordo bg-avorio/80 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div class="bg-carta border border-bordo rounded-2xl p-5 flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-travertino flex items-center justify-center text-terracotta shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="font-serif text-lg text-carbone">Imballo Sicuro &amp; Naturale</h3>
+                    <p class="text-xs text-carboneSoft mt-1 leading-relaxed">Scatole avana su misura con protezione in cellulosa stampata. Sostituzione gratuita in caso di danni.</p>
+                </div>
+            </div>
+
+            <div class="bg-carta border border-bordo rounded-2xl p-5 flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-travertino flex items-center justify-center text-muschioDark shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M12 3v18M5 12h14"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="font-serif text-lg text-carbone">Cartellino &amp; Scheda Cura</h3>
+                    <p class="text-xs text-carboneSoft mt-1 leading-relaxed">Ogni creazione arriva con il suo hangtag legato con spago e la cartolina con i pittogrammi di lavaggio.</p>
+                </div>
+            </div>
+
+            <div class="bg-carta border border-bordo rounded-2xl p-5 flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-travertino flex items-center justify-center text-carbone shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <rect x="3" y="8" width="18" height="13" rx="2"/>
+                        <path d="M12 8v13M3 12h18"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="font-serif text-lg text-carbone">Confezione Regalo Inclusa</h3>
+                    <p class="text-xs text-carboneSoft mt-1 leading-relaxed">Puoi aggiungere un biglietto su carta cotone non patinata scritto a mano direttamente nel carrello.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER ESSENZIALE -->
+    <footer class="bg-carta border-t border-bordo py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-carboneSoft">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>
+                <span class="font-serif text-base uppercase tracking-[0.08em] text-carbone">Terra Forma</span>
+                <span>— Ceramica Artigianale per la Casa</span>
+            </div>
+            <p>Smalti atossici certificati per uso alimentare • Cottura 1240°C</p>
+        </div>
+    </footer>
+
+    <!-- MODALE SCHEDA PRODOTTO + SCELTA SMALTO + HANGTAG -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-carbone/45 backdrop-blur-xs">
+        <div role="dialog" aria-modal="true" class="bg-carta border border-bordo rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-sospeso">
+            <div id="productModalBody">
+                <!-- Popolato via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE CONFIGURATORE SET TAVOLA (-10%) -->
+    <div id="bundleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-carbone/45 backdrop-blur-xs">
+        <div role="dialog" aria-modal="true" class="bg-carta border border-bordo rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-sospeso space-y-6">
+            <div class="flex items-start justify-between border-b border-bordo pb-4">
+                <div>
+                    <span class="text-[11px] uppercase tracking-[0.18em] text-terracotta font-semibold">Set Personalizzato • Sconto 10%</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl text-carbone mt-1">Componi il tuo Set Tavola</h3>
+                </div>
+                <button id="closeBundleModalBtn" type="button" class="w-8 h-8 rounded-full bg-travertino hover:bg-bordo text-carbone flex items-center justify-center text-xs">✕</button>
+            </div>
+
+            <p class="text-xs sm:text-sm text-carboneSoft leading-relaxed">
+                Scegli lo smalto coordinato per il set da <strong>2 Tazze in Gres + 1 Caraffa Bassa + 1 Ciotola Portatutto</strong>. Confezionato in scatola d'archivio Terra Forma.
+            </p>
+
+            <div class="space-y-3">
+                <label class="text-xs uppercase tracking-wider text-carbone font-semibold block">Scegli la finitura coordinata del set:</label>
+                <div class="grid grid-cols-3 gap-3" id="bundleGlazeOptions">
+                    <button type="button" data-bundle-glaze="Terracotta" class="bundle-glaze-btn active p-3 rounded-2xl border-2 border-carbone bg-avorio text-left">
+                        <span class="w-6 h-6 rounded-full block mb-2 border border-bordo" style="background-color:#C17C65;"></span>
+                        <span class="text-xs font-medium text-carbone block">Terracotta</span>
+                    </button>
+                    <button type="button" data-bundle-glaze="Travertino" class="bundle-glaze-btn p-3 rounded-2xl border border-bordo bg-avorio text-left">
+                        <span class="w-6 h-6 rounded-full block mb-2 border border-bordo" style="background-color:#E8E2D5;"></span>
+                        <span class="text-xs font-medium text-carbone block">Travertino</span>
+                    </button>
+                    <button type="button" data-bundle-glaze="Muschio" class="bundle-glaze-btn p-3 rounded-2xl border border-bordo bg-avorio text-left">
+                        <span class="w-6 h-6 rounded-full block mb-2 border border-bordo" style="background-color:#7F8566;"></span>
+                        <span class="text-xs font-medium text-carbone block">Muschio</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-travertino/75 border border-bordo rounded-2xl p-4 flex items-center justify-between">
+                <div>
+                    <span class="text-xs text-carboneSoft line-through block">Valore singoli pezzi: € 204,00</span>
+                    <span class="font-serif text-2xl text-carbone">Set completo: € 183,60</span>
+                </div>
+                <button id="addBundleToCartBtn" type="button" class="px-5 py-3 rounded-full bg-carbone hover:bg-terracotta text-carta text-xs uppercase tracking-[0.14em] font-medium transition">
+                    Aggiungi Set
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DRAWER CARRELLO & CHECKOUT RAPIDO -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden bg-carbone/45 backdrop-blur-xs">
+        <aside aria-label="Carrello acquisti" class="ml-auto w-full max-w-md h-full bg-carta border-l border-bordo shadow-sospeso flex flex-col justify-between overflow-hidden">
+            <!-- Header Carrello -->
+            <div class="p-6 border-b border-bordo flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] uppercase tracking-[0.18em] text-terracotta font-semibold">Terra Forma</span>
+                    <h3 id="drawerTitle" class="font-serif text-2xl text-carbone">Il tuo Carrello</h3>
+                </div>
+                <button id="closeCartBtn" type="button" class="w-9 h-9 rounded-full bg-travertino hover:bg-bordo text-carbone flex items-center justify-center text-xs">✕</button>
+            </div>
+
+            <!-- Barra Spedizione Gratuita -->
+            <div id="freeShippingBar" class="bg-travertino/75 px-6 py-3 border-b border-bordo text-xs">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span id="shippingMsg" class="text-carbone">Aggiungi <strong>€ 90,00</strong> per la spedizione gratuita</span>
+                    <span id="shippingPct" class="font-medium text-terracotta">0%</span>
+                </div>
+                <div class="w-full h-1.5 bg-bordo rounded-full overflow-hidden">
+                    <div id="shippingProgress" class="h-full bg-muschio transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Corpo Scorrevole: Lista Prodotti oppure Form Checkout -->
+            <div id="cartStepItems" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <div id="cartItemsList" class="space-y-3.5">
+                    <!-- Popolato via JS -->
+                </div>
+
+                <!-- Nota Regalo su Carta Cotone -->
+                <div id="giftNoteSection" class="hidden pt-3 border-t border-bordo">
+                    <label for="giftNoteInput" class="flex items-center gap-2 text-xs font-medium text-carbone mb-2">
+                        <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+                        <span>Biglietto regalo su carta cotone (gratuito)</span>
+                    </label>
+                    <textarea id="giftNoteInput" rows="2" placeholder="Scrivi qui una dedica da includere nella scatola..." class="w-full bg-avorio border border-bordo focus:border-carbone rounded-xl p-3 text-xs text-carbone focus:outline-none"></textarea>
+                </div>
+            </div>
+
+            <!-- Step 2: Checkout Cliente -->
+            <form id="cartStepCheckout" class="hidden flex-1 overflow-y-auto p-6 space-y-4">
+                <button id="backToCartBtn" type="button" class="text-xs text-carboneSoft hover:text-carbone inline-flex items-center gap-1">
+                    ← Torna al carrello
+                </button>
+                <h4 class="font-serif text-xl text-carbone">Dati di spedizione</h4>
+
+                <div class="space-y-3 text-xs">
+                    <div>
+                        <label class="block text-carboneSoft mb-1">Nome e Cognome *</label>
+                        <input id="custName" type="text" required placeholder="Es. Giulia Conti" class="w-full bg-avorio border border-bordo focus:border-carbone rounded-xl px-3.5 py-2.5 text-carbone focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-carboneSoft mb-1">Email per conferma ordine e tracking *</label>
+                        <input id="custEmail" type="email" required placeholder="giulia@esempio.it" class="w-full bg-avorio border border-bordo focus:border-carbone rounded-xl px-3.5 py-2.5 text-carbone focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-carboneSoft mb-1">Indirizzo di consegna *</label>
+                        <input id="custAddress" type="text" required placeholder="Via, numero civico, CAP, Città" class="w-full bg-avorio border border-bordo focus:border-carbone rounded-xl px-3.5 py-2.5 text-carbone focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-carboneSoft mb-1">Metodo di pagamento</label>
+                        <select id="custPayment" class="w-full bg-avorio border border-bordo focus:border-carbone rounded-xl px-3.5 py-2.5 text-carbone focus:outline-none">
+                            <option value="Carta di credito / Apple Pay">Carta di credito / Apple Pay</option>
+                            <option value="PayPal (anche in 3 rate)">PayPal (anche in 3 rate)</option>
+                            <option value="Bonifico bancario">Bonifico bancario</option>
+                        </select>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Step 3: Conferma Ordine -->
+            <div id="cartStepSuccess" class="hidden flex-1 overflow-y-auto p-6 flex-col items-center justify-center text-center space-y-4">
+                <div class="w-14 h-14 rounded-full bg-muschio/15 text-muschioDark flex items-center justify-center">
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 13l4 4L19 7"/>
+                    </svg>
+                </div>
+                <span class="text-[11px] uppercase tracking-[0.18em] text-terracotta font-semibold">Ordine Confermato</span>
+                <h4 class="font-serif text-3xl text-carbone">Grazie per aver scelto Terra Forma</h4>
+                <p id="orderSummaryText" class="text-xs text-carboneSoft leading-relaxed max-w-xs">
+                    Stiamo preparando i tuoi pezzi in laboratorio con il loro cartellino e la scheda di cura.
+                </p>
+                <button id="continueShoppingBtn" type="button" class="mt-2 px-6 py-3 rounded-full bg-carbone text-carta text-xs uppercase tracking-[0.14em]">
+                    Torna alla bottega
+                </button>
+            </div>
+
+            <!-- Footer Carrello con Totali -->
+            <div id="cartFooter" class="p-6 border-t border-bordo bg-avorio/60 space-y-3">
+                <div class="space-y-1.5 text-xs">
+                    <div class="flex justify-between text-carboneSoft">
+                        <span>Subtotale</span>
+                        <span id="cartSubtotal">€ 0,00</span>
+                    </div>
+                    <div class="flex justify-between text-carboneSoft">
+                        <span>Spedizione assicurata</span>
+                        <span id="cartShipping">€ 7,00</span>
+                    </div>
+                    <div class="flex justify-between items-baseline pt-2 border-t border-bordo">
+                        <span class="font-medium text-carbone">Totale IVA inclusa</span>
+                        <span id="cartTotal" class="font-serif text-2xl text-carbone">€ 0,00</span>
+                    </div>
+                </div>
+
+                <button id="proceedCheckoutBtn" type="button" class="w-full py-3.5 px-6 rounded-full bg-carbone hover:bg-terracotta text-carta text-xs uppercase tracking-[0.16em] font-medium transition">
+                    Procedi all’acquisto
+                </button>
+                <button id="confirmOrderBtn" type="submit" form="cartStepCheckout" class="hidden w-full py-3.5 px-6 rounded-full bg-terracotta hover:bg-terracottaDark text-carta text-xs uppercase tracking-[0.16em] font-medium transition">
+                    Conferma e paga l'ordine
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- TOAST NOTIFICA -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-carbone text-carta text-xs tracking-wide px-5 py-3 rounded-full shadow-sospeso items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+        <span id="toastText">Aggiunto al carrello</span>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const FREE_SHIPPING_THRESHOLD = 90;
+
+            const CATALOG = [
+                {
+                    id: 'tf-vessel-01',
+                    code: 'TF-01',
+                    name: 'Vaso Cilindrico Argilla Cruda',
+                    subtitle: 'Ceramic Vessel',
+                    category: 'vasellame',
+                    price: 68,
+                    glazes: ['Terracotta', 'Travertino', 'Muschio'],
+                    defaultGlaze: 'Terracotta',
+                    dimensions: 'Ø 13 cm × H 19 cm',
+                    capacity: '1,4 L',
+                    description: 'Tornito a mano con argilla rossa sabbiata. L’esterno rimane opaco e materico al tatto, mentre l’interno è smaltato per contenere acqua e fiori freschi.',
+                    care: 'Lavaggio a mano con acqua tiepida. Non adatto a lavastoviglie.',
+                    image: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=85',
+                    fallback: 'https://placehold.co/600x750/E8E2D5/3B3B3B?text=Vaso+Terra+Forma',
+                    lineSvg: `<svg viewBox="0 0 80 80" class="w-12 h-12 text-carbone line-art" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="40" cy="18" rx="14" ry="3.5"/><path d="M26 18 C22 34, 24 54, 28 64 H52 C56 54, 58 34, 54 18"/></svg>`
+                },
+                {
+                    id: 'tf-cup-02',
+                    code: 'TF-02',
+                    name: 'Tazza in Gres & Piattino',
+                    subtitle: 'Stoneware Cup',
+                    category: 'tavola',
+                    price: 38,
+                    glazes: ['Travertino', 'Terracotta', 'Muschio'],
+                    defaultGlaze: 'Travertino',
+                    dimensions: 'Ø 8,5 cm × H 8 cm',
+                    capacity: '240 ml',
+                    description: 'Pensata per il caffè lungo o le tisane del mattino. Il bordo lascia intravedere l’impasto naturale del gres cotto ad alta temperatura.',
+                    care: 'Lavaggio a mano consigliato • Idonea a bevande calde.',
+                    image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=85',
+                    fallback: 'https://placehold.co/600x750/E8E2D5/3B3B3B?text=Tazza+Gres',
+                    lineSvg: `<svg viewBox="0 0 80 80" class="w-12 h-12 text-carbone line-art" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="36" cy="24" rx="16" ry="3.5"/><path d="M20 24 C20 44, 24 56, 36 56 C48 56, 52 44, 52 24"/><path d="M52 30 C61 30, 61 46, 50 47"/></svg>`
+                },
+                {
+                    id: 'tf-carafe-03',
+                    code: 'TF-03',
+                    name: 'Caraffa Bassa da Tavola',
+                    subtitle: 'Table Carafe',
+                    category: 'vasellame',
+                    price: 76,
+                    glazes: ['Terracotta', 'Travertino'],
+                    defaultGlaze: 'Terracotta',
+                    dimensions: 'Ø 12 cm × H 21 cm',
+                    capacity: '950 ml',
+                    description: 'Silhouette equilibrata con manico ergonomico e beccuccio modellato a mano. Mantiene fresca l’acqua sulla tavola quotidiana.',
+                    care: 'Lavaggio a mano con sapone neutro • Asciugare all’aria.',
+                    image: 'https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=800&q=85',
+                    fallback: 'https://placehold.co/600x750/C17C65/FAF8F4?text=Caraffa+Terra+Forma',
+                    lineSvg: `<svg viewBox="0 0 80 80" class="w-12 h-12 text-carbone line-art" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M31 15 C28 15, 29 20, 31 23 C24 32, 23 48, 28 62 H50 C55 48, 54 32, 47 23 C49 20, 50 15, 47 15 Z"/><path d="M50 28 C59 28, 59 44, 52 46"/></svg>`
+                },
+                {
+                    id: 'tf-bowl-04',
+                    code: 'TF-04',
+                    name: 'Ciotola Bassa Portatutto',
+                    subtitle: 'Arch Bowl',
+                    category: 'contenzione',
+                    price: 52,
+                    glazes: ['Muschio', 'Travertino', 'Terracotta'],
+                    defaultGlaze: 'Muschio',
+                    dimensions: 'Ø 22 cm × H 7,5 cm',
+                    capacity: '1,1 L',
+                    description: 'Profilo a semicerchio ispirato al marchio Terra Forma. Ideale per servire insalate, frutta di stagione o come svuotatasche all’ingresso.',
+                    care: 'Lavaggio a mano • Smalto alimentare certificato.',
+                    image: 'https://images.unsplash.com/photo-1590422749897-47036da0b0ff?auto=format&fit=crop&w=800&q=85',
+                    fallback: 'https://placehold.co/600x750/7F8566/FAF8F4?text=Ciotola+Muschio',
+                    lineSvg: `<svg viewBox="0 0 80 80" class="w-12 h-12 text-carbone line-art" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="40" cy="30" rx="24" ry="5"/><path d="M16 30 C16 47, 26 56, 40 56 C54 56, 64 47, 64 30"/></svg>`
+                },
+                {
+                    id: 'tf-jar-05',
+                    code: 'TF-05',
+                    name: 'Barattolo con Coperchio ad Arco',
+                    subtitle: 'Storage Jar',
+                    category: 'contenzione',
+                    price: 64,
+                    glazes: ['Travertino', 'Muschio'],
+                    defaultGlaze: 'Travertino',
+                    dimensions: 'Ø 11 cm × H 14 cm',
+                    capacity: '650 ml',
+                    description: 'Contenitore ermetico con pomolo geometrico ad arco. Perfetto per conservare foglie di tè, spezie o sale marino in cucina.',
+                    care: 'Pulire con panno umido e asciugare bene il bordo in argilla.',
+                    image: 'https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=800&q=85',
+                    fallback: 'https://placehold.co/600x750/E8E2D5/3B3B3B?text=Barattolo+Gres',
+                    lineSvg: `<svg viewBox="0 0 80 80" class="w-12 h-12 text-carbone line-art" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M35 20 A5 5 0 0 1 45 20"/><rect x="24" y="20" width="32" height="5" rx="2"/><path d="M26 25 V58 C26 61, 54 61, 54 58 V25"/></svg>`
+                },
+                {
+                    id: 'tf-plate-06',
+                    code: 'TF-06',
+                    name: 'Coppia Piatti Piani Bordo Alto',
+                    subtitle: 'Dinner Plates (Set 2)',
+                    category: 'tavola',
+                    price: 62,
+                    glazes: ['Travertino', 'Terracotta', 'Muschio'],
+                    defaultGlaze: 'Travertino',
+                    dimensions: 'Ø 25 cm × H 2,4 cm',
+                    capacity: 'Set da 2 pezzi',
+                    description: 'Piatti piani dal bordo leggermente rialzato che valorizza le preparazioni. Impilabili e resistenti all’uso quotidiano.',
+                    care: 'Lavaggio a mano consigliato per preservare lo smalto opaco.',
+                    image: 'https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=800&q=85',
+                    fallback: 'https://placehold.co/600x750/E8E2D5/3B3B3B?text=Piatti+Terra+Forma',
+                    lineSvg: `<svg viewBox="0 0 80 80" class="w-12 h-12 text-carbone line-art" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="40" cy="40" rx="26" ry="7"/><path d="M14 40 C14 47, 24 51, 40 51 C56 51, 66 47, 66 40"/></svg>`
+                },
+                {
+                    id: 'tf-amphora-07',
+                    code: 'TF-07',
+                    name: 'Anfora Scultorea Bassa',
+                    subtitle: 'Sculptural Vessel',
+                    category: 'vasellame',
+                    price: 88,
+                    glazes: ['Terracotta', 'Muschio'],
+                    defaultGlaze: 'Terracotta',
+                    dimensions: 'Ø 16 cm × H 23 cm',
+                    capacity: '1,8 L',
+                    description: 'Pezzo d’accento per librerie e consolle. La superficie mostra le tracce naturali della lavorazione manuale al tornio.',
+                    care: 'Spolverare con panno morbido asciutto o leggermente umido.',
+                    image: 'https://images.unsplash.com/photo-1581783342308-f792dbdd27c5?auto=format&fit=crop&w=800&q=85',
+                    fallback: 'https://placehold.co/600x750/C17C65/FAF8F4?text=Anfora+Terra+Forma',
+                    lineSvg: `<svg viewBox="0 0 80 80" class="w-12 h-12 text-carbone line-art" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="40" cy="16" rx="8" ry="2.2"/><path d="M32 16 L34 25 C22 33, 20 50, 29 63 H51 C60 50, 58 33, 46 25 L48 16"/></svg>`
+                },
+                {
+                    id: 'tf-pour-08',
+                    code: 'TF-08',
+                    name: 'Lattiera & Zuccheriera',
+                    subtitle: 'Morning Duo',
+                    category: 'tavola',
+                    price: 48,
+                    glazes: ['Muschio', 'Travertino', 'Terracotta'],
+                    defaultGlaze: 'Muschio',
+                    dimensions: 'Ø 7,5 cm × H 9 cm',
+                    capacity: '180 ml + 150 ml',
+                    description: 'Due piccoli volumi complementari per accompagnare la colazione o il tè pomeridiano.',
+                    care: 'Lavaggio a mano • Smalto interno lucido facile da pulire.',
+                    image: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=800&q=85',
+                    fallback: 'https://placehold.co/600x750/7F8566/FAF8F4?text=Duo+Colazione',
+                    lineSvg: `<svg viewBox="0 0 80 80" class="w-12 h-12 text-carbone line-art" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M22 28 H42 C42 46, 39 56, 32 56 C25 56, 22 46, 22 28 Z"/><path d="M46 36 H62 C62 50, 59 56, 54 56 C49 56, 46 50, 46 36 Z"/></svg>`
+                }
+            ];
+
+            const GLAZE_COLORS = {
+                Terracotta: '#C17C65',
+                Travertino: '#E8E2D5',
+                Muschio: '#7F8566'
+            };
+
+            const state = {
+                category: 'all',
+                glaze: 'all',
+                sort: 'featured',
+                search: '',
+                cart: [],
+                wishlist: new Set(),
+                selectedBundleGlaze: 'Terracotta'
+            };
+
+            function formatEuro(val) {
+                return new Intl.NumberFormat('it-IT', {
+                    style: 'currency',
+                    currency: 'EUR'
+                }).format(val);
+            }
+
+            function showToast(msg) {
+                const toast = document.getElementById('toast');
+                const text = document.getElementById('toastText');
+                text.textContent = msg;
+                toast.classList.remove('hidden');
+                toast.classList.add('flex');
+                clearTimeout(showToast._timer);
+                showToast._timer = setTimeout(() => {
+                    toast.classList.add('hidden');
+                    toast.classList.remove('flex');
+                }, 2600);
+            }
+
+            // Filtra e ordina il catalogo
+            function getFilteredProducts() {
+                const q = state.search.trim().toLowerCase();
+                let list = CATALOG.filter(p => {
+                    if (state.category !== 'all' && p.category !== state.category) return false;
+                    if (state.glaze !== 'all' && !p.glazes.includes(state.glaze)) return false;
+                    if (q) {
+                        const match = p.name.toLowerCase().includes(q) ||
+                                      p.subtitle.toLowerCase().includes(q) ||
+                                      p.description.toLowerCase().includes(q);
+                        if (!match) return false;
+                    }
+                    return true;
+                });
+
+                if (state.sort === 'price-asc') {
+                    list = [...list].sort((a, b) => a.price - b.price);
+                } else if (state.sort === 'price-desc') {
+                    list = [...list].sort((a, b) => b.price - a.price);
+                }
+                return list;
+            }
+
+            // Render Griglia Shop
+            function renderShop() {
+                const grid = document.getElementById('shopGrid');
+                const empty = document.getElementById('emptyCatalog');
+                const items = getFilteredProducts();
+
+                if (items.length === 0) {
+                    grid.innerHTML = '';
+                    empty.classList.remove('hidden');
+                    return;
+                }
+
+                empty.classList.add('hidden');
+
+                grid.innerHTML = items.map(p => {
+                    const isFav = state.wishlist.has(p.id);
+                    const activeGlaze = state.glaze !== 'all' && p.glazes.includes(state.glaze)
+                        ? state.glaze
+                        : p.defaultGlaze;
+
+                    return `
+                        <article class="shop-card group bg-carta border border-bordo hover:border-carbone/45 rounded-3xl overflow-hidden shadow-tattile flex flex-col justify-between transition-all duration-300">
+                            <div>
+                                <!-- Foto prodotto + Pulsante Preferiti + Mini Hangtag -->
+                                <div class="relative aspect-[4/5] bg-travertino overflow-hidden">
+                                    <img
+                                        src="${p.image}"
+                                        onerror="this.onerror=null;this.src='${p.fallback}';"
+                                        alt="${p.name}"
+                                        onclick="openProductModal('${p.id}', '${activeGlaze}')"
+                                        class="w-full h-full object-cover cursor-pointer transition-transform duration-700 group-hover:scale-105"
+                                    >
+
+                                    <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-carta/90 backdrop-blur-xs border border-bordo text-[10px] tracking-[0.14em] text-carbone font-medium">
+                                        ${p.code}
+                                    </span>
+
+                                    <!-- Preferiti -->
+                                    <button type="button" onclick="toggleWishlist('${p.id}')" aria-label="Salva nei preferiti" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-carta/90 hover:bg-carta border border-bordo flex items-center justify-center transition">
+                                        <svg class="w-4 h-4 ${isFav ? 'fill-terracotta text-terracotta' : 'text-carbone'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                            <path d="M12 20.5s-7-4.5-9-9.2C1.6 8.1 3.8 5 7 5c2 0 3.7 1.1 5 2.7C13.3 6.1 15 5 17 5c3.2 0 5.4 3.1 4 6.3-2 4.7-9 9.2-9 9.2z"/>
+                                        </svg>
+                                    </button>
+
+                                    <!-- Hangtag cliccabile -->
+                                    <button type="button" onclick="openProductModal('${p.id}', '${activeGlaze}')" class="absolute bottom-3.5 right-3.5 bg-carta/95 hover:bg-carta border border-bordo rounded-2xl p-2 shadow-tattile flex flex-col items-center transition">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-travertino border border-bordo mb-0.5"></span>
+                                        ${p.lineSvg}
+                                        <span class="text-[9px] uppercase tracking-[0.14em] text-carboneSoft">Dettagli</span>
+                                    </button>
+                                </div>
+
+                                <!-- Dettagli Card -->
+                                <div class="p-5 pb-3">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[10px] uppercase tracking-[0.16em] text-terracotta font-semibold">${p.subtitle}</span>
+                                        <!-- Pallini Smalti Disponibili -->
+                                        <div class="flex items-center gap-1" title="Smalti disponibili">
+                                            ${p.glazes.map(g => `
+                                                <span class="w-3 h-3 rounded-full border border-bordo" style="background-color:${GLAZE_COLORS[g]};" title="${g}"></span>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+
+                                    <h3 class="font-serif text-xl text-carbone mt-1.5 leading-snug">
+                                        <button type="button" onclick="openProductModal('${p.id}', '${activeGlaze}')" class="text-left hover:text-terracotta transition">
+                                            ${p.name}
+                                        </button>
+                                    </h3>
+                                    <p class="text-[11px] text-carboneSoft mt-1">${p.dimensions} • ${p.capacity}</p>
+                                </div>
+                            </div>
+
+                            <!-- Prezzo & Acquisto Rapido -->
+                            <div class="px-5 pb-5 pt-3 border-t border-bordo/60 flex items-center justify-between gap-2">
+                                <span class="font-serif text-xl text-carbone">${formatEuro(p.price)}</span>
+                                <button type="button" onclick="openProductModal('${p.id}', '${activeGlaze}')" class="px-4 py-2 rounded-full bg-travertino hover:bg-carbone text-carbone hover:text-carta text-[11px] uppercase tracking-[0.12em] font-medium transition">
+                                    Scegli &amp; Acquista
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            }
+
+            // Modale Prodotto con Selezione Smalto & Quantità
+            window.openProductModal = function (id, preselectedGlaze) {
+                const p = CATALOG.find(item => item.id === id);
+                if (!p) return;
+
+                let chosenGlaze = preselectedGlaze && p.glazes.includes(preselectedGlaze) ? preselectedGlaze : p.defaultGlaze;
+                let qty = 1;
+
+                const modal = document.getElementById('productModal');
+                const body = document.getElementById('productModalBody');
+
+                function renderModalContent() {
+                    body.innerHTML = `
+                        <div class="grid grid-cols-1 md:grid-cols-12">
+                            <div class="md:col-span-5 bg-travertino relative aspect-square md:aspect-auto">
+                                <img src="${p.image}" onerror="this.onerror=null;this.src='${p.fallback}';" alt="${p.name}" class="w-full h-full object-cover">
+                                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-carta/90 border border-bordo text-[11px] tracking-widest text-carbone">${p.code}</span>
+                            </div>
+
+                            <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                                <div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] uppercase tracking-[0.18em] text-terracotta font-semibold">${p.subtitle}</span>
+                                        <button type="button" onclick="closeProductModal()" class="w-8 h-8 rounded-full bg-travertino hover:bg-bordo text-carbone flex items-center justify-center text-xs">✕</button>
+                                    </div>
+
+                                    <h3 class="font-serif text-3xl text-carbone mt-1.5">${p.name}</h3>
+                                    <p class="font-serif text-2xl text-carbone mt-1">${formatEuro(p.price)}</p>
+
+                                    <p class="text-xs sm:text-sm text-carboneSoft leading-relaxed mt-3">${p.description}</p>
+
+                                    <!-- Selezione Smalto -->
+                                    <div class="mt-5">
+                                        <span class="text-[11px] uppercase tracking-wider text-carbone font-semibold block mb-2">
+                                            Smalto selezionato: <span class="text-terracotta">${chosenGlaze}</span>
+                                        </span>
+                                        <div class="flex flex-wrap gap-2">
+                                            ${p.glazes.map(g => `
+                                                <button type="button" data-modal-glaze="${g}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border text-xs transition ${g === chosenGlaze ? 'border-carbone bg-travertino font-medium text-carbone' : 'border-bordo bg-avorio text-carboneSoft hover:border-carbone/50'}">
+                                                    <span class="w-3.5 h-3.5 rounded-full border border-bordo" style="background-color:${GLAZE_COLORS[g]};"></span>
+                                                    <span>${g}</span>
+                                                </button>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+
+                                    <!-- Scheda Hangtag Cura -->
+                                    <div class="mt-5 bg-avorio border border-bordo rounded-2xl p-3.5 flex items-center gap-3.5">
+                                        <div class="shrink-0">${p.lineSvg}</div>
+                                        <div class="text-xs">
+                                            <span class="text-[10px] uppercase tracking-wider text-carbone font-semibold block">${p.dimensions} • ${p.capacity}</span>
+                                            <span class="text-carboneSoft block mt-0.5">${p.care}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Quantità + Aggiungi al Carrello -->
+                                <div class="pt-3 border-t border-bordo flex items-center gap-3">
+                                    <div class="inline-flex items-center border border-bordo rounded-full bg-avorio px-2 py-1">
+                                        <button type="button" id="modalQtyMinus" class="w-7 h-7 rounded-full hover:bg-travertino text-carbone text-sm">−</button>
+                                        <span class="w-8 text-center text-xs font-semibold">${qty}</span>
+                                        <button type="button" id="modalQtyPlus" class="w-7 h-7 rounded-full hover:bg-travertino text-carbone text-sm">+</button>
+                                    </div>
+
+                                    <button type="button" id="modalAddBtn" class="flex-1 py-3.5 px-6 rounded-full bg-carbone hover:bg-terracotta text-carta text-xs uppercase tracking-[0.15em] font-medium transition">
+                                        Aggiungi — ${formatEuro(p.price * qty)}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    body.querySelectorAll('[data-modal-glaze]').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            chosenGlaze = btn.dataset.modalGlaze;
+                            renderModalContent();
+                        });
+                    });
+
+                    document.getElementById('modalQtyMinus').addEventListener('click', () => {
+                        if (qty > 1) {
+                            qty -= 1;
+                            renderModalContent();
+                        }
+                    });
+
+                    document.getElementById('modalQtyPlus').addEventListener('click', () => {
+                        qty += 1;
+                        renderModalContent();
+                    });
+
+                    document.getElementById('modalAddBtn').addEventListener('click', () => {
+                        addItemToCart({
+                            key: `${p.id}::${chosenGlaze}`,
+                            id: p.id,
+                            code: p.code,
+                            name: p.name,
+                            glaze: chosenGlaze,
+                            price: p.price,
+                            qty,
+                            image: p.image,
+                            fallback: p.fallback
+                        });
+                        closeProductModal();
+                    });
+                }
+
+                renderModalContent();
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            };
+
+            window.closeProductModal = function () {
+                const modal = document.getElementById('productModal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+
+            window.quickAdd = function (id) {
+                const p = CATALOG.find(item => item.id === id);
+                if (!p) return;
+                addItemToCart({
+                    key: `${p.id}::${p.defaultGlaze}`,
+                    id: p.id,
+                    code: p.code,
+                    name: p.name,
+                    glaze: p.defaultGlaze,
+                    price: p.price,
+                    qty: 1,
+                    image: p.image,
+                    fallback: p.fallback
+                });
+            };
+
+            window.toggleWishlist = function (id) {
+                if (state.wishlist.has(id)) {
+                    state.wishlist.delete(id);
+                    showToast('Rimosso dai pezzi salvati');
+                } else {
+                    state.wishlist.add(id);
+                    showToast('Salvato nei tuoi preferiti');
+                }
+                const badge = document.getElementById('wishlistBadge');
+                badge.textContent = state.wishlist.size;
+                badge.classList.toggle('hidden', state.wishlist.size === 0);
+                renderShop();
+            };
+
+            // Gestione Carrello
+            function addItemToCart(item) {
+                const existing = state.cart.find(c => c.key === item.key);
+                if (existing) {
+                    existing.qty += item.qty;
+                } else {
+                    state.cart.push({ ...item });
+                }
+                updateCartUI();
+                showToast(`"${item.name}" (${item.glaze}) aggiunto al carrello`);
+            }
+
+            window.updateCartQty = function (key, delta) {
+                const idx = state.cart.findIndex(c => c.key === key);
+                if (idx === -1) return;
+                state.cart[idx].qty += delta;
+                if (state.cart[idx].qty <= 0) {
+                    state.cart.splice(idx, 1);
+                }
+                updateCartUI();
+            };
+
+            function updateCartUI() {
+                const totalItems = state.cart.reduce((s, i) => s + i.qty, 0);
+                document.getElementById('cartCountBadge').textContent = totalItems;
+
+                const listEl = document.getElementById('cartItemsList');
+                const giftSec = document.getElementById('giftNoteSection');
+                const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+                const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : 7;
+                const total = subtotal + shipping;
+
+                // Barra spedizione gratuita
+                const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+                const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+                document.getElementById('shippingProgress').style.width = `${pct}%`;
+                document.getElementById('shippingPct').textContent = `${pct}%`;
+                document.getElementById('shippingMsg').innerHTML = remaining === 0
+                    ? 'Hai ottenuto la <strong>spedizione assicurata gratuita</strong>'
+                    : `Aggiungi <strong>${formatEuro(remaining)}</strong> per la spedizione gratuita`;
+
+                document.getElementById('cartSubtotal').textContent = formatEuro(subtotal);
+                document.getElementById('cartShipping').textContent = subtotal === 0 ? '—' : (shipping === 0 ? 'Gratuita' : formatEuro(shipping));
+                document.getElementById('cartTotal').textContent = formatEuro(total);
+
+                if (state.cart.length === 0) {
+                    giftSec.classList.add('hidden');
+                    listEl.innerHTML = `
+                        <div class="py-14 text-center space-y-2">
+                            <p class="font-serif text-2xl text-carbone">Il tuo carrello è vuoto</p>
+                            <p class="text-xs text-carboneSoft max-w-xs mx-auto">Esplora i pezzi in ceramica torniti a mano e scegli il tuo smalto preferito.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                giftSec.classList.remove('hidden');
+
+                listEl.innerHTML = state.cart.map(item => `
+                    <div class="flex items-center justify-between gap-3 bg-avorio border border-bordo rounded-2xl p-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img src="${item.image}" onerror="this.onerror=null;this.src='${item.fallback}';" alt="${item.name}" class="w-14 h-16 rounded-xl object-cover bg-travertino shrink-0">
+                            <div class="min-w-0">
+                                <span class="text-[10px] uppercase tracking-wider text-terracotta font-semibold block">Smalto ${item.glaze}</span>
+                                <h4 class="font-serif text-base text-carbone truncate">${item.name}</h4>
+                                <span class="text-xs text-carboneSoft">${formatEuro(item.price)}</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="updateCartQty('${item.key}', -1)" class="w-7 h-7 rounded-full bg-carta border border-bordo text-carbone text-xs hover:border-carbone">−</button>
+                            <span class="w-5 text-center text-xs font-medium">${item.qty}</span>
+                            <button type="button" onclick="updateCartQty('${item.key}', 1)" class="w-7 h-7 rounded-full bg-carta border border-bordo text-carbone text-xs hover:border-carbone">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function setCartStep(step) {
+                const itemsStep = document.getElementById('cartStepItems');
+                const checkoutStep = document.getElementById('cartStepCheckout');
+                const successStep = document.getElementById('cartStepSuccess');
+                const footer = document.getElementById('cartFooter');
+                const proceedBtn = document.getElementById('proceedCheckoutBtn');
+                const confirmBtn = document.getElementById('confirmOrderBtn');
+                const title = document.getElementById('drawerTitle');
+
+                itemsStep.classList.add('hidden');
+                checkoutStep.classList.add('hidden');
+                successStep.classList.add('hidden');
+                successStep.classList.remove('flex');
+                footer.classList.remove('hidden');
+
+                if (step === 'items') {
+                    title.textContent = 'Il tuo Carrello';
+                    itemsStep.classList.remove('hidden');
+                    proceedBtn.classList.remove('hidden');
+                    confirmBtn.classList.add('hidden');
+                } else if (step === 'checkout') {
+                    title.textContent = 'Completa l’ordine';
+                    checkoutStep.classList.remove('hidden');
+                    proceedBtn.classList.add('hidden');
+                    confirmBtn.classList.remove('hidden');
+                } else if (step === 'success') {
+                    title.textContent = 'Conferma d’ordine';
+                    successStep.classList.remove('hidden');
+                    successStep.classList.add('flex');
+                    footer.classList.add('hidden');
+                }
+            }
+
+            // Event Listeners
+            document.addEventListener('DOMContentLoaded', () => {
+                renderShop();
+                updateCartUI();
+
+                // Filtri Categoria
+                document.querySelectorAll('.cat-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.querySelectorAll('.cat-btn').forEach(b => {
+                            b.classList.remove('active', 'bg-carbone', 'text-carta');
+                            b.classList.add('bg-avorio', 'text-carboneSoft', 'border', 'border-bordo');
+                        });
+                        btn.classList.add('active', 'bg-carbone', 'text-carta');
+                        btn.classList.remove('bg-avorio', 'text-carboneSoft', 'border', 'border-bordo');
+                        state.category = btn.dataset.cat;
+                        renderShop();
+                    });
+                });
+
+                // Filtri Smalto
+                document.querySelectorAll('.glaze-filter').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.querySelectorAll('.glaze-filter').forEach(b => {
+                            b.classList.remove('ring-2', 'ring-carbone', 'ring-offset-1');
+                        });
+                        btn.classList.add('ring-2', 'ring-carbone', 'ring-offset-1');
+                        state.glaze = btn.dataset.glaze;
+                        renderShop();
+                    });
+                });
+
+                // Ricerca
+                const handleSearch = (val) => {
+                    state.search = val;
+                    renderShop();
+                };
+                document.getElementById('searchInput').addEventListener('input', e => handleSearch(e.target.value));
+                document.getElementById('searchInputMobile').addEventListener('input', e => handleSearch(e.target.value));
+
+                // Ordinamento
+                document.getElementById('sortSelect').addEventListener('change', e => {
+                    state.sort = e.target.value;
+                    renderShop();
+                });
+
+                // Reset Filtri
+                document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+                    state.category = 'all';
+                    state.glaze = 'all';
+                    state.search = '';
+                    document.getElementById('searchInput').value = '';
+                    document.getElementById('searchInputMobile').value = '';
+                    renderShop();
+                });
+
+                // Preferiti Info
+                document.getElementById('openWishlistBtn').addEventListener('click', () => {
+                    if (state.wishlist.size === 0) {
+                        showToast('Non hai ancora salvato pezzi nei preferiti');
+                    } else {
+                        showToast(`Hai ${state.wishlist.size} ${state.wishlist.size === 1 ? 'pezzo salvato' : 'pezzi salvati'} nei preferiti`);
+                    }
+                });
+
+                // Modale Bundle Set Tavola
+                const bundleModal = document.getElementById('bundleModal');
+                document.getElementById('openBundleModalBtn').addEventListener('click', () => {
+                    bundleModal.classList.remove('hidden');
+                    bundleModal.classList.add('flex');
+                });
+                document.getElementById('closeBundleModalBtn').addEventListener('click', () => {
+                    bundleModal.classList.add('hidden');
+                    bundleModal.classList.remove('flex');
+                });
+                document.querySelectorAll('.bundle-glaze-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.querySelectorAll('.bundle-glaze-btn').forEach(b => {
+                            b.classList.remove('border-2', 'border-carbone');
+                            b.classList.add('border', 'border-bordo');
+                        });
+                        btn.classList.remove('border', 'border-bordo');
+                        btn.classList.add('border-2', 'border-carbone');
+                        state.selectedBundleGlaze = btn.dataset.bundleGlaze;
+                    });
+                });
+                document.getElementById('addBundleToCartBtn').addEventListener('click', () => {
+                    addItemToCart({
+                        key: `tf-bundle::${state.selectedBundleGlaze}`,
+                        id: 'tf-bundle',
+                        code: 'SET-04',
+                        name: 'Set Tavola Completo (4 pz)',
+                        glaze: state.selectedBundleGlaze,
+                        price: 183.60,
+                        qty: 1,
+                        image: 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=600&q=85',
+                        fallback: 'https://placehold.co/400x530/E8E2D5/3B3B3B?text=Set+Terra+Forma'
+                    });
+                    bundleModal.classList.add('hidden');
+                    bundleModal.classList.remove('flex');
+                });
+
+                // Drawer Carrello & Checkout
+                const cartDrawer = document.getElementById('cartDrawer');
+                document.getElementById('openCartBtn').addEventListener('click', () => {
+                    setCartStep('items');
+                    cartDrawer.classList.remove('hidden');
+                });
+                document.getElementById('closeCartBtn').addEventListener('click', () => {
+                    cartDrawer.classList.add('hidden');
+                });
+                cartDrawer.addEventListener('click', e => {
+                    if (e.target === cartDrawer) cartDrawer.classList.add('hidden');
+                });
+
+                document.getElementById('proceedCheckoutBtn').addEventListener('click', () => {
+                    if (state.cart.length === 0) {
+                        showToast('Aggiungi almeno un prodotto al carrello');
+                        return;
+                    }
+                    setCartStep('checkout');
+                });
+
+                document.getElementById('backToCartBtn').addEventListener('click', () => {
+                    setCartStep('items');
+                });
+
+                document.getElementById('cartStepCheckout').addEventListener('submit', e => {
+                    e.preventDefault();
+                    const name = document.getElementById('custName').value.trim();
+                    const email = document.getElementById('custEmail').value.trim();
+                    const orderNum = 'TF-' + Math.floor(1000 + Math.random() * 9000);
+
+                    document.getElementById('orderSummaryText').innerHTML =
+                        `Ordine <strong>#${orderNum}</strong> registrato per <strong>${name}</strong>. Riceverai i dettagli di spedizione a <strong>${email}</strong>.`;
+
+                    state.cart = [];
+                    updateCartUI();
+                    setCartStep('success');
+                });
+
+                document.getElementById('continueShoppingBtn').addEventListener('click', () => {
+                    cartDrawer.classList.add('hidden');
+                    setCartStep('items');
+                });
+
+                // Chiusura modale prodotto su backdrop
+                document.getElementById('productModal').addEventListener('click', e => {
+                    if (e.target.id === 'productModal') closeProductModal();
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

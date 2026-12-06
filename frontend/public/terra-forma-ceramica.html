@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terra Forma — Ceramica Artigianale per la Casa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tipografia Editoriale (Cormorant Garamond / Fraunces) & Sans-Serif Pulito (Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        terracotta: '#C17C65',
+                        terracottaDark: '#A6634D',
+                        travertino: '#E8E2D5',
+                        avorio: '#F4F1EA',
+                        carta: '#FAF8F4',
+                        muschio: '#7F8566',
+                        muschioDark: '#656B4F',
+                        carbone: '#3B3B3B',
+                        carboneSoft: '#63605B',
+                        bordo: '#D8D0C1',
+                    },
+                    boxShadow: {
+                        tattile: '0 4px 20px -4px rgba(59, 59, 59, 0.06)',
+                        sospeso: '0 20px 45px -12px rgba(59, 59, 59, 0.14)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Texture sottile effetto carta cotone non patinata */
+        body {
+            background-color: #FAF8F4;
+            color: #3B3B3B;
+            background-image: radial-gradient(rgba(59, 59, 59, 0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* Animazione fluida per linee SVG */
+        .line-art {
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .product-card:hover .line-art {
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        /* Nascondi scrollbar orizzontale dove non necessaria */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-terracotta/25 selection:text-carbone">
+
+    <!-- HEADER EDITORIALE -->
+    <header class="sticky top-0 z-40 bg-carta/90 backdrop-blur-md border-b border-bordo/80">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+            <!-- Marchio Geometrico + Logotipo -->
+            <a href="#top" class="flex items-center gap-3.5 group">
+                <!-- Marchio geometrico costruito su archi, cerchi e semicerchi -->
+                <div class="w-10 h-10 rounded-full bg-travertino border border-bordo flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                    <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <!-- Arco superiore -->
+                        <path d="M8 14C8 9.58172 11.5817 6 16 6C20.4183 6 24 9.58172 24 14" stroke="#3B3B3B" stroke-width="1.6"/>
+                        <!-- Semicerchio terracotta (ciotola) -->
+                        <path d="M7 17H25C25 21.9706 20.9706 26 16 26C11.0294 26 7 21.9706 7 17Z" fill="#C17C65"/>
+                        <!-- Cerchio muschio -->
+                        <circle cx="16" cy="12.5" r="2.5" fill="#7F8566"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-serif text-2xl sm:text-[26px] tracking-[0.06em] uppercase font-medium text-carbone block leading-none">Terra Forma</span>
+                    <span class="text-[10px] uppercase tracking-[0.22em] text-carboneSoft block mt-1">Ceramica per la casa</span>
+                </div>
+            </a>
+
+            <!-- Navigazione Desktop -->
+            <nav aria-label="Navigazione principale" class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.14em] font-medium text-carboneSoft">
+                <a href="#collezione" class="hover:text-terracotta transition-colors">Collezione</a>
+                <a href="#filosofia" class="hover:text-terracotta transition-colors">Materia &amp; Tornio</a>
+                <a href="#identita" class="hover:text-terracotta transition-colors">Identità Visiva</a>
+                <a href="#cura" class="hover:text-terracotta transition-colors">Cura &amp; Packaging</a>
+            </nav>
+
+            <!-- Azioni Carrello / Selezione -->
+            <div class="flex items-center gap-3">
+                <button id="openBagBtn" type="button" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-travertino hover:bg-terracotta hover:text-carta border border-bordo hover:border-terracotta text-carbone text-xs uppercase tracking-[0.12em] font-medium transition-all duration-200">
+                    <span>Selezione</span>
+                    <span id="bagCountBadge" class="w-5 h-5 rounded-full bg-carbone text-carta text-[11px] flex items-center justify-center font-sans">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION: POSIZIONAMENTO & ANIMA DEL BRAND -->
+    <section id="top" class="relative overflow-hidden border-b border-bordo/80">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Colonna Testo Editoriale (6 colonne) -->
+                <div class="lg:col-span-6 space-y-7">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-travertino/80 border border-bordo text-[11px] uppercase tracking-[0.18em] text-carboneSoft">
+                        <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+                        <span>Artigianato quotidiano • Argilla &amp; Gres</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-[62px] font-normal text-carbone leading-[1.08] tracking-tight">
+                        Materia silenziosa,<br>
+                        <span class="italic text-terracotta">pensata per abitare</span><br>
+                        ogni giorno.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-carboneSoft font-light leading-relaxed max-w-xl">
+                        Ceramica artigianale per la casa nata dall’incontro tra tornio, calore domestico e proporzioni essenziali. Oggetti solidi e misurati che accompagnano i gesti quotidiani senza appesantire gli spazi.
+                    </p>
+
+                    <div class="pt-2 flex flex-wrap items-center gap-4">
+                        <a href="#collezione" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-carbone hover:bg-terracotta text-carta text-xs uppercase tracking-[0.16em] font-medium transition-colors duration-300">
+                            Esplora i pezzi
+                        </a>
+                        <a href="#identita" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-transparent hover:bg-travertino border border-bordo text-carbone text-xs uppercase tracking-[0.16em] font-medium transition-colors duration-300">
+                            Carta dei materiali
+                        </a>
+                    </div>
+
+                    <!-- Micro-pilastri -->
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-bordo/80 max-w-lg">
+                        <div>
+                            <span class="font-serif text-2xl text-carbone block">1240°C</span>
+                            <span class="text-[11px] uppercase tracking-wider text-carboneSoft">Cottura gres</span>
+                        </div>
+                        <div>
+                            <span class="font-serif text-2xl text-carbone block">100%</span>
+                            <span class="text-[11px] uppercase tracking-wider text-carboneSoft">Tornito a mano</span>
+                        </div>
+                        <div>
+                            <span class="font-serif text-2xl text-carbone block">4 Tinte</span>
+                            <span class="text-[11px] uppercase tracking-wider text-carboneSoft">Smalti naturali</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonna Composizione Visiva Materica & Foto Prodotto (6 colonne) -->
+                <div class="lg:col-span-6">
+                    <div class="relative bg-travertino/70 border border-bordo rounded-3xl p-6 sm:p-8 shadow-tattile">
+                        <!-- Forme geometriche pure sullo sfondo (archi e cerchi del marchio) -->
+                        <div class="absolute -top-6 -right-6 w-28 h-28 rounded-full bg-muschio/15 pointer-events-none"></div>
+                        <div class="absolute -bottom-5 -left-5 w-24 h-24 rounded-t-full bg-terracotta/15 pointer-events-none"></div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-stretch">
+                            <!-- Immagine Principale Ceramica Reale -->
+                            <div class="sm:col-span-7 relative rounded-2xl overflow-hidden bg-avorio border border-bordo aspect-[3/4]">
+                                <img
+                                    src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=900&q=85"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/600x800/E8E2D5/3B3B3B?text=TERRA+FORMA+Ceramica';"
+                                    alt="Collezione di ciotole e tazze in gres artigianale Terra Forma"
+                                    class="w-full h-full object-cover object-center"
+                                >
+                                <!-- Hangtag sovrapposto stile Terra Forma -->
+                                <div class="absolute bottom-4 left-4 right-4 bg-carta/95 backdrop-blur-xs border border-bordo rounded-xl p-3.5 flex items-center justify-between shadow-tattile">
+                                    <div>
+                                        <span class="text-[10px] uppercase tracking-[0.18em] text-terracotta font-semibold block">Edizione Continua</span>
+                                        <span class="font-serif text-base text-carbone">Set Tavola &amp; Vasellame</span>
+                                    </div>
+                                    <span class="text-xs font-medium text-carboneSoft">N° 01–06</span>
+                                </div>
+                            </div>
+
+                            <!-- Scheda Cartellino & Illustrazione a Linea Continua -->
+                            <div class="sm:col-span-5 flex flex-col justify-between gap-5">
+                                <!-- Cartellino Packaging con Illustrazione a Linea Continua -->
+                                <div class="flex-1 bg-carta border border-bordo rounded-2xl p-5 flex flex-col items-center justify-between text-center relative">
+                                    <!-- Foro cordino cartellino -->
+                                    <div class="w-3.5 h-3.5 rounded-full bg-travertino border border-bordo"></div>
+                                    
+                                    <!-- Illustrazione a linea continua: Vaso e Tazza -->
+                                    <svg class="w-28 h-28 my-2 text-carbone line-art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4">
+                                        <!-- Vaso organico -->
+                                        <path d="M44 26 C38 26, 38 32, 42 36 C32 48, 28 72, 36 92 C38 96, 56 96, 58 92 C66 72, 62 48, 52 36 C56 32, 56 26, 50 26 Z" />
+                                        <ellipse cx="47" cy="26" rx="6" ry="1.8" />
+                                        <!-- Tazza in gres sovrapposta a linea continua -->
+                                        <path d="M62 60 H92 C92 78, 88 92, 77 92 C66 92, 62 78, 62 60 Z" fill="#FAF8F4" />
+                                        <path d="M92 66 C100 66, 100 82, 90 83" />
+                                        <ellipse cx="77" cy="60" rx="15" ry="3" />
+                                    </svg>
+
+                                    <div>
+                                        <p class="font-serif text-lg tracking-[0.08em] uppercase text-carbone">Terra Forma</p>
+                                        <p class="text-[10px] uppercase tracking-[0.16em] text-carboneSoft mt-0.5">Ceramic Vessel &amp; Cup</p>
+                                    </div>
+                                </div>
+
+                                <!-- Swatch Materico Rapido -->
+                                <div class="bg-terracotta text-carta rounded-2xl p-5 flex flex-col justify-between">
+                                    <span class="text-[10px] uppercase tracking-[0.18em] opacity-85">Argilla Cruda</span>
+                                    <p class="font-serif text-xl italic mt-2 leading-snug">“La forma segue il gesto della mano che la accoglie.”</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE COLLEZIONE PRODOTTI REALI & HANGTAG INTERATTIVI -->
+    <section id="collezione" class="py-16 sm:py-24 border-b border-bordo/80">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            <!-- Intestazione Sezione & Filtri -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.18em] text-terracotta font-medium block mb-2">Collezione Casa</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-carbone">Oggetti essenziali per lo spazio domestico</h2>
+                </div>
+
+                <!-- Filtri Categoria -->
+                <div class="inline-flex flex-wrap items-center gap-2 bg-travertino/80 p-1.5 rounded-full border border-bordo self-start">
+                    <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs uppercase tracking-[0.12em] font-medium bg-carbone text-carta transition">Tutti i pezzi</button>
+                    <button type="button" data-filter="tavola" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.12em] font-medium text-carboneSoft hover:text-carbone transition">Tavola</button>
+                    <button type="button" data-filter="vasellame" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.12em] font-medium text-carboneSoft hover:text-carbone transition">Vasellame</button>
+                    <button type="button" data-filter="contenzione" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.12em] font-medium text-carboneSoft hover:text-carbone transition">Contenitori</button>
+                </div>
+            </div>
+
+            <!-- Griglia Prodotti -->
+            <div id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Popolata dinamicamente via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE FILOSOFIA: MATERIA, TORNIO E CALORE DOMESTICO -->
+    <section id="filosofia" class="py-16 sm:py-24 bg-travertino/55 border-b border-bordo/80">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Foto Lavorazione / Dettaglio Materico (5 colonne) -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden border border-bordo bg-avorio aspect-[4/5] shadow-tattile">
+                        <img
+                            src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=800&q=85"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x750/C17C65/FAF8F4?text=Argilla+%26+Tornio';"
+                            alt="Mani artigiane al tornio con argilla terracotta"
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute top-4 left-4 bg-carta/90 backdrop-blur-xs px-3.5 py-1.5 rounded-full border border-bordo text-[11px] uppercase tracking-[0.16em] text-carbone">
+                            Laboratorio &amp; Cottura
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Narrazione & Valori (7 colonne) -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.18em] text-muschioDark font-medium block mb-2">Posizionamento &amp; Anima</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-carbone leading-tight">
+                            Solidità materica, semplicità d’uso ed estetica misurata.
+                        </h2>
+                    </div>
+
+                    <p class="text-base text-carboneSoft leading-relaxed font-light">
+                        Ogni pezzo di <strong class="font-medium text-carbone">Terra Forma</strong> nasce da impasti selezionati di argilla rossa e gres sabbioso, lasciati parzialmente grezzi all’esterno per preservare il contatto diretto con la terra e smaltati internamente per garantire resistenza e igiene nell’uso quotidiano.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                        <div class="bg-carta border border-bordo rounded-2xl p-6 space-y-2.5">
+                            <div class="w-9 h-9 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                    <path d="M12 3v18M5 12h14"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-xl text-carbone">Proporzioni Architettoniche</h3>
+                            <p class="text-xs sm:text-sm text-carboneSoft leading-relaxed">
+                                Volumi basati su archi, cilindri e semicerchi che dialogano con la luce naturale e non appesantiscono gli ambienti domestici.
+                            </p>
+                        </div>
+
+                        <div class="bg-carta border border-bordo rounded-2xl p-6 space-y-2.5">
+                            <div class="w-9 h-9 rounded-full bg-muschio/15 text-muschioDark flex items-center justify-center">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                    <circle cx="12" cy="12" r="8"/>
+                                    <path d="M8 12c2-3 6-3 8 0"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-xl text-carbone">Tatto &amp; Imperfezione</h3>
+                            <p class="text-xs sm:text-sm text-carboneSoft leading-relaxed">
+                                Le leggere variazioni di spessore, puntinatura minerale e tono testimoniano la tornitura manuale e rendono ogni esemplare unico.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE IDENTITÀ VISIVA: PALETTE MATERICA, MARCHIO & TIPOGRAFIA -->
+    <section id="identita" class="py-16 sm:py-24 border-b border-bordo/80">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-14">
+            <div class="max-w-2xl">
+                <span class="text-xs uppercase tracking-[0.18em] text-terracotta font-medium block mb-2">Sistema Visivo</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-carbone">Palette materica, segno e tipografia</h2>
+                <p class="text-sm sm:text-base text-carboneSoft font-light mt-3 leading-relaxed">
+                    Una grammatica visiva coerente su ogni punto di contatto: dal marchio geometrico ai campioni colore ispirati ai minerali, fino al dialogo tra serif editoriale e sans-serif tecnico.
+                </p>
+            </div>
+
+            <!-- 4 Campioni Colore Interattivi (Click per copiare HEX) -->
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xs uppercase tracking-[0.16em] text-carboneSoft font-semibold">Palette Cromatica Materica (clicca per copiare il codice)</h3>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Terracotta Calda -->
+                    <button type="button" data-hex="#C17C65" class="swatch-btn group text-left bg-carta border border-bordo hover:border-carbone rounded-2xl p-4 shadow-tattile transition">
+                        <div class="w-full h-32 rounded-xl mb-4 flex items-end p-3 transition-transform duration-300 group-hover:scale-[1.01]" style="background-color: #C17C65;">
+                            <span class="text-[10px] uppercase tracking-widest text-carta/90 bg-carbone/25 backdrop-blur-xs px-2.5 py-1 rounded-full">Copia HEX</span>
+                        </div>
+                        <div class="flex items-baseline justify-between">
+                            <span class="font-serif text-xl text-carbone">Terracotta Calda</span>
+                            <span class="text-xs font-mono text-carboneSoft">#C17C65</span>
+                        </div>
+                        <p class="text-xs text-carboneSoft mt-1">Richiama l’argilla cruda, la cottura in forno e il calore domestico.</p>
+                    </button>
+
+                    <!-- Pietra Travertino -->
+                    <button type="button" data-hex="#E8E2D5" class="swatch-btn group text-left bg-carta border border-bordo hover:border-carbone rounded-2xl p-4 shadow-tattile transition">
+                        <div class="w-full h-32 rounded-xl mb-4 border border-bordo/60 flex items-end p-3 transition-transform duration-300 group-hover:scale-[1.01]" style="background-color: #E8E2D5;">
+                            <span class="text-[10px] uppercase tracking-widest text-carbone bg-carta/70 px-2.5 py-1 rounded-full">Copia HEX</span>
+                        </div>
+                        <div class="flex items-baseline justify-between">
+                            <span class="font-serif text-xl text-carbone">Pietra Travertino</span>
+                            <span class="text-xs font-mono text-carboneSoft">#E8E2D5</span>
+                        </div>
+                        <p class="text-xs text-carboneSoft mt-1">Base luminosa, sabbiosa e tattile per carte non patinate e superfici.</p>
+                    </button>
+
+                    <!-- Verde Muschio -->
+                    <button type="button" data-hex="#7F8566" class="swatch-btn group text-left bg-carta border border-bordo hover:border-carbone rounded-2xl p-4 shadow-tattile transition">
+                        <div class="w-full h-32 rounded-xl mb-4 flex items-end p-3 transition-transform duration-300 group-hover:scale-[1.01]" style="background-color: #7F8566;">
+                            <span class="text-[10px] uppercase tracking-widest text-carta/90 bg-carbone/25 backdrop-blur-xs px-2.5 py-1 rounded-full">Copia HEX</span>
+                        </div>
+                        <div class="flex items-baseline justify-between">
+                            <span class="font-serif text-xl text-carbone">Verde Muschio</span>
+                            <span class="text-xs font-mono text-carboneSoft">#7F8566</span>
+                        </div>
+                        <p class="text-xs text-carboneSoft mt-1">Accento botanico e tranquillo che evoca smalti minerali e natura.</p>
+                    </button>
+
+                    <!-- Inchiostro Carbone -->
+                    <button type="button" data-hex="#3B3B3B" class="swatch-btn group text-left bg-carta border border-bordo hover:border-carbone rounded-2xl p-4 shadow-tattile transition">
+                        <div class="w-full h-32 rounded-xl mb-4 flex items-end p-3 transition-transform duration-300 group-hover:scale-[1.01]" style="background-color: #3B3B3B;">
+                            <span class="text-[10px] uppercase tracking-widest text-carta/90 bg-carta/15 px-2.5 py-1 rounded-full">Copia HEX</span>
+                        </div>
+                        <div class="flex items-baseline justify-between">
+                            <span class="font-serif text-xl text-carbone">Inchiostro Carbone</span>
+                            <span class="text-xs font-mono text-carboneSoft">#3B3B3B</span>
+                        </div>
+                        <p class="text-xs text-carboneSoft mt-1">Per testi e disegni a linea continua al posto del nero assoluto.</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Griglia Logo Geometrico, Illustrazioni a Linea & Tipografia -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Marchio & Segni a Linea Continua (6 colonne) -->
+                <div class="lg:col-span-6 bg-travertino/65 border border-bordo rounded-3xl p-7 sm:p-9 flex flex-col justify-between gap-8">
+                    <div>
+                        <span class="text-[11px] uppercase tracking-[0.18em] text-carboneSoft font-semibold">Costruzione Geometrica &amp; Linea</span>
+                        <h3 class="font-serif text-2xl text-carbone mt-1">Forme pure e tratto continuo</h3>
+                    </div>
+
+                    <!-- Costruzione del Marchio -->
+                    <div class="grid grid-cols-3 gap-4 items-center bg-carta border border-bordo rounded-2xl p-6 text-center">
+                        <div class="space-y-2">
+                            <svg class="w-16 h-16 mx-auto" viewBox="0 0 64 64" fill="none">
+                                <path d="M14 28C14 18.0589 22.0589 10 32 10C41.9411 10 50 18.0589 50 28" stroke="#3B3B3B" stroke-width="1.6"/>
+                                <path d="M12 34H52C52 45.0457 43.0457 54 32 54C20.9543 54 12 45.0457 12 34Z" fill="#C17C65"/>
+                                <circle cx="32" cy="24" r="5" fill="#7F8566"/>
+                            </svg>
+                            <span class="text-[10px] uppercase tracking-wider text-carboneSoft block">Simbolo</span>
+                        </div>
+
+                        <div class="space-y-2">
+                            <!-- Caraffa a linea continua -->
+                            <svg class="w-16 h-16 mx-auto text-carbone" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                                <path d="M24 12 C20 12, 21 17, 23 20 C17 28, 16 42, 21 52 H41 C46 42, 45 28, 39 20 C41 17, 42 12, 38 12 Z"/>
+                                <path d="M41 23 C49 23, 49 37, 43 39"/>
+                            </svg>
+                            <span class="text-[10px] uppercase tracking-wider text-carboneSoft block">Caraffa</span>
+                        </div>
+
+                        <div class="space-y-2">
+                            <!-- Ciotola a linea continua -->
+                            <svg class="w-16 h-16 mx-auto text-carbone" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                                <ellipse cx="32" cy="26" rx="20" ry="4.5"/>
+                                <path d="M12 26 C12 40, 20 48, 32 48 C44 48, 52 40, 52 26"/>
+                                <path d="M24 48 L25 52 H39 L40 48"/>
+                            </svg>
+                            <span class="text-[10px] uppercase tracking-wider text-carboneSoft block">Ciotola</span>
+                        </div>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-carboneSoft leading-relaxed">
+                        Il marchio sintetizza archi, cerchi e semicerchi che richiamano vasi e ciotole. Le illustrazioni a linea continua accompagnano etichette, cartellini pendenti e schede prodotto.
+                    </p>
+                </div>
+
+                <!-- Gerarchia Tipografica (6 colonne) -->
+                <div class="lg:col-span-6 bg-carta border border-bordo rounded-3xl p-7 sm:p-9 flex flex-col justify-between gap-6 shadow-tattile">
+                    <div>
+                        <span class="text-[11px] uppercase tracking-[0.18em] text-carboneSoft font-semibold">Gerarchia Tipografica</span>
+                        <h3 class="font-serif text-2xl text-carbone mt-1">Contrasto editoriale &amp; chiarezza</h3>
+                    </div>
+
+                    <div class="space-y-6 divide-y divide-bordo">
+                        <!-- Specimen Serif -->
+                        <div class="pt-1">
+                            <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-terracotta mb-2">
+                                <span>Cormorant Garamond — Titoli &amp; Lookbook</span>
+                                <span>Serif Editoriale</span>
+                            </div>
+                            <p class="font-serif text-3xl sm:text-4xl text-carbone tracking-[0.04em]">TERRA FORMA</p>
+                            <p class="font-serif italic text-lg text-carboneSoft mt-1">Aa Bb Cc Dd Ee Ff Gg — 0123456789</p>
+                        </div>
+
+                        <!-- Specimen Sans -->
+                        <div class="pt-5">
+                            <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-muschioDark mb-2">
+                                <span>Plus Jakarta Sans — Specifiche &amp; Cura</span>
+                                <span>Sans-Serif Pulito</span>
+                            </div>
+                            <p class="font-sans text-base font-medium text-carbone">Istruzioni d’uso, dimensioni e manutenzione quotidiana</p>
+                            <p class="font-sans text-xs text-carboneSoft mt-1 tracking-wide">ABCDEFGHIJKLMNOPQRSTUVWXYZ • abcdefghijklmnopqrstuvwxyz • 0123456789</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE SUPPORTI & SCHEDA CURA CERAMICA (PACKAGING, HANGTAG, LOOKBOOK) -->
+    <section id="cura" class="py-16 sm:py-24 bg-avorio/80">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.18em] text-muschioDark font-medium block mb-2">Punti di Contatto</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-carbone">Packaging, schede cura e lookbook</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-carboneSoft max-w-md">
+                    Ogni creazione è accompagnata da scatole in cartone avana non patinato, hangtag con spago naturale e cartoline con pittogrammi immediati.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Scheda Cura Interattiva con Pittogrammi (7 colonne) -->
+                <div class="lg:col-span-7 bg-carta border border-bordo rounded-3xl p-7 sm:p-10 shadow-tattile flex flex-col justify-between">
+                    <div class="flex items-center justify-between border-b border-bordo pb-5">
+                        <div>
+                            <span class="font-serif text-xl tracking-[0.1em] uppercase text-carbone block">Terra Forma</span>
+                            <span class="text-[11px] uppercase tracking-[0.2em] text-carboneSoft">Scheda Cura della Ceramica</span>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-travertino text-[11px] font-medium text-carbone">Cartolina 10×15 cm</span>
+                    </div>
+
+                    <!-- 4 Pittogrammi Cura Ceramica -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-5 my-8">
+                        <!-- Lavaggio a mano -->
+                        <div class="bg-avorio/70 border border-bordo/80 rounded-2xl p-4 text-center flex flex-col items-center justify-between gap-3">
+                            <svg class="w-11 h-11 text-terracotta" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10 24h28l-3 14H13L10 24z"/>
+                                <path d="M12 28c4-2 8 2 12 0s8 2 12 0"/>
+                                <path d="M24 12c-3 4-4 6-4 8a4 4 0 008 0c0-2-1-4-4-8z"/>
+                            </svg>
+                            <div>
+                                <span class="text-xs font-semibold text-carbone block">Lavaggio a mano</span>
+                                <span class="text-[11px] text-carboneSoft block mt-0.5">Acqua tiepida e sapone neutro</span>
+                            </div>
+                        </div>
+
+                        <!-- Maneggiare con cura -->
+                        <div class="bg-avorio/70 border border-bordo/80 rounded-2xl p-4 text-center flex flex-col items-center justify-between gap-3">
+                            <svg class="w-11 h-11 text-carbone" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 16h12c0 6-2 10-6 10s-6-4-6-10z"/>
+                                <path d="M10 32c4 0 7 2 14 2s10-2 14-2"/>
+                                <path d="M12 36c4 2 8 3 12 3s8-1 12-3"/>
+                            </svg>
+                            <div>
+                                <span class="text-xs font-semibold text-carbone block">Fragilità artigianale</span>
+                                <span class="text-[11px] text-carboneSoft block mt-0.5">Evitare urti e sbalzi termici</span>
+                            </div>
+                        </div>
+
+                        <!-- Microonde / Calore -->
+                        <div class="bg-avorio/70 border border-bordo/80 rounded-2xl p-4 text-center flex flex-col items-center justify-between gap-3">
+                            <svg class="w-11 h-11 text-muschioDark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="8" y="14" width="32" height="20" rx="3"/>
+                                <rect x="12" y="18" width="18" height="12" rx="1.5"/>
+                                <circle cx="35" cy="21" r="1.2" fill="currentColor"/>
+                                <circle cx="35" cy="26" r="1.2" fill="currentColor"/>
+                                <path d="M16 24c2-2 4 2 6 0s4 2 6 0"/>
+                            </svg>
+                            <div>
+                                <span class="text-xs font-semibold text-carbone block">Uso moderato</span>
+                                <span class="text-[11px] text-carboneSoft block mt-0.5">Solo per pezzi smaltati interni</span>
+                            </div>
+                        </div>
+
+                        <!-- Asciugatura naturale -->
+                        <div class="bg-avorio/70 border border-bordo/80 rounded-2xl p-4 text-center flex flex-col items-center justify-between gap-3">
+                            <svg class="w-11 h-11 text-terracotta" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="24" cy="24" r="6"/>
+                                <path d="M24 10v4M24 34v4M10 24h4M34 24h4M14.1 14.1l2.8 2.8M31.1 31.1l2.8 2.8M33.9 14.1l-2.8 2.8M16.9 31.1l-2.8 2.8"/>
+                            </svg>
+                            <div>
+                                <span class="text-xs font-semibold text-carbone block">Asciugatura all’aria</span>
+                                <span class="text-[11px] text-carboneSoft block mt-0.5">Lasciar respirare la base grezza</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-travertino/70 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-carboneSoft">
+                        <span>Ogni ordine include la scheda d’archivio numerata con data di cottura e firma del ceramista.</span>
+                        <a href="#collezione" class="font-medium text-carbone underline underline-offset-4 hover:text-terracotta shrink-0">Scegli un pezzo</a>
+                    </div>
+                </div>
+
+                <!-- Anteprima Lookbook & Packaging (5 colonne) -->
+                <div class="lg:col-span-5 bg-carbone text-carta rounded-3xl p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden">
+                    <!-- Accento geometrico -->
+                    <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-terracotta/20 pointer-events-none"></div>
+
+                    <div class="space-y-4 relative z-10">
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-travertino/75 block">Lookbook &amp; Catalogo</span>
+                        <h3 class="font-serif text-3xl font-normal leading-snug">
+                            Impaginazione ariosa su carte cotone non patinate.
+                        </h3>
+                        <p class="text-xs sm:text-sm text-travertino/80 font-light leading-relaxed">
+                            Scatole essenziali in cartone riciclato, fascette tipografiche e un catalogo tattile con campioni di argilla e smalti per progettisti e privati.
+                        </p>
+                    </div>
+
+                    <!-- Mini Preview Copertina Lookbook -->
+                    <div class="my-6 bg-travertino text-carbone rounded-2xl p-5 border border-bordo/30 relative z-10">
+                        <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-carboneSoft mb-3">
+                            <span>Catalogo Collezione</span>
+                            <span>Ed. 2026</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-20 rounded-xl bg-terracotta flex items-center justify-center shrink-0">
+                                <span class="font-serif text-carta text-lg">TF</span>
+                            </div>
+                            <div>
+                                <p class="font-serif text-xl text-carbone">Terra Forma — Casa</p>
+                                <p class="text-xs text-carboneSoft mt-1">36 pagine su carta cotone 140g con campioni cromatici.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="requestCatalogBtn" type="button" class="relative z-10 w-full py-3.5 px-6 rounded-full bg-terracotta hover:bg-terracottaDark text-carta text-xs uppercase tracking-[0.16em] font-medium transition">
+                        Richiedi copia digitale del Lookbook
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER MINIMALISTA -->
+    <footer class="bg-carta border-t border-bordo py-12">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-travertino border border-bordo flex items-center justify-center">
+                    <span class="w-3 h-3 rounded-full bg-terracotta"></span>
+                </div>
+                <div>
+                    <span class="font-serif text-lg uppercase tracking-[0.08em] text-carbone">Terra Forma</span>
+                    <span class="text-xs text-carboneSoft block">Ceramica artigianale per la casa</span>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-6 text-xs text-carboneSoft">
+                <a href="#collezione" class="hover:text-carbone transition">Collezione</a>
+                <a href="#filosofia" class="hover:text-carbone transition">Filosofia</a>
+                <a href="#identita" class="hover:text-carbone transition">Identità</a>
+                <a href="#cura" class="hover:text-carbone transition">Scheda Cura</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DRAWER LATERALE SELEZIONE / CARRELLO -->
+    <div id="bagDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-carbone/40 backdrop-blur-xs">
+        <aside aria-label="La tua selezione" class="ml-auto w-full max-w-md h-full bg-carta border-l border-bordo shadow-sospeso flex flex-col justify-between p-6 sm:p-8">
+            <div>
+                <div class="flex items-center justify-between border-b border-bordo pb-5">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.18em] text-terracotta font-semibold">Terra Forma</span>
+                        <h3 class="font-serif text-2xl text-carbone mt-0.5">La tua selezione</h3>
+                    </div>
+                    <button id="closeBagBtn" type="button" aria-label="Chiudi pannello" class="w-9 h-9 rounded-full bg-travertino hover:bg-bordo/60 flex items-center justify-center text-carbone transition">
+                        ✕
+                    </button>
+                </div>
+
+                <div id="bagItemsContainer" class="mt-6 space-y-4 max-h-[55vh] overflow-y-auto pr-1">
+                    <!-- Elementi selezionati -->
+                </div>
+            </div>
+
+            <div class="border-t border-bordo pt-5 space-y-4">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-carboneSoft">Totale stimato (con packaging &amp; scheda cura)</span>
+                    <span id="bagTotalPrice" class="font-serif text-2xl text-carbone">€ 0</span>
+                </div>
+                <button id="checkoutBtn" type="button" class="w-full py-3.5 px-6 rounded-full bg-carbone hover:bg-terracotta text-carta text-xs uppercase tracking-[0.16em] font-medium transition">
+                    Invia richiesta d’ordine
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- MODALE DETTAGLIO PRODOTTO & HANGTAG -->
+    <div id="productModalBackdrop" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-carbone/45 backdrop-blur-xs">
+        <div role="dialog" aria-modal="true" class="bg-carta border border-bordo rounded-3xl max-w-2xl w-full overflow-hidden shadow-sospeso">
+            <div id="productModalContent">
+                <!-- Popolato dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST DI NOTIFICA DISCRETO -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-carbone text-carta text-xs tracking-wide px-5 py-3 rounded-full shadow-sospeso items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+        <span id="toastMsg">Messaggio</span>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // Catalogo Prodotti Reali Terra Forma con illustrazioni a linea continua e specifiche
+            const PRODUCTS = [
+                {
+                    id: 'tf-vessel-01',
+                    code: 'TF-01',
+                    name: 'Vaso Cilindrico Argilla Cruda',
+                    subtitle: 'Ceramic Vessel • Terracotta & Gres',
+                    category: 'vasellame',
+                    price: 68,
+                    dimensions: 'Ø 13 cm × H 19 cm',
+                    finish: 'Esterno grezzo sabbiato, interno smaltato trasparente',
+                    care: 'Lavaggio a mano • Ideale per rami secchi o fiori recisi',
+                    image: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=85',
+                    fallback: 'https://placehold.co/600x750/E8E2D5/3B3B3B?text=Vaso+Terra+Forma',
+                    lineSvg: `<svg viewBox="0 0 80 80" class="w-14 h-14 text-carbone line-art" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <ellipse cx="40" cy="18" rx="14" ry="3.5"/>
+                        <path d="M26 18 C22 34, 24 54, 28 64 H52 C56 54, 58 34, 54 18"/>
+                    </svg>`
+                },
+                {
+                    id: 'tf-cup-02',
+                    code: 'TF-02',
+                    name: 'Tazza da Tavola in Gres',
+                    subtitle: 'Stoneware Cup • Pietra Travertino',
+                    category: 'tavola',
+                    price: 34,
+                    dimensions: 'Ø 8,5 cm × H 8 cm (240 ml)',
+                    finish: 'Smalto satinato avorio puntinato con bordo in argilla a vista',
+                    care: 'Lavaggio a mano consigliato • Adatta a bevande calde',
+                    image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=85',
+                    fallback: 'https://placehold.co/600x750/E8E2D5/3B3B3B?text=Tazza+Gres',
+                    lineSvg: `<svg viewBox="0 0 80 80" class="w-14 h-14 text-carbone line-art" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <ellipse cx="36" cy="24" rx="16" ry="3.5"/>
+                        <path d="M20 24 C20 44, 24 56, 36 56 C48 56, 52 44, 52 24"/>
+                        <path d="M52 30 C61 30, 61 46, 50 47"/>
+                    </svg>`
+                },
+                {
+                    id: 'tf-carafe-03',
+                    code: 'TF-03',
+                    name: 'Caraffa Bassa da Acqua',
+                    subtitle: 'Table Carafe • Terracotta Calda',
+                    category: 'tavola',
+                    price: 76,
+                    dimensions: 'Ø 12 cm × H 21 cm (950 ml)',
+                    finish: 'Argilla rossa tornita a mano con beccuccio versatore',
+                    care: 'Lavaggio a mano con acqua tiepida • Asciugare all’aria',
+                    image: 'https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=800&q=85',
+                    fallback: 'https://placehold.co/600x750/C17C65/FAF8F4?text=Caraffa+Terra+Forma',
+                    lineSvg: `<svg viewBox="0 0 80 80" class="w-14 h-14 text-carbone line-art" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <path d="M31 15 C28 15, 29 20, 31 23 C24 32, 23 48, 28 62 H50 C55 48, 54 32, 47 23 C49 20, 50 15, 47 15 Z"/>
+                        <path d="M50 28 C59 28, 59 44, 52 46"/>
+                    </svg>`
+                },
+                {
+                    id: 'tf-bowl-04',
+                    code: 'TF-04',
+                    name: 'Ciotola Bassa Portatutto',
+                    subtitle: 'Arch Bowl • Verde Muschio',
+                    category: 'contenzione',
+                    price: 52,
+                    dimensions: 'Ø 22 cm × H 7,5 cm',
+                    finish: 'Smalto minerale verde muschio opaco su base travertino',
+                    care: 'Lavaggio a mano • Perfetta per frutta, pane o centrotavola',
+                    image: 'https://images.unsplash.com/photo-1590422749897-47036da0b0ff?auto=format&fit=crop&w=800&q=85',
+                    fallback: 'https://placehold.co/600x750/7F8566/FAF8F4?text=Ciotola+Muschio',
+                    lineSvg: `<svg viewBox="0 0 80 80" class="w-14 h-14 text-carbone line-art" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <ellipse cx="40" cy="30" rx="24" ry="5"/>
+                        <path d="M16 30 C16 47, 26 56, 40 56 C54 56, 64 47, 64 30"/>
+                    </svg>`
+                },
+                {
+                    id: 'tf-jar-05',
+                    code: 'TF-05',
+                    name: 'Contenitore con Coperchio',
+                    subtitle: 'Storage Jar • Gres Sabbia',
+                    category: 'contenzione',
+                    price: 64,
+                    dimensions: 'Ø 11 cm × H 14 cm',
+                    finish: 'Corpo in gres chiaro con pomolo geometrico a semicerchio',
+                    care: 'Lavaggio a mano • Ideale per tè, spezie o piccoli oggetti',
+                    image: 'https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=800&q=85',
+                    fallback: 'https://placehold.co/600x750/E8E2D5/3B3B3B?text=Contenitore+Gres',
+                    lineSvg: `<svg viewBox="0 0 80 80" class="w-14 h-14 text-carbone line-art" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <path d="M35 20 A5 5 0 0 1 45 20"/>
+                        <rect x="24" y="20" width="32" height="5" rx="2"/>
+                        <path d="M26 25 V58 C26 61, 54 61, 54 58 V25"/>
+                    </svg>`
+                },
+                {
+                    id: 'tf-amphora-06',
+                    code: 'TF-06',
+                    name: 'Anfora Scultorea Bassa',
+                    subtitle: 'Sculptural Vessel • Terra & Carbone',
+                    category: 'vasellame',
+                    price: 88,
+                    dimensions: 'Ø 16 cm × H 23 cm',
+                    finish: 'Argilla bicolore cotta a riduzione con superficie tattile',
+                    care: 'Pulire con panno morbido leggermente umido',
+                    image: 'https://images.unsplash.com/photo-1581783342308-f792dbdd27c5?auto=format&fit=crop&w=800&q=85',
+                    fallback: 'https://placehold.co/600x750/C17C65/FAF8F4?text=Anfora+Terra+Forma',
+                    lineSvg: `<svg viewBox="0 0 80 80" class="w-14 h-14 text-carbone line-art" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <ellipse cx="40" cy="16" rx="8" ry="2.2"/>
+                        <path d="M32 16 L34 25 C22 33, 20 50, 29 63 H51 C60 50, 58 33, 46 25 L48 16"/>
+                    </svg>`
+                }
+            ];
+
+            let currentFilter = 'all';
+            let bag = [];
+
+            function showToast(text) {
+                const toast = document.getElementById('toast');
+                const msg = document.getElementById('toastMsg');
+                msg.textContent = text;
+                toast.classList.remove('hidden');
+                toast.classList.add('flex');
+                clearTimeout(showToast._t);
+                showToast._t = setTimeout(() => {
+                    toast.classList.add('hidden');
+                    toast.classList.remove('flex');
+                }, 2600);
+            }
+
+            // Render Griglia Prodotti con Hangtag & Illustrazione a Linea
+            function renderProducts() {
+                const grid = document.getElementById('productGrid');
+                const filtered = currentFilter === 'all'
+                    ? PRODUCTS
+                    : PRODUCTS.filter(p => p.category === currentFilter);
+
+                grid.innerHTML = filtered.map(product => `
+                    <article class="product-card group bg-carta border border-bordo hover:border-carbone/50 rounded-3xl overflow-hidden shadow-tattile flex flex-col justify-between transition-all duration-300">
+                        <div>
+                            <!-- Immagine Prodotto + Cartellino Pendente (Hangtag) -->
+                            <div class="relative aspect-[4/5] bg-travertino overflow-hidden">
+                                <img
+                                    src="${product.image}"
+                                    onerror="this.onerror=null;this.src='${product.fallback}';"
+                                    alt="${product.name}"
+                                    class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                                >
+                                <!-- Codice pezzo -->
+                                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-carta/90 backdrop-blur-xs border border-bordo text-[11px] tracking-[0.14em] text-carbone font-medium">
+                                    ${product.code}
+                                </span>
+
+                                <!-- Mini Hangtag in basso a destra con illustrazione a linea continua -->
+                                <button type="button" onclick="openProductDetail('${product.id}')" title="Vedi scheda prodotto e hangtag" class="absolute bottom-4 right-4 bg-carta/95 hover:bg-carta backdrop-blur-xs border border-bordo rounded-2xl p-2.5 shadow-tattile flex flex-col items-center transition">
+                                    <span class="w-2 h-2 rounded-full bg-travertino border border-bordo mb-1"></span>
+                                    ${product.lineSvg}
+                                    <span class="text-[9px] uppercase tracking-[0.16em] text-carboneSoft mt-1">Scheda</span>
+                                </button>
+                            </div>
+
+                            <!-- Informazioni Prodotto -->
+                            <div class="p-6 pb-4">
+                                <span class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-medium block">${product.subtitle}</span>
+                                <div class="flex items-baseline justify-between gap-3 mt-1.5">
+                                    <h3 class="font-serif text-2xl text-carbone leading-snug">
+                                        <button type="button" onclick="openProductDetail('${product.id}')" class="text-left hover:text-terracotta transition">
+                                            ${product.name}
+                                        </button>
+                                    </h3>
+                                    <span class="font-serif text-xl text-carbone shrink-0">€ ${product.price}</span>
+                                </div>
+                                <p class="text-xs text-carboneSoft mt-2.5 leading-relaxed">${product.finish}</p>
+                            </div>
+                        </div>
+
+                        <!-- Azioni Card -->
+                        <div class="px-6 pb-6 pt-3 flex items-center justify-between gap-3 border-t border-bordo/60 mt-2">
+                            <span class="text-[11px] text-carboneSoft">${product.dimensions}</span>
+                            <button type="button" onclick="addToBag('${product.id}')" class="px-4 py-2 rounded-full bg-travertino hover:bg-carbone text-carbone hover:text-carta text-xs uppercase tracking-[0.12em] font-medium transition">
+                                + Seleziona
+                            </button>
+                        </div>
+                    </article>
+                `).join('');
+            }
+
+            // Modale Dettaglio Prodotto + Hangtag Completo
+            window.openProductDetail = function (id) {
+                const p = PRODUCTS.find(item => item.id === id);
+                if (!p) return;
+
+                const backdrop = document.getElementById('productModalBackdrop');
+                const content = document.getElementById('productModalContent');
+
+                content.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-12">
+                        <div class="md:col-span-5 bg-travertino relative aspect-square md:aspect-auto">
+                            <img src="${p.image}" onerror="this.onerror=null;this.src='${p.fallback}';" alt="${p.name}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                            <div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] uppercase tracking-[0.18em] text-terracotta font-semibold">${p.code} • ${p.subtitle}</span>
+                                    <button type="button" onclick="closeProductDetail()" class="w-8 h-8 rounded-full bg-travertino hover:bg-bordo text-carbone flex items-center justify-center text-xs">✕</button>
+                                </div>
+                                <h3 class="font-serif text-3xl text-carbone mt-2">${p.name}</h3>
+                                <p class="font-serif text-2xl text-carbone mt-1">€ ${p.price}</p>
+
+                                <div class="mt-5 space-y-3 text-xs text-carboneSoft border-t border-bordo pt-4">
+                                    <div>
+                                        <strong class="text-carbone uppercase tracking-wider block text-[10px]">Dimensioni</strong>
+                                        <span>${p.dimensions}</span>
+                                    </div>
+                                    <div>
+                                        <strong class="text-carbone uppercase tracking-wider block text-[10px]">Materia &amp; Finitura</strong>
+                                        <span>${p.finish}</span>
+                                    </div>
+                                    <div class="bg-travertino/70 rounded-xl p-3.5 border border-bordo flex items-center gap-3.5">
+                                        <div class="shrink-0">${p.lineSvg}</div>
+                                        <div>
+                                            <strong class="text-carbone uppercase tracking-wider block text-[10px]">Istruzioni sull’Hangtag</strong>
+                                            <span class="text-carboneSoft block mt-0.5">${p.care}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 pt-2">
+                                <button type="button" onclick="addToBag('${p.id}'); closeProductDetail();" class="flex-1 py-3 px-5 rounded-full bg-carbone hover:bg-terracotta text-carta text-xs uppercase tracking-[0.14em] font-medium transition">
+                                    Aggiungi alla selezione
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                backdrop.classList.remove('hidden');
+                backdrop.classList.add('flex');
+            };
+
+            window.closeProductDetail = function () {
+                const backdrop = document.getElementById('productModalBackdrop');
+                backdrop.classList.add('hidden');
+                backdrop.classList.remove('flex');
+            };
+
+            // Gestione Selezione / Carrello
+            window.addToBag = function (id) {
+                const existing = bag.find(item => item.id === id);
+                if (existing) {
+                    existing.qty += 1;
+                } else {
+                    bag.push({ id, qty: 1 });
+                }
+                updateBagUI();
+                const prod = PRODUCTS.find(p => p.id === id);
+                showToast(`"${prod.name}" aggiunto alla selezione`);
+            };
+
+            window.changeBagQty = function (id, delta) {
+                const idx = bag.findIndex(item => item.id === id);
+                if (idx === -1) return;
+                bag[idx].qty += delta;
+                if (bag[idx].qty <= 0) {
+                    bag.splice(idx, 1);
+                }
+                updateBagUI();
+            };
+
+            function updateBagUI() {
+                const countBadge = document.getElementById('bagCountBadge');
+                const container = document.getElementById('bagItemsContainer');
+                const totalEl = document.getElementById('bagTotalPrice');
+
+                const totalQty = bag.reduce((sum, i) => sum + i.qty, 0);
+                countBadge.textContent = totalQty;
+
+                if (bag.length === 0) {
+                    container.innerHTML = `
+                        <div class="py-12 text-center space-y-2">
+                            <p class="font-serif text-xl text-carbone">La tua selezione è vuota</p>
+                            <p class="text-xs text-carboneSoft">Esplora la collezione e aggiungi i pezzi in ceramica per comporre la tua richiesta.</p>
+                        </div>
+                    `;
+                    totalEl.textContent = '€ 0';
+                    return;
+                }
+
+                let totalPrice = 0;
+                container.innerHTML = bag.map(entry => {
+                    const p = PRODUCTS.find(item => item.id === entry.id);
+                    const lineTotal = p.price * entry.qty;
+                    totalPrice += lineTotal;
+
+                    return `
+                        <div class="flex items-center justify-between gap-4 bg-avorio border border-bordo rounded-2xl p-3.5">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <img src="${p.image}" onerror="this.onerror=null;this.src='${p.fallback}';" alt="${p.name}" class="w-14 h-16 rounded-xl object-cover bg-travertino shrink-0">
+                                <div class="min-w-0">
+                                    <span class="text-[10px] uppercase tracking-wider text-terracotta block">${p.code}</span>
+                                    <h4 class="font-serif text-lg text-carbone truncate">${p.name}</h4>
+                                    <span class="text-xs text-carboneSoft">€ ${p.price} cad.</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button type="button" onclick="changeBagQty('${p.id}', -1)" class="w-7 h-7 rounded-full bg-carta border border-bordo text-carbone text-xs hover:border-carbone">−</button>
+                                <span class="text-xs font-medium w-4 text-center">${entry.qty}</span>
+                                <button type="button" onclick="changeBagQty('${p.id}', 1)" class="w-7 h-7 rounded-full bg-carta border border-bordo text-carbone text-xs hover:border-carbone">+</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                totalEl.textContent = `€ ${totalPrice}`;
+            }
+
+            // Event Listeners
+            document.addEventListener('DOMContentLoaded', () => {
+                renderProducts();
+                updateBagUI();
+
+                // Filtri Collezione
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.querySelectorAll('.filter-btn').forEach(b => {
+                            b.classList.remove('active', 'bg-carbone', 'text-carta');
+                            b.classList.add('text-carboneSoft');
+                        });
+                        btn.classList.add('active', 'bg-carbone', 'text-carta');
+                        btn.classList.remove('text-carboneSoft');
+
+                        currentFilter = btn.dataset.filter;
+                        renderProducts();
+                    });
+                });
+
+                // Copia codice colore dalle swatch materiche
+                document.querySelectorAll('.swatch-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const hex = btn.dataset.hex;
+                        const temp = document.createElement('textarea');
+                        temp.value = hex;
+                        document.body.appendChild(temp);
+                        temp.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(temp);
+                        showToast(`Colore ${hex} copiato negli appunti`);
+                    });
+                });
+
+                // Drawer Selezione
+                const bagBackdrop = document.getElementById('bagDrawerBackdrop');
+                document.getElementById('openBagBtn').addEventListener('click', () => {
+                    bagBackdrop.classList.remove('hidden');
+                });
+                document.getElementById('closeBagBtn').addEventListener('click', () => {
+                    bagBackdrop.classList.add('hidden');
+                });
+                bagBackdrop.addEventListener('click', (e) => {
+                    if (e.target === bagBackdrop) bagBackdrop.classList.add('hidden');
+                });
+
+                // Invio richiesta selezione
+                document.getElementById('checkoutBtn').addEventListener('click', () => {
+                    if (bag.length === 0) {
+                        showToast('Aggiungi prima almeno un pezzo alla selezione');
+                        return;
+                    }
+                    bag = [];
+                    updateBagUI();
+                    bagBackdrop.classList.add('hidden');
+                    showToast('Richiesta inviata al laboratorio Terra Forma');
+                });
+
+                // Richiesta Lookbook
+                document.getElementById('requestCatalogBtn').addEventListener('click', () => {
+                    showToast('Download del Lookbook Terra Forma 2026 avviato');
+                });
+
+                // Chiusura modale prodotto su click esterno
+                const prodBackdrop = document.getElementById('productModalBackdrop');
+                prodBackdrop.addEventListener('click', (e) => {
+                    if (e.target === prodBackdrop) closeProductDetail();
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

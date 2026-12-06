@@ -13,40 +13,43 @@ const projects: {
   description: ReactNode;
   artwork: string;
   detail?: string;
+  coverUrl?: string;
   previewImage?: string;
   previewUrl?: string;
   landingUrl?: string;
   highlights?: string[];
 }[] = [
   {
-    name: 'Ristorazione',
+    name: 'Terra Forma · Landing',
     category: 'Landing Page',
-    description: <>Landing page di presentazione per il concept <strong>Moka Delo</strong></>,
-    artwork: 'nido',
-    previewImage: '/moka-delo-landing-page.png',
-    landingUrl: 'https://www.canva.com/design/DAHcwGZS-qs/zsrJdHK216F6ZIN9GqVkPA/view?embed',
+    description: <>Un’esperienza digitale per la ceramica artigianale <strong>Terra Forma</strong></>,
+    artwork: 'terra',
+    coverUrl: '/terra-forma-ceramica.html',
+    previewImage: '/terra-forma.webp',
+    landingUrl: '/terra-forma-ceramica.html',
     highlights: [
-      'Presentazione del concept Moka Delo e del suo universo legato al caffè',
-      'Palette calda e materica: beige, marrone e rosa scuro',
-      'Headline, immagini del prodotto e invito a scoprire di più',
+      'Collezione interattiva di ceramiche artigianali',
+      'Identità visiva ispirata a materiali e colori naturali',
+      'Dettagli di prodotto, filosofia del brand e cura del packaging',
     ],
   },
   {
-    name: 'Flusso',
+    name: 'Terra Forma · Shop Online',
     category: 'Web App',
-    description: <>Una dashboard interattiva per <strong>gestire i flussi di cassa</strong></>,
-    artwork: 'lume',
-    previewImage: '/flusso-cashflow-preview.png',
-    previewUrl: '/flusso-cashflow.html',
+    description: <>Un’esperienza di acquisto rapida per la collezione <strong>Terra Forma</strong></>,
+    artwork: 'terra',
+    coverUrl: '/terra-forma-shop.html',
+    previewImage: '/terra-forma.webp',
+    previewUrl: '/terra-forma-shop.html',
     highlights: [
-      'KPI per liquidità netta, entrate, uscite, medie e margine',
-      'Grafico D3 interattivo con entrate, uscite e saldo cumulativo',
-      'Simulatore What-If per stimare l’effetto della riduzione delle spese',
-      'Movimenti modificabili, filtri, ricerca, salvataggio locale ed export CSV',
+      'Ricerca rapida e filtri per categoria e smalto',
+      'Aggiunta rapida al carrello e lista dei preferiti',
+      'Riepilogo del carrello e flusso di checkout dimostrativo',
+      'Schede prodotto con varianti e dettagli della ceramica',
     ],
   },
   {
-    name: 'Terra Forma',
+    name: 'Terra Forma · Identità Visiva',
     category: 'Identità Visiva',
     description: <>Un’identità <strong>ispirata alla materia naturale</strong></>,
     artwork: 'terra',
@@ -167,6 +170,17 @@ export default function ProjectGrid({
               ) : (
                 <span className="project-art__shape" />
               )}
+              {project.coverUrl && externalContentAllowed && (
+                <iframe
+                  aria-hidden="true"
+                  className="project-art__cover"
+                  loading="lazy"
+                  sandbox="allow-scripts allow-forms"
+                  src={project.coverUrl}
+                  tabIndex={-1}
+                  title={`Copertina ${project.name}`}
+                />
+              )}
             </div>
             <div className="project-card__details">
               <div>
@@ -255,6 +269,7 @@ export default function ProjectGrid({
                       allow="fullscreen"
                       allowFullScreen
                       loading="lazy"
+                      sandbox="allow-scripts allow-forms"
                       src={activeProject.previewUrl ?? activeProject.landingUrl}
                       title={`Anteprima ${activeProject.name}`}
                     />
