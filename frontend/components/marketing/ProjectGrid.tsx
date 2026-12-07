@@ -148,14 +148,10 @@ const projects: {
 ];
 
 type ProjectGridProps = {
-  limit?: number;
   showFilters?: boolean;
 };
 
-export default function ProjectGrid({
-  limit,
-  showFilters = true,
-}: ProjectGridProps) {
+export default function ProjectGrid({ showFilters = true }: ProjectGridProps) {
   const { externalContentAllowed, openCookiePreferences } = useCookieConsent();
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('Tutti');
   const [activeProject, setActiveProject] = useState<(typeof projects)[number] | null>(null);
@@ -167,9 +163,9 @@ export default function ProjectGrid({
   const openerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const visibleProjects = projects
-    .filter((project) => activeCategory === 'Tutti' || project.category === activeCategory)
-    .slice(0, limit);
+  const visibleProjects = projects.filter(
+    (project) => activeCategory === 'Tutti' || project.category === activeCategory,
+  );
 
   const closeDialog = useCallback(() => {
     setActiveProject(null);
@@ -230,7 +226,7 @@ export default function ProjectGrid({
           ))}
         </div>
       )}
-      <div className={`project-grid${limit ? ' project-grid--preview' : ''}`}>
+      <div className="project-grid">
         {visibleProjects.map((project) => {
           const projectLink = project.previewUrl ?? project.landingUrl;
           const openProject = (event: MouseEvent<HTMLButtonElement>) => {

@@ -162,12 +162,6 @@ textarea:focus-visible {
   text-wrap: balance;
 }
 
-.body-copy {
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.8;
-}
-
 .button-link {
   display: inline-flex;
   min-height: 52px;
@@ -941,13 +935,6 @@ body.menu-open .chat-widget {
   min-height: 360px;
 }
 
-.project-art--phone .project-art__label {
-  top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-}
-
 .project-art__device {
   position: relative;
   z-index: 0;
@@ -1071,21 +1058,6 @@ body.menu-open .chat-widget {
 
 .project-art__brand-swatches span:nth-child(3) {
   background: #f4efe6;
-}
-
-.project-art__label {
-  position: absolute;
-  z-index: 1;
-  top: 14px;
-  left: 14px;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(245, 244, 238, 0.6);
-  backdrop-filter: blur(12px);
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .project-art__image {
@@ -2460,17 +2432,6 @@ body.menu-open .chat-widget {
     min-height: 480px;
   }
 
-  .project-grid--preview {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .project-grid--preview .project-art {
-    min-height: 300px;
-  }
-
-  .project-grid--preview .project-art--phone {
-    min-height: 360px;
-  }
 }
 
 .visually-hidden {
