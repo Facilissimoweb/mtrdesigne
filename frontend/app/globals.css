@@ -909,6 +909,10 @@ body.menu-open .chat-widget {
   min-width: 0;
 }
 
+.project-card__media {
+  position: relative;
+}
+
 .project-card__trigger {
   position: absolute;
   z-index: 1;
@@ -1007,15 +1011,66 @@ body.menu-open .chat-widget {
 }
 
 .project-art--carta {
-  background: #ded4c9;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.34), transparent 58%),
+    #ded4c9;
 }
 
-.project-art--carta .project-art__shape {
-  width: 36%;
-  aspect-ratio: 0.72;
-  border: 1px solid #77594d;
-  background: rgba(255, 255, 255, 0.25);
-  transform: rotate(9deg);
+.project-art__brand {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  color: #4a3730;
+  transform: rotate(-2.5deg);
+  transition: transform 220ms ease;
+}
+
+.project-card:hover .project-art__brand {
+  transform: rotate(-1deg) translateY(-2px);
+}
+
+.project-art__brand-name {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 6vw, 2.7rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.project-art__brand-name em {
+  color: #77594d;
+  font-style: italic;
+}
+
+.project-art__brand-rule {
+  width: 62px;
+  height: 1px;
+  background: #77594d;
+  opacity: 0.6;
+}
+
+.project-art__brand-swatches {
+  display: flex;
+  gap: 9px;
+}
+
+.project-art__brand-swatches span {
+  width: 19px;
+  height: 19px;
+  border: 1px solid rgba(74, 55, 48, 0.25);
+  border-radius: 50%;
+}
+
+.project-art__brand-swatches span:nth-child(1) {
+  background: #77594d;
+}
+
+.project-art__brand-swatches span:nth-child(2) {
+  background: #a8b198;
+}
+
+.project-art__brand-swatches span:nth-child(3) {
+  background: #f4efe6;
 }
 
 .project-art__label {
@@ -1042,33 +1097,14 @@ body.menu-open .chat-widget {
   padding: 18px;
 }
 
-.project-card__details {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 15px;
+.project-card .project-card__details {
+  padding-top: 22px;
 }
 
-.project-card h3 {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: 1.3rem;
-  font-weight: 400;
-  letter-spacing: -0.012em;
-  line-height: 1.2;
-  text-wrap: balance;
-}
-
-.project-card p {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 0.82rem;
-}
-
-.project-card__arrow {
-  color: var(--muted);
-  font-size: 1.2rem;
+.project-card__details .button-link {
+  margin-top: 6px;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .project-modal h2 {
@@ -2288,14 +2324,6 @@ body.menu-open .chat-widget {
   }
 }
 
-/* Nella fascia tablet la griglia resta a 3 colonne strette: il titolo
-   della card va ridotto per non spezzarsi sul separatore. */
-@media (min-width: 900px) and (max-width: 1099px) {
-  .project-card h3 {
-    font-size: 1.15rem;
-  }
-}
-
 /*
   Navbar desktop (da 820px): voci in maiuscoletto spaziato, voce attiva con
   puntino coral, CTA a pill piena come il resto dei bottoni del sito. Questi
@@ -3166,4 +3194,58 @@ body.menu-open .chat-widget {
 .project-modal__viewmode[aria-pressed='true'] {
   background: var(--ink);
   color: var(--paper);
+}
+
+/* Vetrina Rù in pagina progetti: telefono in formato app */
+.feature-section {
+  padding-bottom: 54px;
+}
+
+.showcase--solo .showcase__details h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 4.4vw, 2.45rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.showcase__device-screen--app {
+  height: auto;
+  aspect-ratio: 430 / 932;
+  max-height: 690px;
+}
+
+.showcase__poster {
+  display: grid;
+  height: 100%;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 26px 22px;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(168, 177, 152, 0.28), transparent 62%),
+    var(--paper);
+  text-align: center;
+}
+
+.showcase__poster-logo {
+  width: min(180px, 62%);
+  height: auto;
+  opacity: 0.9;
+}
+
+.showcase__poster-copy {
+  max-width: 24ch;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+@media (min-width: 900px) {
+  .showcase--solo {
+    grid-template-areas: 'details stage';
+    align-items: center;
+  }
 }

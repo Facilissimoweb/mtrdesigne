@@ -14,6 +14,8 @@ type PagePreviewProps = {
   scrollable?: boolean;
   /** Carica subito l'iframe senza attendere l'ingresso nel viewport. */
   eager?: boolean;
+  /** Limite superiore allo zoom: 1 lascia la pagina alla sua dimensione reale. */
+  maxScale?: number;
   className?: string;
 };
 
@@ -33,6 +35,7 @@ export default function PagePreview({
   sandbox = DEFAULT_SANDBOX,
   scrollable = false,
   eager = false,
+  maxScale = Number.POSITIVE_INFINITY,
   className,
 }: PagePreviewProps) {
   const frameRef = useRef<HTMLDivElement>(null);
@@ -46,7 +49,7 @@ export default function PagePreview({
 
     function updateScale() {
       const width = frame?.clientWidth ?? 0;
-      if (width > 0) setScale(width / virtualWidth);
+      if (width > 0) setScale(Math.min(width / virtualWidth, maxScale));
     }
 
     updateScale();
@@ -59,7 +62,7 @@ export default function PagePreview({
     const observer = new ResizeObserver(updateScale);
     observer.observe(frame);
     return () => observer.disconnect();
-  }, [virtualWidth]);
+  }, [virtualWidth, maxScale]);
 
   useEffect(() => {
     if (shouldLoad) return;
