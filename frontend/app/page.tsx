@@ -14,7 +14,7 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="shell hero__grid">
-          <div className="hero__content">
+          <div className="hero__content" data-reveal>
             <div className="hero-brand">
               <Image
                 alt=""
@@ -48,7 +48,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="hero-art">
+          <div className="hero-art" data-reveal>
             <Image
               alt="Scrivania di lavoro con laptop, appunti e bozzetti di progettazione"
               className="hero-art__image"
@@ -76,7 +76,7 @@ export default function Home() {
 
       <section className="section section--border">
         <div className="shell">
-          <div className="section-heading">
+          <div className="section-heading" data-reveal>
             <div>
               <span className="eyebrow">Il mio modo di lavorare</span>
               <h2 className="section-title">Un buon progetto parte <em>dalle domande giuste.</em></h2>
@@ -91,7 +91,7 @@ export default function Home() {
 
       <section className="section section--border">
         <div className="shell">
-          <div className="section-heading">
+          <div className="section-heading" data-reveal>
             <div>
               <span className="eyebrow">Una selezione di concept</span>
               <h2 className="section-title">Idee che prendono <em>forma.</em></h2>
@@ -105,7 +105,7 @@ export default function Home() {
       </section>
 
       <section className="shell section">
-        <div className="cta-panel">
+        <div className="cta-panel" data-reveal>
           <div className="cta-panel__content">
             <span className="eyebrow">Hai un’idea in mente?</span>
             <h2>Facciamole spazio, insieme.</h2>
@@ -120,7 +120,7 @@ export default function Home() {
       </section>
 
       <section className="section section--border">
-        <div className="shell blog-preview">
+        <div className="shell blog-preview" data-reveal>
           <div>
             <span className="eyebrow">Blog & News</span>
             <h2 className="section-title">Intelligenza artificiale e <em>design umano.</em></h2>
@@ -137,7 +137,7 @@ export default function Home() {
 
       <section className="section section--border">
         <div className="shell">
-          <div className="section-heading">
+          <div className="section-heading" data-reveal>
             <div>
               <span className="eyebrow">FAQ</span>
               <h2 className="section-title">Qualche risposta, <em>prima di iniziare.</em></h2>

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <>
-      <section className="shell page-intro">
+      <section className="shell page-intro" data-reveal>
         <span className="eyebrow">Blog & News</span>
         <h1 className="display-title">Idee, appunti e <em>novità.</em></h1>
         <p className="page-intro__copy">
@@ -17,7 +17,7 @@ export default function BlogPage() {
       </section>
 
       <section aria-label="Articoli" className="shell blog-list">
-        <article className="blog-card">
+        <article className="blog-card" data-reveal>
           <div className="blog-card__meta">
             <span className="eyebrow">Design & tecnologia</span>
             <time dateTime="2026-12-06">6 dicembre 2026</time>

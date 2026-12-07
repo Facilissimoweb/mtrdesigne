@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function ArtificialIntelligenceDesignArticle() {
   return (
     <>
-      <section className="shell page-intro blog-article-intro">
+      <section className="shell page-intro blog-article-intro" data-reveal>
         <Link className="text-link blog-article__back" href="/blog">
           Tutti gli articoli <span aria-hidden="true">↗</span>
         </Link>
@@ -34,7 +34,7 @@ export default function ArtificialIntelligenceDesignArticle() {
       </section>
 
       <article className="shell blog-article">
-        <div className="blog-article__body">
+        <div className="blog-article__body" data-reveal>
           <p className="blog-article__lead">
             L’intelligenza artificiale è entrata anche nel mondo della creatività. Per chi si occupa di web e
             graphic design può diventare una compagna di lavoro preziosa, a patto di ricordare una cosa:
@@ -94,7 +94,7 @@ export default function ArtificialIntelligenceDesignArticle() {
           </p>
         </div>
 
-        <aside className="blog-article__cta">
+        <aside className="blog-article__cta" data-reveal>
           <span className="eyebrow">Hai un progetto in mente?</span>
           <h2>Parliamone, con o senza AI.</h2>
           <p>Raccontami la tua idea: troviamo insieme il modo più adatto per darle forma.</p>

@@ -120,7 +120,7 @@ export default function Pillars() {
     <>
       <div className="pillars">
         {pillars.map((pillar) => (
-          <article className="pillar" key={pillar.number}>
+          <article className="pillar" data-reveal key={pillar.number}>
             <span className="pillar__number">{pillar.number}</span>
             <h3>{pillar.title}</h3>
             <p>{pillar.text}</p>

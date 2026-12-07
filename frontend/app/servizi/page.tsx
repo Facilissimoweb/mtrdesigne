@@ -36,7 +36,7 @@ const services = [
 export default function ServicesPage() {
   return (
     <>
-      <section className="shell page-intro">
+      <section className="shell page-intro" data-reveal>
         <span className="eyebrow">Servizi & Formule</span>
         <h1 className="display-title">Le idee migliori meritano <em>la forma giusta.</em></h1>
         <p className="page-intro__copy">
@@ -46,7 +46,7 @@ export default function ServicesPage() {
 
       <section className="shell service-list" aria-label="Servizi disponibili">
         {services.map((service) => (
-          <article className="service-card" key={service.number}>
+          <article className="service-card" data-reveal key={service.number}>
             <span className="service-card__number">{service.number}</span>
             <div>
               <h2>{service.title}</h2>
@@ -57,7 +57,7 @@ export default function ServicesPage() {
         ))}
       </section>
 
-      <section className="shell service-note">
+      <section className="shell service-note" data-reveal>
         <div className="service-note__content">
           <h2>Una formula davvero su misura.</h2>
           <p>
@@ -75,7 +75,7 @@ export default function ServicesPage() {
       </section>
 
       <section className="shell section">
-        <div className="cta-panel">
+        <div className="cta-panel" data-reveal>
           <div className="cta-panel__content">
             <span className="eyebrow">Da dove cominciamo?</span>
             <h2>Raccontami cosa vuoi realizzare.</h2>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <section className="shell page-intro">
+      <section className="shell page-intro" data-reveal>
         <span className="eyebrow">Chi sono & Metodo</span>
         <h1 className="display-title">Progetto il digitale con <em>sguardo umano.</em></h1>
         <p className="page-intro__copy">
@@ -18,7 +18,7 @@ export default function AboutPage() {
       </section>
 
       <section className="shell about-layout">
-        <div className="about-art">
+        <div className="about-art" data-reveal>
           <Image
             alt="Pennelli e colori su una tavolozza, strumenti per il lavoro di identità visiva"
             className="about-art__image"
@@ -27,7 +27,7 @@ export default function AboutPage() {
             src="/images/visual-design-studio.webp"
           />
         </div>
-        <div className="about-copy">
+        <div className="about-copy" data-reveal>
           <h2>Piacere, sono Teresa.</h2>
           <p>
             Mi occupo di comunicazione visiva e progetti digitali, accompagnando ogni realtà a trovare il proprio modo di stare online. <strong>Mi interessa capire cosa rende speciale un progetto</strong>, prima ancora di decidere come farlo apparire.
@@ -44,7 +44,7 @@ export default function AboutPage() {
 
       <section className="method-band">
         <div className="shell method-layout">
-          <div className="method-copy">
+          <div className="method-copy" data-reveal>
             <span className="eyebrow">Umanesimo digitale</span>
             <h2>La tecnologia ha valore quando migliora la vita di chi la usa.</h2>
             <p>
@@ -55,15 +55,15 @@ export default function AboutPage() {
             </Link>
           </div>
           <div className="method-steps">
-            <article className="method-step">
+            <article className="method-step" data-reveal>
               <span>01</span>
               <div><h3>Ascolto e direzione</h3><p>Definiamo insieme <strong>obiettivi, persone e priorità</strong> prima di passare alle soluzioni.</p></div>
             </article>
-            <article className="method-step">
+            <article className="method-step" data-reveal>
               <span>02</span>
               <div><h3>Progetto e costruisco</h3><p>Do forma a un’esperienza <strong>chiara, curata e coerente</strong> con la tua identità.</p></div>
             </article>
-            <article className="method-step">
+            <article className="method-step" data-reveal>
               <span>03</span>
               <div><h3>Verifico e accompagno</h3><p>Controllo il progetto su schermi diversi e ti aiuto a <strong>gestirlo con serenità</strong>.</p></div>
             </article>
@@ -72,7 +72,7 @@ export default function AboutPage() {
       </section>
 
       <section className="shell section">
-        <div className="cta-panel">
+        <div className="cta-panel" data-reveal>
           <div className="cta-panel__content">
             <span className="eyebrow">Ogni progetto inizia da una conversazione</span>
             <h2>Parliamo della tua idea.</h2>

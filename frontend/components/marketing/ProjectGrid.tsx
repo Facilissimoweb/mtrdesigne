@@ -204,7 +204,7 @@ export default function ProjectGrid({
       )}
       <div className={`project-grid${limit ? ' project-grid--preview' : ''}`}>
         {visibleProjects.map((project) => (
-          <article className="project-card" key={project.name}>
+          <article className="project-card" data-reveal key={project.name}>
             <div
               className={`project-art project-art--${project.artwork}${project.deviceMockup || project.coverImage ? ' project-art--phone' : ''}`}
               aria-hidden="true"

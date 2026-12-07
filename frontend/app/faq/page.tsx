@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function FaqPage() {
   return (
     <>
-      <section className="shell page-intro">
+      <section className="shell page-intro" data-reveal>
         <span className="eyebrow">Domande frequenti</span>
         <h1 className="display-title">Qualche risposta, <em>prima di iniziare.</em></h1>
         <p className="page-intro__copy">

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="shell page-intro">
+      <section className="shell page-intro" data-reveal>
         <span className="eyebrow">Parliamone / Contatti</span>
         <h1 className="display-title">Il prossimo progetto potrebbe <em>iniziare qui.</em></h1>
         <p className="page-intro__copy">
@@ -18,7 +18,7 @@ export default function ContactPage() {
         </p>
       </section>
       <section className="shell contact-layout">
-        <aside className="contact-details">
+        <aside className="contact-details" data-reveal>
           <Image
             alt="Pennino su un foglio durante la pianificazione di un progetto"
             className="contact-details__image"

@@ -33,7 +33,7 @@ export const faqQuestions = [
 
 export default function FaqAccordion() {
   return faqQuestions.map(({ question, answer }) => (
-    <details className="faq-item" key={question}>
+    <details className="faq-item" data-reveal key={question}>
       <summary>{question}</summary>
       <p>{answer}</p>
     </details>

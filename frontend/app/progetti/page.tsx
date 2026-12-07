@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <>
-      <section className="shell page-intro">
+      <section className="shell page-intro" data-reveal>
         <span className="eyebrow">Portfolio · Casi studio</span>
         <h1 className="display-title">Progetti pensati per <em>farsi ricordare.</em></h1>
         <p className="page-intro__copy">

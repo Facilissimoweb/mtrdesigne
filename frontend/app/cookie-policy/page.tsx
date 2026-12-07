@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 export default function CookiePolicyPage() {
   return (
     <>
-      <section className="shell page-intro">
+      <section className="shell page-intro" data-reveal>
         <span className="eyebrow">Informative</span>
         <h1 className="display-title">Cookie <em>policy.</em></h1>
         <p className="page-intro__copy">
@@ -15,7 +15,7 @@ export default function CookiePolicyPage() {
         </p>
       </section>
 
-      <section className="shell legal-content">
+      <section className="shell legal-content" data-reveal>
         <p className="legal-notice">
           Bozza da verificare prima della pubblicazione, soprattutto rispetto alle risorse caricate dai servizi esterni.
         </p>

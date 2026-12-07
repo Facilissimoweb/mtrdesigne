@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <section className="shell page-intro">
+      <section className="shell page-intro" data-reveal>
         <span className="eyebrow">Informative</span>
         <h1 className="display-title">Informativa sulla <em>privacy.</em></h1>
         <p className="page-intro__copy">
@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
         </p>
       </section>
 
-      <section className="shell legal-content">
+      <section className="shell legal-content" data-reveal>
         <p className="legal-notice">
           Bozza iniziale da completare e verificare prima della pubblicazione. L’indirizzo professionale del titolare
           e le modalità definitive di gestione dei servizi esterni sono ancora da confermare.

@@ -38,7 +38,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    <form className="contact-form" data-reveal onSubmit={handleSubmit}>
       <div className="form-field">
         <label htmlFor="contact-name">Nome</label>
         <input autoComplete="name" id="contact-name" name="name" required />
