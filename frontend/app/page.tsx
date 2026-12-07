@@ -76,7 +76,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--border">
+      <section className="section section--border section--muted">
         <div className="shell">
           <div className="section-heading" data-reveal>
             <div>
@@ -121,7 +121,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--border">
+      <section className="section section--border section--muted">
         <div className="shell blog-preview" data-reveal>
           <div>
             <span className="eyebrow">Blog & News</span>

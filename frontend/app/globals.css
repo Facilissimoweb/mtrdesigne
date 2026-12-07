@@ -6,6 +6,7 @@
   --paper: #f7f4ee;
   --ink: #302d29;
   --muted: #716c64;
+  --muted-on-tint: #635d55;
   --line: rgba(48, 45, 41, 0.14);
   --accent: #e8c9b8;
   --coral: #b8755e;
@@ -580,6 +581,20 @@ textarea:focus-visible {
 
 .section--border {
   border-top: 1px solid var(--line);
+}
+
+/* Banda leggermente più scura: dà ritmo allo scroll e lascia che la CTA
+   scura resti il punto più profondo della pagina. */
+.section--muted {
+  background: var(--surface-muted);
+}
+
+/* Sul fondo tintato il grigio di servizio scende sotto il contrasto AA:
+   qui il testo secondario usa una tonalità più profonda. */
+.section--muted .eyebrow,
+.section--muted .section-heading__aside,
+.section--muted .blog-preview__copy {
+  color: var(--muted-on-tint);
 }
 
 .section-heading {
