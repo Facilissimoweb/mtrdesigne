@@ -3,24 +3,62 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { createWhatsAppLink, PHONE_LINK } from '@/lib/contact';
 
 const links = [
-  { href: '/', label: 'Home', description: 'Il digitale, più umano.' },
-  { href: '/chi-sono', label: 'Chi sono', description: 'Progetto il digitale con sguardo umano.' },
-  { href: '/servizi', label: 'Servizi', description: 'Le idee migliori meritano la forma giusta.' },
-  { href: '/progetti', label: 'Progetti', description: 'Progetti pensati per farsi ricordare.' },
-  { href: '/blog', label: 'Blog / News', description: 'Appunti su design, web e progetti.' },
+  { href: '/', label: 'Home' },
+  { href: '/chi-sono', label: 'Chi sono' },
+  { href: '/servizi', label: 'Servizi' },
+  { href: '/progetti', label: 'Progetti' },
+  { href: '/blog', label: 'Blog / News' },
 ];
+
+const whatsappHref = createWhatsAppLink(
+  'Ciao Teresa, arrivo dal sito e vorrei parlare di un possibile progetto.',
+);
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+      }
+    };
+
+    // Il pannello copre lo schermo sotto la barra: blocchiamo lo scroll della
+    // pagina e lo chiudiamo se il viewport torna alla larghezza desktop.
+    const desktop = window.matchMedia('(min-width: 820px)');
+    const onDesktop = () => {
+      if (desktop.matches) {
+        setMenuOpen(false);
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.body.classList.add('menu-open');
+    document.addEventListener('keydown', onKeyDown);
+    desktop.addEventListener('change', onDesktop);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.body.classList.remove('menu-open');
+      document.removeEventListener('keydown', onKeyDown);
+      desktop.removeEventListener('change', onDesktop);
+    };
+  }, [menuOpen]);
 
   return (
-    <header className="site-header">
+    <header className={`site-header${menuOpen ? ' site-header--menu-open' : ''}`}>
       <div className="shell nav-wrap">
-        <Link className="brand site-header__brand" href="/" onClick={() => setMenuOpen(false)}>
+        <Link className="brand site-header__brand" href="/" onClick={closeMenu}>
           <Image
             alt=""
             className="site-header__logo"
@@ -38,7 +76,7 @@ export default function SiteHeader() {
           aria-controls="site-navigation"
           aria-expanded={menuOpen}
           aria-label={menuOpen ? 'Chiudi il menu' : 'Apri il menu'}
-          className="menu-toggle"
+          className={`menu-toggle${menuOpen ? ' menu-toggle--open' : ''}`}
           onClick={() => setMenuOpen((isOpen) => !isOpen)}
           type="button"
         >
@@ -50,34 +88,38 @@ export default function SiteHeader() {
           className={`nav-menu${menuOpen ? ' nav-menu--open' : ''}`}
           id="site-navigation"
         >
-          {links.map((link) => (
-            <Link
-              aria-current={pathname === link.href ? 'page' : undefined}
-              className="nav-link"
-              href={link.href}
-              key={link.href}
-              onClick={() => setMenuOpen(false)}
-            >
-              <span aria-hidden="true" className="nav-link__marker" />
-              <span className="nav-link__copy">
-                <span className="nav-link__label">{link.label}</span>
-                <small className="nav-link__description">{link.description}</small>
-              </span>
-            </Link>
-          ))}
+          <ul className="nav-menu__list">
+            {links.map((link, index) => (
+              <li key={link.href}>
+                <Link
+                  aria-current={pathname === link.href ? 'page' : undefined}
+                  className="nav-link"
+                  href={link.href}
+                  onClick={closeMenu}
+                >
+                  <span aria-hidden="true" className="nav-link__index">
+                    {`0${index + 1}`}
+                  </span>
+                  <span className="nav-link__label">{link.label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
           <Link
             aria-current={pathname === '/contatti' ? 'page' : undefined}
-            className="nav-link nav-cta"
+            className="nav-cta"
             href="/contatti"
-            onClick={() => setMenuOpen(false)}
+            onClick={closeMenu}
           >
-            <span aria-hidden="true" className="nav-link__marker" />
-            <span className="nav-link__copy">
-              <span className="nav-link__label">Parliamone / Contatti</span>
-              <small className="nav-link__description">Un primo confronto sul tuo progetto.</small>
-            </span>
-            <span aria-hidden="true">↗</span>
+            Parliamone <span aria-hidden="true">↗</span>
           </Link>
+          <div className="nav-menu__contact">
+            <p>Preferisci scrivere subito?</p>
+            <a href={`tel:${PHONE_LINK}`}>379 360 3321</a>
+            <a href={whatsappHref} rel="noopener noreferrer" target="_blank">
+              WhatsApp <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </nav>
       </div>
     </header>

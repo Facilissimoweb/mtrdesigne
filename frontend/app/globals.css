@@ -265,6 +265,7 @@ textarea:focus-visible {
 }
 
 .site-header__brand {
+  flex: 0 0 auto;
   flex-direction: row;
   align-items: center;
   gap: 12px;
@@ -274,6 +275,7 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  white-space: nowrap;
 }
 
 .site-header__logo {
@@ -293,86 +295,165 @@ textarea:focus-visible {
   text-transform: uppercase;
 }
 
+/*
+  Menu telefono: pannello a tutta altezza sotto la barra, elenco numerato in
+  serif e contatti rapidi in fondo. Si apre con slide + fade, si chiude con
+  Esc, con un link o quando il viewport torna alla larghezza desktop.
+*/
 .nav-menu {
   position: absolute;
-  top: 77px;
+  top: calc(100% + 1px);
   right: 0;
   left: 0;
-  display: none;
+  display: flex;
+  height: calc(100vh - 100% - 1px);
+  height: calc(100dvh - 100% - 1px);
   flex-direction: column;
-  gap: 0;
-  padding: 12px 20px 20px;
+  padding: 14px 20px max(24px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border-bottom: 1px solid var(--line);
   background: var(--paper);
+  box-shadow: 0 28px 60px rgba(48, 45, 41, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition:
+    opacity 180ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 240ms;
 }
 
 .nav-menu--open {
-  display: flex;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 200ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header--menu-open {
+  background: var(--paper);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Il widget chat resta fisso in basso a destra: mentre il menu è aperto
+   coprirebbe i contatti rapidi del pannello, quindi lo nascondiamo. */
+body.menu-open .chat-widget {
+  display: none;
+}
+
+.nav-menu__list {
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
 }
 
 .nav-link {
-  display: flex;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
   align-items: center;
   gap: 12px;
-  padding: 14px 12px;
+  padding: 17px 0;
   border-bottom: 1px solid var(--line);
-  border-left: 3px solid transparent;
-  border-radius: 6px;
+  color: var(--ink);
+  transition: color 160ms ease;
+}
+
+.nav-link__index {
   color: var(--muted);
-  font-size: 0.93rem;
-  transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
-}
-
-.nav-link[aria-current='page'] {
-  border-left-color: var(--coral);
-  background: var(--surface-muted);
-  color: var(--ink);
-}
-
-.nav-link:hover {
-  color: var(--ink);
-}
-
-.nav-link__marker {
-  width: 9px;
-  height: 9px;
-  flex: 0 0 9px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-}
-
-.nav-link[aria-current='page'] .nav-link__marker {
-  background: currentColor;
-  box-shadow: 0 0 0 3px var(--line);
-}
-
-.nav-link__copy {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  font-size: 0.62rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
 }
 
 .nav-link__label {
-  font-weight: 650;
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
 }
 
-.nav-link__description {
-  color: var(--muted);
-  font-size: 0.76rem;
-  font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: 0;
-  text-transform: none;
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--coral-deep);
+}
+
+.nav-menu__list .nav-link[aria-current='page'] {
+  color: var(--coral-deep);
+}
+
+.nav-menu__list .nav-link[aria-current='page'] .nav-link__label {
+  font-style: italic;
+}
+
+.nav-menu__list .nav-link[aria-current='page'] .nav-link__index {
+  color: var(--coral);
 }
 
 .nav-cta {
-  margin-top: 16px;
-  padding: 14px 0;
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: auto;
+  padding: 15px 20px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.82rem;
+  font-weight: 650;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.nav-cta:hover,
+.nav-cta:focus-visible {
+  border-color: var(--coral-deep);
+  background: var(--coral-deep);
+  color: white;
+}
+
+.nav-menu__contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.nav-menu__contact p {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.66rem;
   font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.nav-menu__contact a {
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.nav-menu__contact a:hover {
+  color: var(--coral-deep);
 }
 
 .menu-toggle {
   display: grid;
+  position: relative;
+  z-index: 2;
   width: 44px;
   height: 44px;
   place-content: center;
@@ -380,12 +461,35 @@ textarea:focus-visible {
   border: 1px solid var(--line);
   border-radius: 50%;
   background: transparent;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.menu-toggle:hover {
+  border-color: var(--ink);
 }
 
 .menu-toggle span {
   width: 16px;
   height: 1px;
   background: var(--ink);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease;
+}
+
+.menu-toggle--open {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.menu-toggle--open span {
+  background: var(--paper);
+}
+
+.menu-toggle--open span:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+
+.menu-toggle--open span:last-child {
+  transform: translateY(-3px) rotate(-45deg);
 }
 
 .hero {
@@ -2192,68 +2296,133 @@ textarea:focus-visible {
   }
 }
 
-@media (min-width: 900px) {
+/*
+  Navbar desktop (da 820px): voci in maiuscoletto spaziato, voce attiva con
+  puntino coral, CTA a pill piena come il resto dei bottoni del sito. Questi
+  sono i valori compatti: da 1024px c'è più spazio e si allargano.
+*/
+@media (min-width: 820px) {
   .nav-wrap {
-    min-height: 88px;
+    min-height: 76px;
   }
 
   .nav-menu {
     position: static;
     display: flex;
+    height: auto;
     flex-direction: row;
     align-items: center;
-    gap: 30px;
+    gap: 16px;
     padding: 0;
+    overflow: visible;
     border: 0;
     background: transparent;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  .nav-menu__list {
+    display: flex;
+    align-items: center;
+    gap: 16px;
   }
 
   .nav-link {
-    gap: 0;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
     padding: 10px 0;
     border: 0;
-    border-radius: 0;
-    font-size: 0.82rem;
+    color: var(--muted);
+    font-size: 0.64rem;
+    font-weight: 650;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    text-transform: uppercase;
   }
 
-  .nav-link__marker,
-  .nav-link__description {
+  .nav-link__index {
     display: none;
   }
 
-  .nav-link__copy {
-    display: block;
+  .nav-link__label {
+    font: inherit;
+    letter-spacing: inherit;
   }
 
-  .nav-link[aria-current='page'] {
-    background: transparent;
-    box-shadow: inset 0 -2px 0 var(--coral);
+  .nav-link::before {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    transform: translate(-50%, 0) scale(0);
+    border-radius: 50%;
+    background: var(--coral);
+    content: '';
+    transition: transform 160ms ease;
+  }
+
+  .nav-menu__list .nav-link[aria-current='page'] {
+    color: var(--ink);
+  }
+
+  .nav-menu__list .nav-link[aria-current='page'] .nav-link__label {
+    font-style: normal;
+  }
+
+  .nav-menu__list .nav-link[aria-current='page']::before {
+    transform: translate(-50%, 0) scale(1);
+  }
+
+  .nav-menu__contact {
+    display: none;
   }
 
   .nav-cta {
-    margin: 0;
-    padding: 11px 16px;
-    border: 1px solid var(--coral);
-    border-radius: 999px;
-    color: var(--ink);
-    transition: background 160ms ease, color 160ms ease;
-  }
-
-  .nav-cta:hover {
-    background: var(--coral);
-    color: white;
+    display: inline-flex;
+    min-height: 0;
+    margin-top: 0;
+    padding: 10px 15px;
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
 
   .nav-cta[aria-current='page'] {
-    background: var(--coral);
+    border-color: var(--coral-deep);
+    background: var(--coral-deep);
     color: white;
-    box-shadow: none;
   }
 
   .menu-toggle {
     display: none;
   }
+}
 
+/* Da 1024px c'è spazio per la versione distesa della navbar. */
+@media (min-width: 1024px) {
+  .nav-menu,
+  .nav-menu__list {
+    gap: 34px;
+  }
+
+  .nav-link {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+  }
+
+  .nav-cta {
+    padding: 11px 20px;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+  }
+}
+
+@media (min-width: 900px) {
   .hero__grid {
     grid-template-columns: minmax(0, 1.05fr) minmax(380px, 0.95fr);
   }
