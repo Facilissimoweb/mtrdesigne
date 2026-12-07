@@ -1,7 +1,5 @@
-'use client';
-
 import Link from 'next/link';
-import { ReactNode, useId, useState } from 'react';
+import { ReactNode } from 'react';
 
 type Service = {
   number: string;
@@ -105,74 +103,47 @@ const services: Service[] = [
 ];
 
 export default function ServiceList() {
-  const [openService, setOpenService] = useState<string | null>(null);
-  const baseId = useId();
-
   return (
     <div className="service-list">
-      {services.map((service) => {
-        const isOpen = openService === service.number;
-        const panelId = `${baseId}-panel-${service.number}`;
-        const triggerId = `${baseId}-trigger-${service.number}`;
+      {services.map((service) => (
+        <details className="service-card" data-reveal key={service.number}>
+          <summary className="service-card__head">
+            <span aria-hidden="true" className="service-card__number">{service.number}</span>
+            <span className="service-card__intro">
+              <h2>{service.title}</h2>
+              <span className="service-card__summary">{service.description}</span>
+              <span className="service-card__meta">
+                <span className="service-card__tag">{service.tag}</span>
+                <span className="service-card__audience">{service.audience}</span>
+              </span>
+            </span>
+            <span className="service-card__toggle">
+              <span className="service-card__toggle-text">Cosa comprende</span>
+              <span aria-hidden="true" className="service-card__icon" />
+            </span>
+          </summary>
 
-        return (
-          <article
-            className={`service-card${isOpen ? ' is-open' : ''}`}
-            data-reveal
-            key={service.number}
-          >
-            <div className="service-card__head">
-              <span aria-hidden="true" className="service-card__number">{service.number}</span>
-              <div className="service-card__intro">
-                <h2>{service.title}</h2>
-                <p>{service.description}</p>
-                <div className="service-card__meta">
-                  <span className="service-card__tag">{service.tag}</span>
-                  <span className="service-card__audience">{service.audience}</span>
-                </div>
-              </div>
-              <button
-                aria-controls={panelId}
-                aria-expanded={isOpen}
-                aria-label={`${isOpen ? 'Chiudi' : 'Cosa comprende'}: ${service.title}`}
-                className="service-card__toggle"
-                id={triggerId}
-                onClick={() => setOpenService(isOpen ? null : service.number)}
-                type="button"
-              >
-                <span className="service-card__toggle-text">{isOpen ? 'Chiudi' : 'Cosa comprende'}</span>
-                <span aria-hidden="true" className="service-card__icon" />
-              </button>
+          <div className="service-card__panel">
+            <ul className="service-focus">
+              {service.focus.map((item) => (
+                <li key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="service-card__footer">
+              <p className="service-card__outcome">
+                <span>In uscita</span>
+                {service.outcome}
+              </p>
+              <Link className="text-link service-card__cta" href="/contatti">
+                Parliamone di questo <span aria-hidden="true">↗</span>
+              </Link>
             </div>
-
-            <div
-              aria-labelledby={triggerId}
-              className="service-card__panel"
-              hidden={!isOpen}
-              id={panelId}
-              role="region"
-            >
-              <ul className="service-focus">
-                {service.focus.map((item) => (
-                  <li key={item.title}>
-                    <h3>{item.title}</h3>
-                    <p>{item.text}</p>
-                  </li>
-                ))}
-              </ul>
-              <div className="service-card__footer">
-                <p className="service-card__outcome">
-                  <span>In uscita</span>
-                  {service.outcome}
-                </p>
-                <Link className="text-link service-card__cta" href="/contatti">
-                  Parliamone di questo <span aria-hidden="true">↗</span>
-                </Link>
-              </div>
-            </div>
-          </article>
-        );
-      })}
+          </div>
+        </details>
+      ))}
     </div>
   );
 }

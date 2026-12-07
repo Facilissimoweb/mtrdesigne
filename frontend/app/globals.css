@@ -2154,7 +2154,7 @@ body.menu-open .chat-widget {
   background: var(--surface-muted);
 }
 
-.service-card.is-open {
+.service-card[open] {
   border-color: var(--coral-deep);
   background: var(--surface);
 }
@@ -2164,6 +2164,18 @@ body.menu-open .chat-widget {
   grid-template-columns: auto minmax(0, 1fr);
   gap: 4px 14px;
   padding: 23px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.service-card__head::-webkit-details-marker {
+  display: none;
+}
+
+.service-card__head:focus-visible {
+  outline: 2px solid var(--coral-deep);
+  outline-offset: -2px;
+  border-radius: var(--radius-lg);
 }
 
 .service-card__number {
@@ -2174,7 +2186,16 @@ body.menu-open .chat-widget {
 }
 
 .service-card__intro {
+  display: block;
   min-width: 0;
+}
+
+.service-card__summary {
+  display: block;
+  max-width: 600px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
 }
 
 .service-card h2 {
@@ -2229,7 +2250,6 @@ body.menu-open .chat-widget {
   border-radius: 999px;
   background: transparent;
   color: var(--ink);
-  cursor: pointer;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -2237,13 +2257,13 @@ body.menu-open .chat-widget {
   transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
-.service-card__toggle:hover {
+.service-card__head:hover .service-card__toggle {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--paper);
 }
 
-.service-card.is-open .service-card__toggle {
+.service-card[open] .service-card__toggle {
   border-color: var(--coral-deep);
   color: var(--coral-deep);
 }
@@ -2271,9 +2291,10 @@ body.menu-open .chat-widget {
   transform: translateY(-50%) rotate(90deg);
 }
 
-.service-card.is-open .service-card__icon {
+.service-card[open] .service-card__icon {
   transform: rotate(45deg);
 }
+
 
 .service-card__panel {
   margin: 0 23px;
