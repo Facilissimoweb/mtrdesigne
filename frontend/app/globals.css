@@ -2140,30 +2140,80 @@ body.menu-open .chat-widget {
 
 .service-list {
   display: grid;
-  gap: 12px;
+  gap: 16px;
 }
 
 .service-card {
-  border: 1px solid var(--line);
+  --card-accent: var(--coral);
+  --card-accent-deep: var(--coral-deep);
+  --card-soft: #f6e5db;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(48, 45, 41, 0.1);
   border-radius: var(--radius-lg);
-  background: var(--surface);
-  transition: background 180ms ease, border-color 180ms ease;
+  background: linear-gradient(165deg, #fffdf8 0%, #fbf7f0 100%);
+  box-shadow: 0 14px 30px -26px rgba(48, 45, 41, 0.55);
+  transition: box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.service-card:nth-child(2) {
+  --card-accent: #7c8163;
+  --card-accent-deep: #5f6449;
+  --card-soft: #e8eadd;
+}
+
+.service-card:nth-child(3) {
+  --card-accent: #b1883f;
+  --card-accent-deep: #8a6525;
+  --card-soft: #f5ebd6;
+}
+
+.service-card:nth-child(4) {
+  --card-accent: #5f7a76;
+  --card-accent-deep: #45605c;
+  --card-soft: #e2ecea;
+}
+
+.service-card::after {
+  position: absolute;
+  top: -95px;
+  right: -75px;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: var(--card-soft);
+  content: '';
+  opacity: 0.6;
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 260ms ease;
 }
 
 .service-card:hover {
-  background: var(--surface-muted);
+  border-color: rgba(48, 45, 41, 0.18);
+  box-shadow: 0 22px 38px -28px rgba(48, 45, 41, 0.6);
+}
+
+.service-card:hover::after {
+  opacity: 0.9;
+  transform: scale(1.08);
 }
 
 .service-card[open] {
-  border-color: var(--coral-deep);
-  background: var(--surface);
+  border-color: var(--card-accent);
+  box-shadow: 0 24px 44px -30px rgba(48, 45, 41, 0.65);
+}
+
+.service-card[open]::after {
+  opacity: 1;
 }
 
 .service-card__head {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 4px 14px;
-  padding: 23px;
+  gap: 6px 18px;
+  padding: 24px 26px 22px 24px;
   cursor: pointer;
   list-style: none;
 }
@@ -2179,10 +2229,17 @@ body.menu-open .chat-widget {
 }
 
 .service-card__number {
-  padding-top: 7px;
-  color: var(--coral-deep);
+  display: inline-flex;
+  width: 46px;
+  height: 46px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--card-soft);
+  color: var(--card-accent-deep);
   font-family: var(--serif);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .service-card__intro {
@@ -2204,6 +2261,16 @@ body.menu-open .chat-widget {
   font-size: clamp(1.65rem, 3.8vw, 2.3rem);
   font-weight: 400;
   letter-spacing: -0.022em;
+  transition: color 180ms ease;
+}
+
+.service-card__head:hover h2 {
+  color: var(--card-accent-deep);
+}
+
+.service-card__summary strong {
+  color: var(--card-accent-deep);
+  font-weight: 600;
 }
 
 .service-card p {
@@ -2223,11 +2290,14 @@ body.menu-open .chat-widget {
 }
 
 .service-card__tag {
-  padding: 8px 11px;
-  border: 1px solid var(--line);
+  padding: 8px 12px;
   border-radius: 999px;
-  color: var(--muted);
-  font-size: 0.7rem;
+  background: var(--card-soft);
+  color: var(--card-accent-deep);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .service-card__audience {
@@ -2245,27 +2315,26 @@ body.menu-open .chat-widget {
   justify-self: start;
   gap: 10px;
   margin-top: 8px;
-  padding: 0 16px;
-  border: 1px solid var(--line);
+  padding: 0 18px;
+  border: 1px solid transparent;
   border-radius: 999px;
-  background: transparent;
-  color: var(--ink);
+  background: var(--card-accent-deep);
+  color: #fffdf8;
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
 .service-card__head:hover .service-card__toggle {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--card-accent);
 }
 
 .service-card[open] .service-card__toggle {
-  border-color: var(--coral-deep);
-  color: var(--coral-deep);
+  border-color: var(--card-accent);
+  background: transparent;
+  color: var(--card-accent-deep);
 }
 
 .service-card__icon {
@@ -2297,23 +2366,46 @@ body.menu-open .chat-widget {
 
 
 .service-card__panel {
-  margin: 0 23px;
-  padding: 22px 0 24px;
-  border-top: 1px solid var(--line);
+  position: relative;
+  z-index: 1;
+  margin: 0 26px;
+  padding: 24px 0 26px;
+  border-top: 1px dashed rgba(48, 45, 41, 0.16);
 }
 
 .service-focus {
   display: grid;
-  gap: 18px;
+  gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
+  counter-reset: service-focus;
+}
+
+.service-focus li {
+  padding: 18px 18px 20px;
+  border: 1px solid rgba(48, 45, 41, 0.08);
+  border-top: 3px solid var(--card-accent);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 253, 248, 0.9);
+  box-shadow: 0 14px 24px -24px rgba(48, 45, 41, 0.55);
+  counter-increment: service-focus;
+}
+
+.service-focus li::before {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--card-accent);
+  font-family: var(--serif);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  content: '0' counter(service-focus);
 }
 
 .service-focus h3 {
   margin: 0 0 6px;
   font-family: var(--serif);
-  font-size: 1.12rem;
+  font-size: 1.08rem;
   font-weight: 400;
   letter-spacing: -0.012em;
 }
@@ -2330,10 +2422,10 @@ body.menu-open .chat-widget {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-top: 24px;
-  padding-top: 18px;
-  border-top: 1px dashed var(--line);
+  gap: 14px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px dashed rgba(48, 45, 41, 0.16);
 }
 
 .service-card__outcome {
@@ -2342,20 +2434,30 @@ body.menu-open .chat-widget {
   align-items: baseline;
   gap: 4px 10px;
   max-width: none;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: var(--card-soft);
   color: var(--ink);
   font-size: 0.82rem;
 }
 
 .service-card__outcome span {
-  color: var(--coral-deep);
-  font-size: 0.68rem;
+  color: var(--card-accent-deep);
+  font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .service-card__cta {
-  color: var(--ink);
+  color: var(--card-accent-deep);
+  font-weight: 600;
+}
+
+@media (min-width: 760px) {
+  .service-focus {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2707,7 +2809,7 @@ body.menu-open .chat-widget {
   }
 
   .service-card__number {
-    padding-top: 10px;
+    margin-top: 0;
   }
 
   .service-card__toggle {
@@ -2723,7 +2825,7 @@ body.menu-open .chat-widget {
 
   .service-focus {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
+    gap: 18px;
   }
 
   .service-note {
