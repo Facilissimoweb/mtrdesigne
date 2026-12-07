@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { createWhatsAppLink, PHONE_LINK } from '@/lib/contact';
+import ReadingPreferencesButton from './ReadingPreferencesButton';
 
 const links = [
   { href: '/', label: 'Home' },
@@ -119,6 +120,7 @@ export default function SiteHeader() {
             <a href={whatsappHref} rel="noopener noreferrer" target="_blank">
               WhatsApp <span aria-hidden="true">↗</span>
             </a>
+            <ReadingPreferencesButton onOpen={closeMenu} />
           </div>
         </nav>
       </div>

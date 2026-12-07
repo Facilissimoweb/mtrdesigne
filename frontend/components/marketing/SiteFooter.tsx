@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { CookiePreferencesButton } from './CookieConsent';
+import ReadingPreferencesButton from './ReadingPreferencesButton';
 
 export default function SiteFooter() {
   return (
@@ -17,6 +18,7 @@ export default function SiteFooter() {
           <Link href="/privacy-policy">Privacy</Link>
           <Link href="/cookie-policy">Cookie</Link>
           <CookiePreferencesButton />
+          <ReadingPreferencesButton className="cookie-preferences-button" />
           <span>© {new Date().getFullYear()} M. Teresa Rogani</span>
         </div>
       </div>

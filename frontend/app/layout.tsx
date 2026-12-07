@@ -105,6 +105,19 @@ const structuredData = {
 // Attiva lo scroll reveal prima del primo paint per evitare il flash dei contenuti.
 // Senza JS, con IntersectionObserver assente o con movimento ridotto la classe non
 // viene aggiunta: i contenuti restano visibili e indicizzabili.
+// Applica le preferenze di lettura prima del primo paint per evitare il flash
+// dei testi a dimensione normale. Lo script in ChatWidget le riprende in mano
+// dopo l'idratazione.
+const readingPrefsScript = [
+  '(function(){try{',
+  "var s=window.localStorage.getItem('mtrdesign-reading-prefs');",
+  'if(!s)return;',
+  'var p=JSON.parse(s),d=document.documentElement;',
+  "if(p&&(p.size==='large'||p.size==='x-large'||p.size==='xx-large'))d.setAttribute('data-reading-size',p.size);",
+  "if(p&&p.bold===true)d.setAttribute('data-reading-bold','true');",
+  '}catch(e){}})();',
+].join('');
+
 const revealScript = [
   '(function(){try{',
   "var d=document.documentElement;",
@@ -123,6 +136,7 @@ export default function RootLayout({
   return (
     <html className={`${display.variable} ${sans.variable}`} lang="it">
       <body>
+        <script dangerouslySetInnerHTML={{ __html: readingPrefsScript }} />
         <script dangerouslySetInnerHTML={{ __html: revealScript }} />
         <JsonLd data={structuredData} />
         <CookieConsentProvider>
