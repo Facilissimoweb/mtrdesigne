@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useCookieConsent } from './CookieConsent';
+import PagePreview from './PagePreview';
 
 const categories = ['Tutti', 'Landing Page', 'Web App', 'Siti Vetrina', 'Identità Visiva'] as const;
 type ProjectCategory = (typeof categories)[number];
@@ -132,6 +133,7 @@ export default function ProjectGrid({
   const { externalContentAllowed, openCookiePreferences } = useCookieConsent();
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('Tutti');
   const [activeProject, setActiveProject] = useState<(typeof projects)[number] | null>(null);
+  const [previewMode, setPreviewMode] = useState<'overview' | 'live'>('overview');
   const hasPreview = Boolean(activeProject?.previewUrl || activeProject?.landingUrl);
   const hasEmbeddedPreview = hasPreview && activeProject?.embedPreview !== false;
   const activePreviewUrl = activeProject?.previewUrl ?? activeProject?.landingUrl;
@@ -311,39 +313,74 @@ export default function ProjectGrid({
                   </details>
                 )}
                 {hasPreview && (
-                  canLoadActivePreview ? (
-                    <a
-                      className="project-modal__app-link"
-                      href={activePreviewUrl}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      {activeProject.openLabel ?? (activeProject.previewUrl
-                        ? 'Apri l’app in una scheda dedicata'
-                        : 'Apri la landing in una scheda dedicata')}{' '}
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                  ) : (
-                    <button className="project-modal__app-link" onClick={openCookiePreferences} type="button">
-                      {activeProject.embedPreview === false
-                        ? 'Gestisci il consenso per visitare il sito'
-                        : 'Gestisci il consenso per aprire l’anteprima'}
-                    </button>
-                  )
+                  <div className="project-modal__toolbar">
+                    {canLoadActivePreview ? (
+                      <a
+                        className="project-modal__app-link"
+                        href={activePreviewUrl}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        {activeProject.openLabel ?? (activeProject.previewUrl
+                          ? 'Apri l’app in una scheda dedicata'
+                          : 'Apri la landing in una scheda dedicata')}{' '}
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      <button className="project-modal__app-link" onClick={openCookiePreferences} type="button">
+                        {activeProject.embedPreview === false
+                          ? 'Gestisci il consenso per visitare il sito'
+                          : 'Gestisci il consenso per aprire l’anteprima'}
+                      </button>
+                    )}
+                    {hasEmbeddedPreview && canLoadActivePreview && (
+                      <div aria-label="Modalità di anteprima" className="project-modal__viewmodes" role="group">
+                        <button
+                          aria-pressed={previewMode === 'overview'}
+                          className="project-modal__viewmode"
+                          onClick={() => setPreviewMode('overview')}
+                          type="button"
+                        >
+                          Vista d’insieme
+                        </button>
+                        <button
+                          aria-pressed={previewMode === 'live'}
+                          className="project-modal__viewmode"
+                          onClick={() => setPreviewMode('live')}
+                          type="button"
+                        >
+                          Naviga
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 )}
                 {hasEmbeddedPreview && (
                   <div className={`project-modal__embed${hasPreview ? ' project-modal__embed--preview' : ''}`}>
                     {canLoadActivePreview ? (
-                      <iframe
-                        allow="fullscreen"
-                        allowFullScreen
-                        loading="lazy"
-                        sandbox={activeProject.allowSameOrigin
-                          ? 'allow-scripts allow-forms allow-same-origin'
-                          : 'allow-scripts allow-forms'}
-                        src={activeProject.previewUrl ?? activeProject.landingUrl}
-                        title={`Anteprima ${activeProject.name}`}
-                      />
+                      previewMode === 'overview' && activeProject.previewUrl ? (
+                        <PagePreview
+                          eager
+                          scrollable
+                          sandbox={activeProject.allowSameOrigin
+                            ? 'allow-scripts allow-forms allow-same-origin'
+                            : 'allow-scripts allow-forms'}
+                          src={activeProject.previewUrl}
+                          title={`Anteprima ${activeProject.name}`}
+                          virtualHeight={3200}
+                        />
+                      ) : (
+                        <iframe
+                          allow="fullscreen"
+                          allowFullScreen
+                          loading="lazy"
+                          sandbox={activeProject.allowSameOrigin
+                            ? 'allow-scripts allow-forms allow-same-origin'
+                            : 'allow-scripts allow-forms'}
+                          src={activeProject.previewUrl ?? activeProject.landingUrl}
+                          title={`Anteprima ${activeProject.name}`}
+                        />
+                      )
                     ) : (
                       <div className="project-modal__blocked">
                         <p>Per caricare questa anteprima occorre consentire i contenuti esterni.</p>

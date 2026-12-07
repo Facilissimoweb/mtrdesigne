@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import FaqAccordion from '@/components/marketing/FaqAccordion';
-import ProjectGrid from '@/components/marketing/ProjectGrid';
+import ProjectShowcase from '@/components/marketing/ProjectShowcase';
 import Pillars from '@/components/marketing/Pillars';
 import { pageMetadata } from '@/lib/seo';
 
@@ -95,14 +95,14 @@ export default function Home() {
         <div className="shell">
           <div className="section-heading" data-reveal>
             <div>
-              <span className="eyebrow">Una selezione di concept</span>
+              <span className="eyebrow">Un progetto, tre tappe</span>
               <h2 className="section-title">Idee che prendono <em>forma.</em></h2>
             </div>
             <Link className="text-link" href="/progetti">
               Tutti i progetti <span aria-hidden="true">↗</span>
             </Link>
           </div>
-          <ProjectGrid limit={3} showFilters={false} />
+          <ProjectShowcase />
         </div>
       </section>
 
