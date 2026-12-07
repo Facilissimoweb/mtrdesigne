@@ -1,8 +1,11 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Privacy policy',
-};
+  description:
+    'Informativa sul trattamento dei dati personali durante la navigazione del sito e l’uso delle anteprime del portfolio.',
+  path: '/privacy-policy',
+});
 
 export default function PrivacyPolicyPage() {
   return (

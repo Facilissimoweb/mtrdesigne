@@ -1,9 +1,12 @@
-import type { Metadata } from 'next';
 import ProjectGrid from '@/components/marketing/ProjectGrid';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Progetti',
-};
+  description:
+    'Una selezione di concept e progetti realizzati: landing page, web app, siti vetrina e identità visive pensate per le persone.',
+  path: '/progetti',
+});
 
 export default function ProjectsPage() {
   return (

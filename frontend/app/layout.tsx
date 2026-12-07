@@ -4,15 +4,88 @@ import { CookieConsentProvider } from '@/components/marketing/CookieConsent';
 import ScrollReveal from '@/components/marketing/ScrollReveal';
 import SiteFooter from '@/components/marketing/SiteFooter';
 import SiteHeader from '@/components/marketing/SiteHeader';
+import JsonLd from '@/components/seo/JsonLd';
+import { siteDescription, siteName, siteTitle, siteUrl, socialImage } from '@/lib/seo';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: 'M. Teresa Rogani — Web & Graphic Designer',
-    template: '%s | M. Teresa Rogani',
+    default: siteTitle,
+    template: `%s | ${siteName}`,
   },
-  description:
-    'Progetto esperienze digitali, siti web e identità visive per brand che vogliono comunicare con chiarezza.',
+  description: siteDescription,
+  applicationName: siteName,
+  authors: [{ name: siteName, url: siteUrl }],
+  creator: siteName,
+  publisher: siteName,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    locale: 'it_IT',
+    url: '/',
+    siteName,
+    title: siteTitle,
+    description: siteDescription,
+    images: [socialImage],
+  },
+  twitter: {
+    card: 'summary',
+    title: siteTitle,
+    description: siteDescription,
+    images: [socialImage.url],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}/#teresa`,
+      name: siteName,
+      jobTitle: 'Web & Graphic Designer',
+      url: `${siteUrl}/chi-sono`,
+      image: `${siteUrl}${socialImage.url}`,
+      telephone: '+393793603321',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Macerata',
+        addressRegion: 'Marche',
+        addressCountry: 'IT',
+      },
+      knowsAbout: ['Web design', 'Graphic design', 'UX/UI design', 'Identità visiva'],
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${siteUrl}/#studio`,
+      name: `${siteName} — Web & Graphic Design`,
+      description: siteDescription,
+      url: siteUrl,
+      image: `${siteUrl}${socialImage.url}`,
+      telephone: '+393793603321',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Macerata',
+        addressRegion: 'Marche',
+        addressCountry: 'IT',
+      },
+      areaServed: { '@type': 'Country', name: 'Italia' },
+      founder: { '@id': `${siteUrl}/#teresa` },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#sito`,
+      url: siteUrl,
+      name: siteName,
+      inLanguage: 'it',
+      publisher: { '@id': `${siteUrl}/#teresa` },
+    },
+  ],
 };
 
 // Attiva lo scroll reveal prima del primo paint per evitare il flash dei contenuti.
@@ -37,6 +110,7 @@ export default function RootLayout({
     <html lang="it">
       <body>
         <script dangerouslySetInnerHTML={{ __html: revealScript }} />
+        <JsonLd data={structuredData} />
         <CookieConsentProvider>
           <SiteHeader />
           <ScrollReveal />

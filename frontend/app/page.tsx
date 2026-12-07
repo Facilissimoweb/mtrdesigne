@@ -1,13 +1,16 @@
-import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import FaqAccordion from '@/components/marketing/FaqAccordion';
 import ProjectGrid from '@/components/marketing/ProjectGrid';
 import Pillars from '@/components/marketing/Pillars';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Web design, siti e identità visiva',
-};
+  description:
+    'Siti web, web app e identità visive progettati con ascolto e cura: il digitale più umano di M. Teresa Rogani, web e graphic designer a Macerata.',
+  path: '/',
+});
 
 export default function Home() {
   return (

@@ -1,10 +1,13 @@
-import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Chi sono & Metodo',
-};
+  description:
+    'Il percorso e il metodo di M. Teresa Rogani: ascolto, progettazione e verifica per creare siti accessibili, curati e facili da gestire.',
+  path: '/chi-sono',
+});
 
 export default function AboutPage() {
   return (

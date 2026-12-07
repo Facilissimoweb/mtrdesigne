@@ -1,11 +1,14 @@
-import type { Metadata } from 'next';
 import Image from 'next/image';
 import ContactForm from '@/components/marketing/ContactForm';
 import { createWhatsAppLink, PHONE_LINK } from '@/lib/contact';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Parliamone / Contatti',
-};
+  description:
+    'Raccontami il tuo progetto: una prima chiacchierata senza impegno, via form o WhatsApp. Base a Macerata, lavoro online in tutta Italia.',
+  path: '/contatti',
+});
 
 export default function ContactPage() {
   return (

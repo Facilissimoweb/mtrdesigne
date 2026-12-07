@@ -1,9 +1,12 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Blog & News',
-};
+  description:
+    'Articoli e appunti su design, web e intelligenza artificiale, con uno sguardo umano al progetto digitale.',
+  path: '/blog',
+});
 
 export default function BlogPage() {
   return (

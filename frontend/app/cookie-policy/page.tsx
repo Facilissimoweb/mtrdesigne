@@ -1,8 +1,11 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Cookie policy',
-};
+  description:
+    'Cookie policy: quali strumenti usa il sito, per quali finalità e come gestire le preferenze di consenso.',
+  path: '/cookie-policy',
+});
 
 export default function CookiePolicyPage() {
   return (

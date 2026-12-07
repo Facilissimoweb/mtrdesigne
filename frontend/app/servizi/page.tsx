@@ -1,10 +1,13 @@
-import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Servizi & Formule',
-};
+  description:
+    'Consulenza UX/UI, siti web e web app su misura, formula Sito Gestito e identità visiva per professionisti e piccole attività.',
+  path: '/servizi',
+});
 
 const services = [
   {

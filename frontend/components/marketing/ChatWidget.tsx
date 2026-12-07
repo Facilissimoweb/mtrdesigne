@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { resolveLinkHref, resolvePageHref } from '@/lib/chatLinks';
 import { createWhatsAppLink } from '@/lib/contact';
 
 type ChatMessage = {
@@ -18,28 +19,27 @@ function isChatApiResponse(value: unknown): value is ChatApiResponse {
   return typeof value === 'object' && value !== null;
 }
 
-const inlineTokenPattern = /\*\*[^*]+\*\*|\[[^\]]+\]\(\/[^)\s]+\)|\/(?:chi-sono|servizi|progetti|contatti|blog|faq|privacy-policy|cookie-policy)\/?|\b(?:Blog\s*(?:\/|&)\s*News|Chi\s+sono|Contatti|Servizi|Progetti|Blog|FAQ|Privacy|Cookie)\b/gi;
+function isStoredMessage(value: unknown): value is ChatMessage {
+  if (typeof value !== 'object' || value === null) return false;
+  const candidate = value as { role?: unknown; content?: unknown };
+  return (
+    (candidate.role === 'user' || candidate.role === 'assistant')
+    && typeof candidate.content === 'string'
+    && candidate.content.trim().length > 0
+  );
+}
 
-const pageRoutes: Record<string, string> = {
-  'chi sono': '/chi-sono',
-  servizi: '/servizi',
-  progetti: '/progetti',
-  contatti: '/contatti',
-  blog: '/blog',
-  'blog / news': '/blog',
-  'blog & news': '/blog',
-  faq: '/faq',
-  privacy: '/privacy-policy',
-  cookie: '/cookie-policy',
-  '/chi-sono': '/chi-sono',
-  '/servizi': '/servizi',
-  '/progetti': '/progetti',
-  '/contatti': '/contatti',
-  '/blog': '/blog',
-  '/faq': '/faq',
-  '/privacy-policy': '/privacy-policy',
-  '/cookie-policy': '/cookie-policy',
-};
+const inlineTokenPattern = /\*\*[^*\n]+\*\*|\[[^\]\n]+\]\([^)\s]+\)|https?:\/\/[^\s<>()]+|\/(?:chi-sono|servizi|progetti|contatti|blog|faq|privacy-policy|cookie-policy)\/?|\b(?:Blog\s*(?:\/|&)\s*News|Chi\s+sono|Contatti|Servizi|Progetti|Blog|FAQ|Privacy|Cookie)\b/gi;
+
+const markdownLinkPattern = /^\[([^\]\n]+)\]\(([^)\s]+)\)$/;
+
+const chatStorageKey = 'mtrdesign-chat-conversation';
+
+const suggestedQuestions = [
+  'Quali servizi offri?',
+  'Come inizia una collaborazione?',
+  'Lavori anche fuori Macerata?',
+];
 
 function renderInlineText(text: string, keyPrefix: string, strong = false): ReactNode[] {
   const tokenPattern = new RegExp(inlineTokenPattern.source, 'gi');
@@ -55,28 +55,28 @@ function renderInlineText(text: string, keyPrefix: string, strong = false): Reac
 
     const token = match[0];
     const key = `${keyPrefix}-${tokenIndex}`;
+
     if (token.startsWith('**')) {
       parts.push(
         <strong key={key}>
           {renderInlineText(token.slice(2, -2), key, true)}
         </strong>,
       );
-    } else if (token.startsWith('[')) {
-      const linkMatch = token.match(/^\[([^\]]+)\]\((\/[^)\s]+)\)$/);
-      if (linkMatch) {
-        const href = pageRoutes[linkMatch[2].replace(/\/$/, '').toLowerCase()];
-        parts.push(
-          href
-            ? <Link className="chat-message__link" href={href} key={key}>{linkMatch[1]}</Link>
-            : <span key={key}>{linkMatch[1]}</span>,
-        );
-      }
     } else {
-      const href = pageRoutes[token.replace(/\/$/, '').toLowerCase()];
+      // Il link markdown viene consumato intero: se il percorso non è una pagina
+      // del sito si mostra solo l'etichetta, mai le parentesi o l'URL grezzo.
+      const linkMatch = token.startsWith('[') ? token.match(markdownLinkPattern) : null;
+      const label = linkMatch ? linkMatch[1] : token;
+      const href = linkMatch
+        ? resolveLinkHref(linkMatch[2])
+        : /^https?:\/\//i.test(token)
+          ? resolveLinkHref(token)
+          : resolvePageHref(token);
+
       parts.push(
         href
-          ? <Link className="chat-message__link" href={href} key={key}>{strong ? <strong>{token}</strong> : token}</Link>
-          : <span key={key}>{token}</span>,
+          ? <Link className="chat-message__link" href={href} key={key}>{strong ? <strong>{label}</strong> : label}</Link>
+          : <span key={key}>{label}</span>,
       );
     }
 
@@ -167,6 +167,7 @@ export default function ChatWidget() {
   const [isSending, setIsSending] = useState(false);
   const [draft, setDraft] = useState('');
   const [error, setError] = useState('');
+  const [announcement, setAnnouncement] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'assistant',
@@ -177,6 +178,7 @@ export default function ChatWidget() {
   const messagesRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const wasOpenRef = useRef(false);
+  const hasUserMessage = messages.some((message) => message.role === 'user');
   const projectNotes = messages
     .filter((message) => message.role === 'user')
     .slice(-4)
@@ -200,9 +202,32 @@ export default function ChatWidget() {
     }
   }, [messages, isSending]);
 
-  async function sendMessage(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const content = draft.trim();
+  // Ripristina la conversazione della scheda corrente: resta nel browser,
+  // non viene inviata da nessuna parte e sparisce alla chiusura della scheda.
+  useEffect(() => {
+    try {
+      const stored = window.sessionStorage.getItem(chatStorageKey);
+      if (!stored) return;
+      const parsed: unknown = JSON.parse(stored);
+      if (!Array.isArray(parsed)) return;
+      const restored = parsed.filter(isStoredMessage).slice(-12);
+      if (restored.length) setMessages(restored);
+    } catch {
+      // Storage non disponibile o contenuto non valido: si riparte dal saluto.
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!hasUserMessage) return;
+    try {
+      window.sessionStorage.setItem(chatStorageKey, JSON.stringify(messages));
+    } catch {
+      // Quota piena o storage bloccato: la chat funziona comunque.
+    }
+  }, [hasUserMessage, messages]);
+
+  async function sendMessage(rawContent: string) {
+    const content = rawContent.trim();
     if (!content || isSending) return;
 
     const conversation = [...messages, { role: 'user' as const, content }].slice(-12);
@@ -236,6 +261,7 @@ export default function ChatWidget() {
         ...currentMessages,
         { role: 'assistant', content: reply },
       ]);
+      setAnnouncement(reply);
     } catch (sendError) {
       setError(sendError instanceof Error ? sendError.message : 'Invio non riuscito. Riprova tra poco.');
     } finally {
@@ -269,16 +295,43 @@ export default function ChatWidget() {
             ×
           </button>
         </header>
-        <div aria-live="polite" className="chat-panel__messages" ref={messagesRef}>
+        {/* Annuncia solo l'ultima risposta, non tutta la conversazione. */}
+        <p aria-live="polite" className="visually-hidden" role="status">
+          {isSending ? 'Sto preparando una risposta…' : announcement}
+        </p>
+        <div className="chat-panel__messages" ref={messagesRef}>
           {messages.map((message, index) => (
             <div className={`chat-message chat-message--${message.role}`} key={`${message.role}-${index}`}>
               {renderMessageContent(message.content)}
             </div>
           ))}
+          {!hasUserMessage && (
+            <div aria-label="Domande suggerite" className="chat-panel__suggestions" role="group">
+              {suggestedQuestions.map((question) => (
+                <button
+                  className="chat-suggestion"
+                  disabled={isSending}
+                  key={question}
+                  onClick={() => {
+                    void sendMessage(question);
+                  }}
+                  type="button"
+                >
+                  {question}
+                </button>
+              ))}
+            </div>
+          )}
           {isSending && <p className="chat-panel__status">Sto preparando una risposta…</p>}
           {error && <p className="chat-panel__error" role="alert">{error}</p>}
         </div>
-        <form className="chat-panel__form" onSubmit={sendMessage}>
+        <form
+          className="chat-panel__form"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void sendMessage(draft);
+          }}
+        >
           <label className="visually-hidden" htmlFor="chat-message-input">Scrivi un messaggio</label>
           <textarea
             autoComplete="off"

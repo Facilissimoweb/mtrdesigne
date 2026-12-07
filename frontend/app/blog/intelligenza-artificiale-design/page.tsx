@@ -1,14 +1,16 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import ShareButtons from '@/components/marketing/ShareButtons';
+import { pageMetadata } from '@/lib/seo';
 
 const articleTitle = 'Intelligenza artificiale e design: una collaborazione, non una sostituzione';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: articleTitle,
   description:
     'Come integrare l’intelligenza artificiale nel lavoro di web e graphic design, senza perdere ascolto, intenzione e cura.',
-};
+  path: '/blog/intelligenza-artificiale-design',
+  type: 'article',
+});
 
 export default function ArtificialIntelligenceDesignArticle() {
   return (
