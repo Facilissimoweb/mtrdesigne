@@ -63,13 +63,12 @@ export default function Home() {
               <Image
                 alt=""
                 className="hero-art__signature-logo"
-                height={40}
+                height={30}
                 src="/mtrdesign-symbol.png"
-                width={40}
+                width={30}
               />
               <div className="hero-art__signature-copy">
                 <span className="hero-art__signature-name">M. Teresa Rogani</span>
-                <span className="hero-art__signature-role">Web Graphic Design</span>
                 <span className="hero-art__signature-motto">Umanesimo Digitale</span>
               </div>
             </div>

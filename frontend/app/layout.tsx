@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Fraunces, Inter } from 'next/font/google';
 import ChatWidget from '@/components/marketing/ChatWidget';
 import { CookieConsentProvider } from '@/components/marketing/CookieConsent';
 import ScrollReveal from '@/components/marketing/ScrollReveal';
@@ -7,6 +8,19 @@ import SiteHeader from '@/components/marketing/SiteHeader';
 import JsonLd from '@/components/seo/JsonLd';
 import { siteDescription, siteName, siteTitle, siteUrl, socialImage } from '@/lib/seo';
 import './globals.css';
+
+const display = Fraunces({
+  subsets: ['latin'],
+  display: 'swap',
+  style: ['normal', 'italic'],
+  variable: '--font-display',
+});
+
+const sans = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-sans',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -107,7 +121,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="it">
+    <html className={`${display.variable} ${sans.variable}`} lang="it">
       <body>
         <script dangerouslySetInnerHTML={{ __html: revealScript }} />
         <JsonLd data={structuredData} />
