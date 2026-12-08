@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import DeliveryComparison from '@/components/marketing/DeliveryComparison';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -34,15 +33,19 @@ export default function AboutPage() {
         <div className="about-copy" data-reveal>
           <h2>Piacere, sono Teresa.</h2>
           <p>
-            Mi occupo di comunicazione visiva e progetti digitali, accompagnando ogni realtà a trovare il proprio modo di stare online. <strong>Mi interessa capire cosa rende speciale un progetto</strong>, prima ancora di decidere come farlo apparire.
+            Mi occupo di <strong>comunicazione visiva e progetti digitali</strong>. Accompagno realtà e professionisti a costruire una presenza online coerente, partendo da <strong>identità e obiettivi</strong> prima dell'aspetto visivo.
           </p>
-          <p>
-            Il mio percorso parte dalla Grafica Pubblicitaria e prosegue con la Laurea in Tecniche della Comunicazione Visiva all’Accademia di Belle Arti di Macerata. <strong>Formazione e curiosità mi aiutano a tenere insieme contenuto, forma e tecnologia.</strong>
+          <p>Diplomata in grafica pubblicitaria.</p>
+          <p style={{ marginTop: '1.5rem' }}>
+            Laurea in <strong>Tecniche della Comunicazione Visiva</strong> (Macerata). Integro contenuto, forma e tecnologia, con attenzione a <strong>leggibilità e accessibilità</strong>.
           </p>
           <div className="education-card">
-            <strong>Formazione visiva, sguardo aperto</strong>
-            <span>Grafica Pubblicitaria · Laurea in Tecniche della Comunicazione Visiva, Accademia di Belle Arti di Macerata</span>
+            <strong>Formazione</strong>
+            <span>“Formata per creare, curiosa per innovare.”</span>
           </div>
+          <p className="skill-summary">
+            Stack: UX/UI, HTML, CSS, JS, TS, React, Next.js, Tailwind, WordPress, API, Node, Python, FastAPI, Supabase, SEO, Git, Vercel.
+          </p>
         </div>
       </section>
 
@@ -146,15 +149,6 @@ export default function AboutPage() {
             </article>
           </div>
 
-          <DeliveryComparison
-            footerText="In entrambi i casi il sito nasce su misura: cambia solo chi se ne prende cura dopo la consegna."
-            intro={
-              <>
-                Lo stesso progetto curato, con due formule di consegna: <strong>continui ad appoggiarti a me</strong> per la parte tecnica, oppure <strong>entri in possesso del progetto</strong> e lo porti con te.
-              </>
-            }
-            link={{ href: '/servizi', label: 'Confronta le formule' }}
-          />
         </div>
       </section>
 
