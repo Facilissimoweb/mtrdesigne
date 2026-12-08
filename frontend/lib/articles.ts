@@ -15,6 +15,8 @@ export type Article = {
   title: string;
   /** Occhiello della scheda in elenco, per esempio "Design & tecnologia". */
   category: string;
+  /** Argomenti trattati, per il JSON-LD e le citazioni AI. */
+  topics: string[];
   /** Descrizione per metadati, JSON-LD e file AI. */
   description: string;
   /** Sommario in apertura dell'articolo. */
@@ -33,6 +35,7 @@ export const articles: Article[] = [
     slug: 'intelligenza-artificiale-design',
     title: 'Intelligenza artificiale e design: *una collaborazione*, non una sostituzione.',
     category: 'Design & tecnologia',
+    topics: ['Intelligenza artificiale', 'Web design', 'Graphic design'],
     description:
       'Come integrare l’intelligenza artificiale nel lavoro di web e graphic design, senza perdere ascolto, intenzione e cura.',
     standfirst:
@@ -83,11 +86,3 @@ export function articlePath(article: Pick<Article, 'slug'>): string {
   return `/blog/${article.slug}`;
 }
 
-/** Restituisce l'articolo o interrompe il build se lo slug non esiste. */
-export function getArticle(slug: string): Article {
-  const article = articles.find((item) => item.slug === slug);
-  if (!article) {
-    throw new Error(`Articolo non trovato nel registro: ${slug}`);
-  }
-  return article;
-}
