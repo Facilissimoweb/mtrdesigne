@@ -20,16 +20,14 @@ export default function PrivacyPolicyPage() {
 
       <section className="shell legal-content" data-reveal>
         <p className="legal-notice">
-          Bozza iniziale da completare e verificare prima della pubblicazione. L’indirizzo professionale del titolare
-          e le modalità definitive di gestione dei servizi esterni sono ancora da confermare.
+          Informativa in aggiornamento: per richieste sui dati personali usa i recapiti della pagina Contatti.
         </p>
 
         <article className="legal-section">
           <h2>Titolare del trattamento</h2>
           <p>
-            Maria Teresa Rogani · P. IVA 02136780430. Email:{' '}
-            <a href="mailto:info@mtrdesgn.me">info@mtrdesgn.me</a> (casella da attivare e verificare).
-            Indirizzo professionale: <strong>[da completare]</strong>.
+            Maria Teresa Rogani · P. IVA 02136780430. Per richieste sui dati personali puoi usare i recapiti
+            indicati nella <a href="/contatti">pagina Contatti</a>.
           </p>
         </article>
 
@@ -88,9 +86,9 @@ export default function PrivacyPolicyPage() {
         <article className="legal-section">
           <h2>Diritti e aggiornamenti</h2>
           <p>
-            Per richieste relative ai dati personali puoi scrivere all’indirizzo indicato sopra dopo averne
-            verificato l’attivazione. Questa informativa dovrà essere aggiornata se verranno attivati l’invio
-            del modulo, strumenti di analisi o nuove integrazioni.
+            Per richieste relative ai dati personali puoi usare i recapiti della pagina Contatti. Questa
+            informativa dovrà essere aggiornata se verranno attivati l’invio del modulo, strumenti di analisi
+            o nuove integrazioni.
           </p>
           <p>Ultimo aggiornamento: 6 dicembre 2026.</p>
         </article>

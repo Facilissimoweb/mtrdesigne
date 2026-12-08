@@ -125,6 +125,12 @@ const pages = [
     description:
       'Le quattro aree di lavoro: consulenza UX/UI, siti web e web app, formula Sito Gestito, identità visiva.',
   },
+  {
+    path: '/sito-in-codice',
+    title: 'Sito su misura in codice',
+    description:
+      'Cosa comprende la consegna in codice: repository GitHub, deploy Vercel, account intestati al cliente, documentazione e confronto con il Sito Gestito.',
+  },
   { path: '/progetti', title: 'Progetti', description: 'Portfolio con casi studio, anteprime navigabili e concept.' },
   {
     path: '/blog',

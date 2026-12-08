@@ -41,6 +41,9 @@ export default function DeliveryComparison({ intro, footerText, link }: Delivery
             <li>Deploy sul tuo account Vercel o su un hosting scelto da te.</li>
             <li>Nessun vincolo di piattaforma: il progetto resta tuo anche se un domani cambiamo strada.</li>
           </ul>
+          <Link className="text-link delivery-option__link" href="/sito-in-codice">
+            Cosa comprende la consegna <span aria-hidden="true">↗</span>
+          </Link>
         </article>
       </div>
 

@@ -11,6 +11,7 @@ const exploreLinks = [
   { href: '/', label: 'Home' },
   { href: '/chi-sono', label: 'Chi sono' },
   { href: '/servizi', label: 'Servizi' },
+  { href: '/sito-in-codice', label: 'Sito in codice' },
   { href: '/progetti', label: 'Progetti' },
   { href: '/blog', label: 'Blog & News' },
   { href: '/faq', label: 'FAQ' },

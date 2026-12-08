@@ -19,6 +19,7 @@ type Route = {
 const routes: Route[] = [
   { path: '', priority: 1, changeFrequency: 'monthly' },
   { path: '/servizi', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/sito-in-codice', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/progetti', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/contatti', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/chi-sono', priority: 0.8, changeFrequency: 'monthly' },

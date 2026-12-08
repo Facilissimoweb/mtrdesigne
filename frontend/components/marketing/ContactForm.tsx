@@ -14,6 +14,7 @@ export default function ContactForm() {
       strategia: 'Consulenza strategica & UX/UI',
       web: 'Sito web o web app',
       gestito: 'Formula Sito Gestito',
+      codice: 'Sito su misura, con codice e repository trasferiti',
       identita: 'Identità visiva & grafica',
       altro: 'Da definire insieme',
     };
@@ -54,6 +55,7 @@ export default function ContactForm() {
           <option value="strategia">Consulenza strategica & UX/UI</option>
           <option value="web">Sito web o web app</option>
           <option value="gestito">Formula Sito Gestito</option>
+          <option value="codice">Sito su misura, in codice</option>
           <option value="identita">Identità visiva & grafica</option>
           <option value="altro">Non so ancora, ne parliamo</option>
         </select>
