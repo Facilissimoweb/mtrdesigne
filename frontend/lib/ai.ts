@@ -13,8 +13,12 @@ export const personId = `${siteUrl}/#teresa`;
 export const studioId = `${siteUrl}/#studio`;
 export const websiteId = `${siteUrl}/#sito`;
 
-export const tarotItaliaUrl = 'https://www.tarotitalia.com/';
-export const tarotItaliaId = `${tarotItaliaUrl}#organizzazione`;
+/**
+ * Tarot Italia pubblica il proprio nodo con questo @id: riusarlo identico è
+ * ciò che fa parlare i due grafi della stessa entità invece di due omonime.
+ */
+export const tarotItaliaUrl = 'https://tarotitalia.com/';
+export const tarotItaliaId = `${tarotItaliaUrl}#organization`;
 
 /** Data di ultimo aggiornamento editoriale del sito (ISO). */
 export const siteUpdatedAt = '2026-12-08';
