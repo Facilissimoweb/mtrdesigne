@@ -2218,6 +2218,23 @@ body.menu-open .chat-widget {
   list-style: none;
 }
 
+/* Su schermo stretto il numero resta in cima a sinistra e titolo, sintesi,
+   tag e pulsante vanno a capo sotto, a tutta larghezza. */
+@media (max-width: 699px) {
+  .service-card__head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .service-card__number {
+    justify-self: start;
+  }
+
+  .service-card__toggle {
+    margin-top: 4px;
+  }
+}
+
 .service-card__head::-webkit-details-marker {
   display: none;
 }
