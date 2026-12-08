@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import DeliveryComparison from '@/components/marketing/DeliveryComparison';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -145,44 +146,15 @@ export default function AboutPage() {
             </article>
           </div>
 
-          <div className="delivery-panel" data-reveal>
-            <div className="delivery-panel__intro">
-              <span className="eyebrow">Due modi di avere il tuo sito</span>
-              <h3>Sito Gestito o progetto tuo, in codice.</h3>
-              <p>
+          <DeliveryComparison
+            footerText="In entrambi i casi il sito nasce su misura: cambia solo chi se ne prende cura dopo la consegna."
+            intro={
+              <>
                 Lo stesso progetto curato, con due formule di consegna: <strong>continui ad appoggiarti a me</strong> per la parte tecnica, oppure <strong>entri in possesso del progetto</strong> e lo porti con te.
-              </p>
-            </div>
-
-            <div className="delivery-options">
-              <article className="delivery-option">
-                <span className="delivery-option__label">Sito Gestito · WaaS</span>
-                <h4>La parte tecnica resta a me.</h4>
-                <ul>
-                  <li>Hosting, dominio, aggiornamenti e backup seguiti direttamente.</li>
-                  <li>Modifiche periodiche dentro un monte ore concordato.</li>
-                  <li>Monitoraggio e un referente unico per ogni richiesta.</li>
-                </ul>
-              </article>
-
-              <article className="delivery-option">
-                <span className="delivery-option__label">Sito su misura · codice tuo</span>
-                <h4>Il progetto è tuo, da subito.</h4>
-                <ul>
-                  <li>Repository GitHub con codice e cronologia, trasferito sul tuo account.</li>
-                  <li>Deploy sul tuo account Vercel o su un hosting scelto da te.</li>
-                  <li>Nessun vincolo di piattaforma: il progetto resta tuo anche se un domani cambiamo strada.</li>
-                </ul>
-              </article>
-            </div>
-
-            <div className="delivery-panel__footer">
-              <p>In entrambi i casi il sito nasce su misura: cambia solo chi se ne prende cura dopo la consegna.</p>
-              <Link className="text-link" href="/servizi">
-                Confronta le formule <span aria-hidden="true">↗</span>
-              </Link>
-            </div>
-          </div>
+              </>
+            }
+            link={{ href: '/servizi', label: 'Confronta le formule' }}
+          />
         </div>
       </section>
 

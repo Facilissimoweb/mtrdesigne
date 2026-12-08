@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import DeliveryComparison from '@/components/marketing/DeliveryComparison';
 import ServiceList from '@/components/marketing/ServiceList';
 import { pageMetadata } from '@/lib/seo';
 
@@ -23,6 +24,13 @@ export default function ServicesPage() {
 
       <section className="shell service-section" aria-label="Servizi disponibili">
         <ServiceList />
+        <DeliveryComparison
+          intro={
+            <>
+              Il progetto è sempre su misura: la differenza è in <strong>cosa resta a me dopo la consegna</strong>. Con il Sito Gestito non devi pensare alla parte tecnica; con la consegna in codice ricevi repository e deploy, e da lì gestisci tu o chi preferisci.
+            </>
+          }
+        />
       </section>
 
       <section className="shell service-note" data-reveal>
