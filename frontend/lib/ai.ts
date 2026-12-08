@@ -1,4 +1,4 @@
-import { articlePath, articles } from './articles';
+import { articlePath, articles, plainTitle } from './articles';
 import { faqQuestions } from './faq';
 import { siteName, siteUrl } from './seo';
 
@@ -121,7 +121,7 @@ const pages = [
   // Gli articoli entrano qui da soli: si aggiungono in lib/articles.ts.
   ...articles.map((article) => ({
     path: articlePath(article),
-    title: article.title,
+    title: plainTitle(article),
     description: article.description,
   })),
   {
@@ -229,7 +229,7 @@ export function buildLlmsFullTxt(): string {
   lines.push(...identityLines(), '');
 
   for (const article of articles) {
-    lines.push(`## ${article.title}`, '');
+    lines.push(`## ${plainTitle(article)}`, '');
     lines.push(`- URL: ${siteUrl}${articlePath(article)}`);
     lines.push(`- Data di pubblicazione: ${article.date}`);
     lines.push(`- Tempo di lettura: ${article.readingTime}`);

@@ -11,8 +11,12 @@
 export type Article = {
   /** Ultimo segmento dell'URL: il percorso è /blog/<slug>. */
   slug: string;
+  /** Titolo di pagina; accetta *corsivo* e **grassetto** per l'enfasi. */
   title: string;
+  /** Descrizione per metadati, JSON-LD e file AI. */
   description: string;
+  /** Sommario in apertura dell'articolo. */
+  standfirst: string;
   /** Data di pubblicazione in formato ISO (YYYY-MM-DD). */
   date: string;
   /** Data leggibile in italiano. */
@@ -25,9 +29,11 @@ export type Article = {
 export const articles: Article[] = [
   {
     slug: 'intelligenza-artificiale-design',
-    title: 'Intelligenza artificiale e design: una collaborazione, non una sostituzione',
+    title: 'Intelligenza artificiale e design: *una collaborazione*, non una sostituzione',
     description:
       'Come integrare l’intelligenza artificiale nel lavoro di web e graphic design, senza perdere ascolto, intenzione e cura.',
+    standfirst:
+      'L’intelligenza artificiale può aiutarci a esplorare e accelerare. Ma un progetto efficace nasce ancora dall’ascolto, dalle domande giuste e da scelte consapevoli.',
     date: '2026-12-06',
     dateLabel: '6 dicembre 2026',
     readingTime: '5 minuti di lettura',
@@ -63,6 +69,11 @@ Integrare l’AI nel mio lavoro non significa rendere il design meno umano. Sign
 La tecnologia può suggerire molte strade. Scegliere quella giusta, darle una forma e accompagnarla fino a un’esperienza concreta resta un lavoro di collaborazione tra persone.`,
   },
 ];
+
+/** Titolo senza marcatori di enfasi, per metadati, JSON-LD e file AI. */
+export function plainTitle(article: Pick<Article, 'title'>): string {
+  return article.title.replace(/\*/g, '');
+}
 
 /** Percorso pubblico dell'articolo, ricavato dallo slug. */
 export function articlePath(article: Pick<Article, 'slug'>): string {
