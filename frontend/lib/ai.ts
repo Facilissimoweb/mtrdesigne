@@ -20,8 +20,13 @@ export const websiteId = `${siteUrl}/#sito`;
 export const tarotItaliaUrl = 'https://tarotitalia.com/';
 export const tarotItaliaId = `${tarotItaliaUrl}#organization`;
 
-/** Data di ultimo aggiornamento editoriale del sito (ISO). */
-export const siteUpdatedAt = '2026-12-08';
+/**
+ * Data dell'ultima pubblicazione, ricavata dal registro articoli: è l'unica
+ * data di contenuto che il sito conosce, quindi non può restare indietro
+ * quando si aggiunge un pezzo nuovo.
+ */
+const articleDates = articles.map((article) => article.date).sort();
+export const siteUpdatedAt = articleDates[articleDates.length - 1] ?? '';
 
 export const fullName = 'Maria Teresa Rogani';
 export const alternateNames = ['M. Teresa Rogani', 'MTR Design', 'Teresa Rogani'];
