@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from '@/lib/contact';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -19,15 +20,11 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section className="shell legal-content" data-reveal>
-        <p className="legal-notice">
-          Informativa in aggiornamento: per richieste sui dati personali usa i recapiti della pagina Contatti.
-        </p>
-
         <article className="legal-section">
           <h2>Titolare del trattamento</h2>
           <p>
-            Maria Teresa Rogani · P. IVA 02136780430. Per richieste sui dati personali puoi usare i recapiti
-            indicati nella <a href="/contatti">pagina Contatti</a>.
+            Maria Teresa Rogani · P. IVA 02136780430. Email:{' '}
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
           </p>
         </article>
 
@@ -86,11 +83,12 @@ export default function PrivacyPolicyPage() {
         <article className="legal-section">
           <h2>Diritti e aggiornamenti</h2>
           <p>
-            Per richieste relative ai dati personali puoi usare i recapiti della pagina Contatti. Questa
-            informativa dovrà essere aggiornata se verranno attivati l’invio del modulo, strumenti di analisi
-            o nuove integrazioni.
+            Per richieste relative ai dati personali puoi scrivere a{' '}
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> oppure usare i recapiti della pagina
+            Contatti. Questa informativa dovrà essere aggiornata se verranno attivati l’invio del modulo,
+            strumenti di analisi o nuove integrazioni.
           </p>
-          <p>Ultimo aggiornamento: 6 dicembre 2026.</p>
+          <p>Ultimo aggiornamento: 8 dicembre 2026.</p>
         </article>
       </section>
     </>

@@ -1,3 +1,4 @@
+export const CONTACT_EMAIL = 'info@mtrdesign.me';
 export const WHATSAPP_NUMBER = '393793603321';
 export const PHONE_LINK = '+393793603321';
 

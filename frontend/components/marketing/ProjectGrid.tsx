@@ -94,7 +94,7 @@ const projects: {
   {
     name: 'A.M.A. La Pizza',
     category: 'Siti Vetrina',
-    description: <>Sito vetrina e <strong>logo riprogettati da me</strong> quando lavoravo come Facilissimo Web</>,
+    description: <>Sito vetrina: ho rivisto <strong>logo e slogan</strong>, scelto il <strong>template</strong> e curato <strong>contenuti e SEO</strong> quando lavoravo come Facilissimo Web</>,
     kicker: 'Sito vetrina',
     artwork: 'amala',
     coverImage: '/ama-la-pizza-preview.jpeg',
@@ -103,10 +103,10 @@ const projects: {
     embedPreview: false,
     isConcept: false,
     highlights: [
-      'Progettazione e realizzazione del sito vetrina per A.M.A. La Pizza',
-      'Riprogettazione del logo del locale',
-      'Contenuti aggiornabili in autonomia dal cliente',
-      'Lavoro realizzato da me quando la mia attività si chiamava Facilissimo Web',
+      'Logo e slogan rivisti per il locale',
+      'Scelta del template, contenuti e SEO curati da me',
+      'Durante la gestione il sito era in prima pagina Google per “Ama la pizza”',
+      'Non seguo più questo sito: oggi va avanti senza il mio intervento',
     ],
   },
   {
