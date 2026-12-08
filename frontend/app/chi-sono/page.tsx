@@ -35,12 +35,13 @@ export default function AboutPage() {
           <p>
             Mi occupo di <strong>comunicazione visiva e progetti digitali</strong>. Accompagno realtà e professionisti a costruire una presenza online coerente, partendo da <strong>identità e obiettivi</strong> prima dell'aspetto visivo.
           </p>
-          <p>
-            Formazione in <strong>Grafica Pubblicitaria</strong> e Laurea in <strong>Tecniche della Comunicazione Visiva</strong> (Macerata). Integro contenuto, forma e tecnologia, con attenzione a <strong>leggibilità e accessibilità</strong>.
+          <p>Diplomata in grafica pubblicitaria.</p>
+          <p style={{ marginTop: '1.5rem' }}>
+            Laurea in <strong>Tecniche della Comunicazione Visiva</strong> (Macerata). Integro contenuto, forma e tecnologia, con attenzione a <strong>leggibilità e accessibilità</strong>.
           </p>
           <div className="education-card">
             <strong>Formazione</strong>
-            <span>Grafica Pubblicitaria · Laurea in Tecniche della Comunicazione Visiva, Accademia di Belle Arti di Macerata</span>
+            <span>“Formata per creare, curiosa per innovare.”</span>
           </div>
           <p className="skill-summary">
             Stack: UX/UI, HTML, CSS, JS, TS, React, Next.js, Tailwind, WordPress, API, Node, Python, FastAPI, Supabase, SEO, Git, Vercel.
