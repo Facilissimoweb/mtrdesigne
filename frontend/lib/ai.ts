@@ -83,9 +83,9 @@ export const serviceCatalog = [
   {
     name: 'Formula “Sito Gestito”',
     description:
-      'Formula in abbonamento che tiene il sito online senza pensieri tecnici: hosting, dominio, aggiornamenti, backup, modifiche periodiche e monitoraggio, con un referente unico.',
+      'Formula in abbonamento: il sito viene progettato e costruito su misura, poi hosting, dominio, aggiornamenti, backup, modifiche periodiche e monitoraggio restano a me, con un referente unico.',
     outcome: 'Sito sempre in ordine, con attività e ore definite insieme.',
-    price: 'da 59 €/mese',
+    price: 'da 1.500 € + 59 €/mese',
   },
   {
     name: 'Identità visiva & grafica',
@@ -141,7 +141,7 @@ const pages = [
     path: '/servizi',
     title: 'Servizi & Formule',
     description:
-      'Le aree di lavoro: consulenza UX/UI, siti web e web app, formula Sito Gestito, identità visiva, gestione di siti e account CMS esistenti. Prezzi di partenza e prezzario.',
+      'Le aree di lavoro: consulenza UX/UI, landing page, siti web e web app, formula Sito Gestito, identità visiva, gestione di siti e account CMS esistenti. Prezzi di partenza e prezzario.',
   },
   {
     path: '/sito-in-codice',

@@ -89,8 +89,8 @@ export const services: Service[] = [
   {
     number: '04',
     title: 'Formula “Sito Gestito”',
-    description: <>Una formula in abbonamento (WaaS) per avere il tuo sito online <strong>senza preoccuparti degli aspetti tecnici ricorrenti</strong>. La soluzione e le attività incluse si definiscono insieme.</>,
-    summary: 'Hosting, aggiornamenti, backup e modifiche periodiche inclusi.',
+    description: <>Una formula in abbonamento: il sito viene <strong>progettato e costruito su misura</strong>, poi hosting, dominio, aggiornamenti, backup, modifiche periodiche e monitoraggio restano a me, con un referente unico.</>,
+    summary: 'Progetto su misura più gestione mensile: hosting, aggiornamenti, backup e modifiche.',
     tag: 'WaaS · Senza pensieri tecnici',
     audience: 'Per chi preferisce dedicarsi al proprio lavoro e lasciare a me la parte tecnica.',
     focus: [
@@ -108,7 +108,7 @@ export const services: Service[] = [
       },
     ],
     outcome: 'Sito sempre in ordine, con attività e ore definite insieme.',
-    price: 'da 59 €/mese',
+    price: 'da 1.500 € + 59 €/mese',
   },
   {
     number: '05',
@@ -192,7 +192,6 @@ export default function ServiceList() {
             </ul>
             <div className="service-card__footer">
               <p className="service-card__price">
-                <span>A partire da</span>
                 <strong>{service.price}</strong>
               </p>
               <p className="service-card__outcome">

@@ -7,7 +7,7 @@ export const faqQuestions = [
   {
     question: 'Di quali servizi ti occupi?',
     answer:
-      'Consulenza strategica e UX/UI, siti web e web app, la formula Sito Gestito e progetti di identità visiva e grafica.',
+      'Consulenza strategica e UX/UI, landing page, siti web e web app su misura, la formula Sito Gestito, identità visiva e grafica, gestione di siti e account CMS esistenti (WordPress, Shopify, Wix, Squarespace e altri).',
   },
   {
     question: 'Che differenza c’è tra Sito Gestito e sito consegnato in codice?',

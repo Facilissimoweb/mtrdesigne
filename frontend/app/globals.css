@@ -2811,14 +2811,6 @@ body.menu-open .chat-widget {
   font-weight: 600;
 }
 
-.service-card__price span {
-  color: var(--card-accent-deep);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
 .service-card__price strong {
   font-size: 0.95rem;
 }
@@ -2877,44 +2869,6 @@ body.menu-open .chat-widget {
   font-size: 1.05rem;
   color: var(--ink);
   white-space: nowrap;
-}
-
-.pricing-table__addons {
-  padding-top: 8px;
-  border-top: 1px dashed rgba(48, 45, 41, 0.16);
-}
-
-.pricing-table__addons h4 {
-  margin: 0 0 6px;
-}
-
-.pricing-table__addons-note {
-  margin: 0 0 12px;
-  color: var(--muted);
-  font-size: 0.88rem;
-}
-
-.pricing-addons {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 8px;
-}
-
-.pricing-addons li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: rgba(48, 45, 41, 0.03);
-  font-size: 0.88rem;
-}
-
-.pricing-addons strong {
-  color: var(--card-accent-deep, var(--ink));
 }
 
 .pricing-table__footer {
