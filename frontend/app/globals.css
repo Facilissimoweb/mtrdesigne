@@ -1763,6 +1763,27 @@ body.menu-open .chat-widget {
   line-height: 1.7;
 }
 
+.faq-group {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.faq-group:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.faq-group__title {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
 .faq-contact {
   justify-self: start;
   margin-top: 12px;
