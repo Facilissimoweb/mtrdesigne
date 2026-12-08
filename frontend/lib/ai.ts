@@ -44,6 +44,14 @@ export const knowsAbout = [
   'Accessibilità web',
   'Siti web e web app',
   'Consulenza strategica digitale',
+  'Next.js',
+  'React',
+  'TypeScript',
+  'Tailwind CSS',
+  'WordPress',
+  'SEO tecnica',
+  'GitHub',
+  'Vercel',
 ];
 
 const contactPhoneDisplay = '+39 379 360 3321';
@@ -160,6 +168,8 @@ function identityLines(): string[] {
     `- Telefono e WhatsApp: ${contactPhoneDisplay}`,
     '- Lingua dei contenuti: italiano',
     '- Formazione: Grafica Pubblicitaria; Laurea in Tecniche della Comunicazione Visiva, Accademia di Belle Arti di Macerata',
+    '- Competenze tecniche: UX/UI e accessibilità, HTML/CSS, JavaScript e TypeScript, React e Next.js, Tailwind CSS, WordPress, API REST e Python/FastAPI, Supabase/PostgreSQL, SEO tecnica e dati strutturati, Git/GitHub e deploy su Vercel',
+    '- Formule di consegna: “Sito Gestito” (WaaS) con hosting, aggiornamenti e assistenza continuativa, oppure sito su misura consegnato in codice, con repository GitHub e deploy Vercel del cliente',
     `- Altra presenza online della stessa persona: Tarot Italia (${tarotItaliaUrl}), consulenze con i tarocchi come operatore olistico, attive da anni con clienti in tutta Italia`,
     `- Dominio ritirato: mariateresarogani.com non è più attivo; i contenuti di web e graphic design vivono su ${siteUrl}`,
     `- Ultimo aggiornamento dei contenuti: ${siteUpdatedAt}`,

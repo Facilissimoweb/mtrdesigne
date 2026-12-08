@@ -2150,6 +2150,191 @@ body.menu-open .chat-widget {
   line-height: 1.65;
 }
 
+/* Competenze: schede leggere con i tag dello stack reale, seguite dalle due
+   formule di consegna (gestito o codice trasferito). */
+.skills-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.skill-card {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 253, 248, 0.62);
+}
+
+.skill-card__number {
+  color: var(--coral-deep);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+
+.skill-card h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-tags li {
+  padding: 6px 11px;
+  border: 1px solid rgba(48, 45, 41, 0.12);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.76rem;
+  line-height: 1.25;
+}
+
+.skill-note {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.delivery-panel {
+  display: grid;
+  gap: 22px;
+  margin-top: 34px;
+  padding: 26px;
+  border-radius: var(--radius-lg);
+  background: #ebe9df;
+}
+
+.delivery-panel__intro h3 {
+  margin: 14px 0 10px;
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.delivery-panel__intro p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.8;
+}
+
+.delivery-options {
+  display: grid;
+  gap: 12px;
+}
+
+.delivery-option {
+  padding: 20px;
+  border: 1px solid rgba(48, 45, 41, 0.12);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.delivery-option__label {
+  color: var(--coral-deep);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.delivery-option h4 {
+  margin: 10px 0 12px;
+  font-weight: 600;
+}
+
+.delivery-option ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.delivery-option li {
+  position: relative;
+  padding-left: 16px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+.delivery-option li::before {
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--coral);
+  content: '';
+}
+
+.delivery-panel__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.delivery-panel__footer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+@media (min-width: 700px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .delivery-panel {
+    padding: 32px;
+  }
+}
+
+@media (min-width: 900px) {
+  .delivery-panel {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: 24px 36px;
+    padding: 38px;
+  }
+
+  .delivery-panel__footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    grid-column: 1 / -1;
+  }
+}
+
+/* Le due formule stanno affiancate solo quando la colonna è abbastanza larga:
+   prima le schede si schiacciano e i testi vanno a capo a ogni parola. */
+@media (min-width: 1100px) {
+  .delivery-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .service-section {
   padding-bottom: 75px;
 }
