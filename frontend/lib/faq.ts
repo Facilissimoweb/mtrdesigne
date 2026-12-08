@@ -10,6 +10,11 @@ export const faqQuestions = [
       'Consulenza strategica e UX/UI, siti web e web app, la formula Sito Gestito e progetti di identità visiva e grafica.',
   },
   {
+    question: 'Che differenza c’è tra Sito Gestito e sito consegnato in codice?',
+    answer:
+      'Il Sito Gestito è una formula in abbonamento: hosting, dominio, aggiornamenti, backup, modifiche periodiche e monitoraggio restano a me, con un referente unico. Il sito consegnato in codice diventa invece tuo: ricevi il repository GitHub con codice e cronologia e il deploy sul tuo account Vercel, senza vincoli di piattaforma, e da lì lo gestisci tu o chi preferisci. In entrambi i casi il progetto nasce su misura: cambia solo chi si occupa della parte tecnica dopo la consegna.',
+  },
+  {
     question: 'Come usi l’intelligenza artificiale nei tuoi progetti?',
     answer:
       'La uso in modo intelligente e trasparente: mi aiuta a esplorare alternative, sbrigare le attività ripetitive e tenere sotto controllo coerenza e dettagli, lasciandomi più tempo per l’ascolto, la direzione e la cura del progetto. Le scelte, la sensibilità visiva e la relazione restano mie: gli strumenti affiancano il lavoro, non lo sostituiscono. Ogni contenuto generato viene comunque rivisto, corretto e verificato prima di arrivare al progetto.',
