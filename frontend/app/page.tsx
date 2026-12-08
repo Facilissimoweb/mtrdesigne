@@ -149,7 +149,7 @@ export default function Home() {
             </Link>
           </div>
           <div aria-label="Domande frequenti" className="faq-list faq-list--home">
-            <FaqAccordion grouped={false} />
+            <FaqAccordion grouped={true} />
           </div>
         </div>
       </section>

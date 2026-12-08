@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import FaqAccordion from '@/components/marketing/FaqAccordion';
 import JsonLd from '@/components/seo/JsonLd';
-import { faqQuestions } from '@/lib/faq';
+import { faqAnswerToPlain, faqQuestions } from '@/lib/faq';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -17,7 +17,7 @@ const faqStructuredData = {
   mainEntity: faqQuestions.map(({ question, answer }) => ({
     '@type': 'Question',
     name: question,
-    acceptedAnswer: { '@type': 'Answer', text: answer },
+    acceptedAnswer: { '@type': 'Answer', text: faqAnswerToPlain(answer) },
   })),
 };
 

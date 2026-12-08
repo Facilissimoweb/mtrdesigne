@@ -1,5 +1,5 @@
 import { articlePath, articles, plainTitle } from './articles';
-import { faqQuestions } from './faq';
+import { faqAnswerToPlain, faqQuestions } from './faq';
 import { siteName, siteUrl } from './seo';
 
 /**
@@ -238,7 +238,7 @@ export function buildLlmsTxt(): string {
 
   lines.push('## Domande frequenti', '');
   for (const { question, answer } of faqQuestions) {
-    lines.push(`### ${question}`, '', answer, '');
+    lines.push(`### ${question}`, '', faqAnswerToPlain(answer), '');
   }
 
   lines.push('## Contatti', '');

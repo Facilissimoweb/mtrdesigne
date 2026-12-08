@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-import { faqQuestions } from '@/lib/faq';
+import { faqAnswerToPlain, faqQuestions } from '@/lib/faq';
 
 export const runtime = 'nodejs';
 
@@ -22,7 +22,7 @@ const rateLimit = 8;
 const rateLimitWindow = 60_000;
 
 const faqPrompt = faqQuestions
-  .map(({ question, answer }) => `- ${question}\n  ${answer}`)
+  .map(({ question, answer }) => `- ${question}\n  ${faqAnswerToPlain(answer)}`)
   .join('\n');
 
 const systemPrompt = `Sei l'assistente virtuale del sito di M. Teresa Rogani, web e graphic designer a Macerata.
