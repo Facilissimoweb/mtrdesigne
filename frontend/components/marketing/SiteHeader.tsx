@@ -21,8 +21,16 @@ const whatsappHref = createWhatsAppLink(
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -57,7 +65,7 @@ export default function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header className={`site-header${menuOpen ? ' site-header--menu-open' : ''}`}>
+    <header className={`site-header${menuOpen ? ' site-header--menu-open' : ''}${scrolled ? ' site-header--scrolled' : ''}`}>
       <div className="shell nav-wrap">
         <Link className="brand site-header__brand" href="/" onClick={closeMenu}>
           <Image
