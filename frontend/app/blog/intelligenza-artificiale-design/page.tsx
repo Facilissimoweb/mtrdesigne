@@ -51,7 +51,7 @@ export default function ArtificialIntelligenceDesignArticle() {
         </Link>
         <span className="eyebrow">Design & tecnologia</span>
         <h1 className="display-title">
-          <RichText text={article.title} />.
+          <RichText text={article.title} />
         </h1>
         <p className="page-intro__copy">{article.standfirst}</p>
         <div className="blog-article__meta">

@@ -11,8 +11,10 @@
 export type Article = {
   /** Ultimo segmento dell'URL: il percorso è /blog/<slug>. */
   slug: string;
-  /** Titolo di pagina; accetta *corsivo* e **grassetto** per l'enfasi. */
+  /** Titolo completo di punteggiatura; accetta *corsivo* e **grassetto**. */
   title: string;
+  /** Occhiello della scheda in elenco, per esempio "Design & tecnologia". */
+  category: string;
   /** Descrizione per metadati, JSON-LD e file AI. */
   description: string;
   /** Sommario in apertura dell'articolo. */
@@ -29,7 +31,8 @@ export type Article = {
 export const articles: Article[] = [
   {
     slug: 'intelligenza-artificiale-design',
-    title: 'Intelligenza artificiale e design: *una collaborazione*, non una sostituzione',
+    title: 'Intelligenza artificiale e design: *una collaborazione*, non una sostituzione.',
+    category: 'Design & tecnologia',
     description:
       'Come integrare l’intelligenza artificiale nel lavoro di web e graphic design, senza perdere ascolto, intenzione e cura.',
     standfirst:

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { articlePath, articles, plainTitle } from '@/lib/articles';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -20,23 +21,23 @@ export default function BlogPage() {
       </section>
 
       <section aria-label="Articoli" className="shell blog-list">
-        <article className="blog-card" data-reveal>
-          <div className="blog-card__meta">
-            <span className="eyebrow">Design & tecnologia</span>
-            <time dateTime="2026-12-06">6 dicembre 2026</time>
-            <span>5 minuti di lettura</span>
-          </div>
-          <div className="blog-card__content">
-            <h2>Intelligenza artificiale e design: una collaborazione, non una sostituzione</h2>
-            <p>
-              L’AI può aprire nuove possibilità e velocizzare alcune fasi. La direzione, l’ascolto e le scelte
-              che rendono un progetto davvero umano restano responsabilità di chi lo progetta.
-            </p>
-            <Link className="text-link" href="/blog/intelligenza-artificiale-design">
-              Leggi l’articolo <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-        </article>
+        {/* Ogni scheda viene dal registro: un articolo si scrive in un posto solo. */}
+        {articles.map((article) => (
+          <article className="blog-card" data-reveal key={article.slug}>
+            <div className="blog-card__meta">
+              <span className="eyebrow">{article.category}</span>
+              <time dateTime={article.date}>{article.dateLabel}</time>
+              <span>{article.readingTime}</span>
+            </div>
+            <div className="blog-card__content">
+              <h2>{plainTitle(article)}</h2>
+              <p>{article.standfirst}</p>
+              <Link className="text-link" href={articlePath(article)}>
+                Leggi l’articolo <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+          </article>
+        ))}
       </section>
     </>
   );
