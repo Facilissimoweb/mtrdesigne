@@ -6,32 +6,56 @@ type FaqAccordionProps = {
 
 /** Renderizza una risposta FAQ con elenchi puntati e frasi chiave in grassetto. */
 function FaqAnswer({ text }: { text: string }) {
-  const blocks = text.split(/\n\s*\n/).map((block) => block.trim()).filter(Boolean);
+  const lines = text.split('\n');
+  const nodes: (JSX.Element)[] = [];
+  let paragraphLines: string[] = [];
+  let listItems: string[] = [];
+  let key = 0;
 
-  return (
-    <>
-      {blocks.map((block, blockIndex) => {
-        const lines = block.split('\n').map((line) => line.trim()).filter(Boolean);
-        const isList = lines.length > 0 && lines.every((line) => /^[-•*]\s+/.test(line));
+  const flushParagraph = () => {
+    if (paragraphLines.length > 0) {
+      nodes.push(
+        <p className="faq-answer__paragraph" key={key++}>
+          {renderInline(paragraphLines.join(' '))}
+        </p>
+      );
+      paragraphLines = [];
+    }
+  };
 
-        if (isList) {
-          return (
-            <ul className="faq-answer__list" key={blockIndex}>
-              {lines.map((line, itemIndex) => (
-                <li key={itemIndex}>{renderInline(line.replace(/^[-•*]\s+/, ''))}</li>
-              ))}
-            </ul>
-          );
-        }
+  const flushList = () => {
+    if (listItems.length > 0) {
+      nodes.push(
+        <ul className="faq-answer__list" key={key++}>
+          {listItems.map((item, itemIndex) => (
+            <li key={itemIndex}>{renderInline(item)}</li>
+          ))}
+        </ul>
+      );
+      listItems = [];
+    }
+  };
 
-        return (
-          <p className="faq-answer__paragraph" key={blockIndex}>
-            {renderInline(lines.join(' '))}
-          </p>
-        );
-      })}
-    </>
-  );
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (line === '') {
+      flushParagraph();
+      flushList();
+      continue;
+    }
+    const match = line.match(/^[-•*]\s+(.*)$/);
+    if (match) {
+      flushParagraph();
+      listItems.push(match[1]);
+    } else {
+      flushList();
+      paragraphLines.push(line);
+    }
+  }
+  flushParagraph();
+  flushList();
+
+  return <>{nodes}</>;
 }
 
 function renderInline(text: string): (string | JSX.Element)[] {
