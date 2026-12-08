@@ -1,13 +1,40 @@
 import Link from 'next/link';
 import ShareButtons from '@/components/marketing/ShareButtons';
-import { pageMetadata } from '@/lib/seo';
+import JsonLd from '@/components/seo/JsonLd';
+import { personId, studioId } from '@/lib/ai';
+import { articlePath, getArticle } from '@/lib/articles';
+import { pageMetadata, siteUrl, socialImage } from '@/lib/seo';
 
-const articleTitle = 'Intelligenza artificiale e design: una collaborazione, non una sostituzione';
+// Titolo, descrizione e data arrivano dal registro degli articoli, così
+// pagina, sitemap, /llms.txt e /llms-full.txt restano allineati.
+const article = getArticle('intelligenza-artificiale-design');
+const articleTitle = article.title;
+const articleDescription = article.description;
+const articleUrl = `${siteUrl}${articlePath(article)}`;
+const articlePublishedAt = article.date;
+
+/** Dati strutturati dell'articolo: autore, data e testata, per la citazione AI. */
+const articleStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  '@id': `${articleUrl}#articolo`,
+  headline: articleTitle,
+  description: articleDescription,
+  url: articleUrl,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
+  datePublished: articlePublishedAt,
+  dateModified: articlePublishedAt,
+  inLanguage: 'it',
+  image: { '@type': 'ImageObject', url: `${siteUrl}${socialImage.url}` },
+  author: { '@id': personId },
+  publisher: { '@id': studioId },
+  isPartOf: { '@type': 'Blog', '@id': `${siteUrl}/blog#blog`, name: 'Blog & News', url: `${siteUrl}/blog` },
+  about: ['Intelligenza artificiale', 'Web design', 'Graphic design'],
+};
 
 export const metadata = pageMetadata({
   title: articleTitle,
-  description:
-    'Come integrare l’intelligenza artificiale nel lavoro di web e graphic design, senza perdere ascolto, intenzione e cura.',
+  description: articleDescription,
   path: '/blog/intelligenza-artificiale-design',
   type: 'article',
 });
@@ -15,6 +42,7 @@ export const metadata = pageMetadata({
 export default function ArtificialIntelligenceDesignArticle() {
   return (
     <>
+      <JsonLd data={articleStructuredData} />
       <section className="shell page-intro blog-article-intro" data-reveal>
         <Link className="text-link blog-article__back" href="/blog">
           Tutti gli articoli <span aria-hidden="true">↗</span>
@@ -28,9 +56,9 @@ export default function ArtificialIntelligenceDesignArticle() {
           dall’ascolto, dalle domande giuste e da scelte consapevoli.
         </p>
         <div className="blog-article__meta">
-          <time dateTime="2026-12-06">6 dicembre 2026</time>
+          <time dateTime={articlePublishedAt}>{article.dateLabel}</time>
           <span aria-hidden="true">·</span>
-          <span>5 minuti di lettura</span>
+          <span>{article.readingTime}</span>
         </div>
         <ShareButtons title={articleTitle} />
       </section>
