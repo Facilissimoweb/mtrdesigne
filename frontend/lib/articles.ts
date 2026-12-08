@@ -21,6 +21,8 @@ export type Article = {
   description: string;
   /** Sommario in apertura dell'articolo. */
   standfirst: string;
+  /** Immagine di copertina: condivisioni social e dati strutturati. */
+  cover: { url: string; alt: string };
   /** Data di pubblicazione in formato ISO (YYYY-MM-DD). */
   date: string;
   /** Data leggibile in italiano. */
@@ -40,6 +42,10 @@ export const articles: Article[] = [
       'Come integrare l’intelligenza artificiale nel lavoro di web e graphic design, senza perdere ascolto, intenzione e cura.',
     standfirst:
       'L’intelligenza artificiale può aiutarci a esplorare e accelerare. Ma un progetto efficace nasce ancora dall’ascolto, dalle domande giuste e da scelte consapevoli.',
+    cover: {
+      url: '/images/articles/intelligenza-artificiale-design.jpg',
+      alt: 'Scrivania di lavoro con laptop, quaderno di schizzi e campioni di carta colorata',
+    },
     date: '2026-12-06',
     dateLabel: '6 dicembre 2026',
     readingTime: '5 minuti di lettura',

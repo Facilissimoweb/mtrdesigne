@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ArticleBody from '@/components/marketing/ArticleBody';
@@ -7,7 +8,7 @@ import ShareButtons from '@/components/marketing/ShareButtons';
 import JsonLd from '@/components/seo/JsonLd';
 import { personId, studioId } from '@/lib/ai';
 import { articlePath, articles, plainTitle } from '@/lib/articles';
-import { pageMetadata, siteUrl, socialImage } from '@/lib/seo';
+import { pageMetadata, siteUrl } from '@/lib/seo';
 
 type PageProps = { params: { slug: string } };
 
@@ -28,6 +29,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
     description: article.description,
     path: articlePath(article),
     type: 'article',
+    image: article.cover,
   });
 }
 
@@ -50,7 +52,11 @@ export default function BlogArticlePage({ params }: PageProps) {
     datePublished: article.date,
     dateModified: article.date,
     inLanguage: 'it',
-    image: { '@type': 'ImageObject', url: `${siteUrl}${socialImage.url}` },
+    image: {
+      '@type': 'ImageObject',
+      url: `${siteUrl}${article.cover.url}`,
+      caption: article.cover.alt,
+    },
     author: { '@id': personId },
     publisher: { '@id': studioId },
     isPartOf: { '@type': 'Blog', '@id': `${siteUrl}/blog#blog`, name: 'Blog & News', url: `${siteUrl}/blog` },
@@ -78,6 +84,15 @@ export default function BlogArticlePage({ params }: PageProps) {
       </section>
 
       <article className="shell blog-article">
+        <figure className="blog-article__cover" data-reveal>
+          <Image
+            alt={article.cover.alt}
+            fill
+            sizes="(min-width: 800px) 760px, 100vw"
+            src={article.cover.url}
+          />
+        </figure>
+
         <ArticleBody markdown={article.body} />
 
         <aside className="blog-article__cta" data-reveal>

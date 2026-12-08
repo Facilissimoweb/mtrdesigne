@@ -1918,6 +1918,22 @@ body.menu-open .chat-widget {
   padding-bottom: 90px;
 }
 
+/* Copertina: la proporzione sta qui, non nei dati dell'articolo, così
+   sostituire l'immagine non richiede di aggiornare misure. */
+.blog-article__cover {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+}
+
+.blog-article__cover img {
+  object-fit: cover;
+}
+
 .blog-article__body {
   max-width: 760px;
   font-size: 1rem;
