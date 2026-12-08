@@ -33,17 +33,17 @@ export default function AboutPage() {
         <div className="about-copy" data-reveal>
           <h2>Piacere, sono Teresa.</h2>
           <p>
-            Mi occupo di comunicazione visiva e progetti digitali. Accompagno realtà e professionisti a costruire una presenza online coerente, partendo da identità e obiettivi prima dell'aspetto visivo.
+            Mi occupo di <strong>comunicazione visiva e progetti digitali</strong>. Accompagno realtà e professionisti a costruire una presenza online coerente, partendo da <strong>identità e obiettivi</strong> prima dell'aspetto visivo.
           </p>
           <p>
-            Formazione in Grafica Pubblicitaria e Laurea in Tecniche della Comunicazione Visiva (Accademia di Belle Arti di Macerata). Integro contenuto, forma e tecnologia, con attenzione a leggibilità e accessibilità.
+            Formazione in <strong>Grafica Pubblicitaria</strong> e Laurea in <strong>Tecniche della Comunicazione Visiva</strong> (Macerata). Integro contenuto, forma e tecnologia, con attenzione a <strong>leggibilità e accessibilità</strong>.
           </p>
           <div className="education-card">
             <strong>Formazione</strong>
             <span>Grafica Pubblicitaria · Laurea in Tecniche della Comunicazione Visiva, Accademia di Belle Arti di Macerata</span>
           </div>
           <p className="skill-summary">
-            Stack tecnico: UX/UI, architettura dell'informazione, HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS, WordPress, API REST, Node.js, Python, FastAPI, Supabase/PostgreSQL, SEO tecnica, Git, Vercel.
+            Stack: UX/UI, HTML, CSS, JS, TS, React, Next.js, Tailwind, WordPress, API, Node, Python, FastAPI, Supabase, SEO, Git, Vercel.
           </p>
         </div>
       </section>
