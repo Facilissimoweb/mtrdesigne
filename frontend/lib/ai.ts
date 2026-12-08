@@ -64,24 +64,42 @@ export const serviceCatalog = [
     description:
       'Messa a fuoco di obiettivi e priorità, architettura delle pagine e dei percorsi, wireframe e prototipo verificato su mobile e contrasti prima dello sviluppo.',
     outcome: 'Direzione chiara, mappa del sito e prototipo navigabile.',
+    price: 'da 150 €',
+  },
+  {
+    name: 'Landing page',
+    description:
+      'Pagina singola chiara e orientata all’azione per presentare un servizio o un’offerta e portare al contatto.',
+    outcome: 'Landing page online, pronta a raccogliere richieste.',
+    price: 'da 500 €',
   },
   {
     name: 'Siti web & web app su misura',
     description:
       'Siti e applicazioni web responsive, veloci e accessibili, con design costruito sull’identità del progetto, contenuti curati e basi di SEO.',
     outcome: 'Sito online e una formazione breve per gestirlo.',
+    price: 'da 1.500 €',
   },
   {
-    name: 'Formula “Sito Gestito” (WaaS)',
+    name: 'Formula “Sito Gestito”',
     description:
       'Formula in abbonamento che tiene il sito online senza pensieri tecnici: hosting, dominio, aggiornamenti, backup, modifiche periodiche e monitoraggio, con un referente unico.',
     outcome: 'Sito sempre in ordine, con attività e ore definite insieme.',
+    price: 'da 59 €/mese',
   },
   {
     name: 'Identità visiva & grafica',
     description:
       'Logo, palette, tipografia e regole d’uso, più i materiali digitali e stampati (biglietti, presentazioni, template social, firma email) applicati con coerenza.',
     outcome: 'Un piccolo manuale d’uso e i file pronti.',
+    price: 'da 600 €',
+  },
+  {
+    name: 'Gestione di siti e account CMS esistenti',
+    description:
+      'Gestione e manutenzione di siti e shop già online su WordPress, Shopify, Wix, Squarespace e altri CMS: aggiornamenti, backup, sicurezza e piccole modifiche.',
+    outcome: 'Sito o shop sempre in ordine, senza pensieri tecnici.',
+    price: 'da 79 €/mese',
   },
 ] as const;
 
@@ -123,7 +141,7 @@ const pages = [
     path: '/servizi',
     title: 'Servizi & Formule',
     description:
-      'Le quattro aree di lavoro: consulenza UX/UI, siti web e web app, formula Sito Gestito, identità visiva.',
+      'Le aree di lavoro: consulenza UX/UI, siti web e web app, formula Sito Gestito, identità visiva, gestione di siti e account CMS esistenti. Prezzi di partenza e prezzario.',
   },
   {
     path: '/sito-in-codice',
@@ -208,7 +226,7 @@ export function buildLlmsTxt(): string {
 
   lines.push('## Servizi', '');
   for (const service of serviceCatalog) {
-    lines.push(`### ${service.name}`, '', service.description, '', `In uscita: ${service.outcome}`, '');
+    lines.push(`### ${service.name}`, '', service.description, '', `Prezzo di partenza: ${service.price}`, '', `In uscita: ${service.outcome}`, '');
   }
   lines.push(`Tutti i servizi sono descritti in dettaglio su ${siteUrl}/servizi.`, '');
 

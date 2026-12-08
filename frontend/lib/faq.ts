@@ -32,7 +32,7 @@ export const faqQuestions = [
   {
     question: 'Quanto costa e quanto tempo serve?',
     answer:
-      'Costi e tempi dipendono da obiettivi, contenuti e complessità del progetto. Vengono definiti insieme dopo aver chiarito le esigenze; non ci sono tariffe o scadenze standard indicate sul sito.',
+      'Ogni servizio ha un prezzo di partenza indicato sul sito (pagina Servizi, sezione Prezzi). Costi e tempi finali dipendono da obiettivi, contenuti e complessità del progetto e vengono definiti insieme dopo aver chiarito le esigenze.',
   },
   {
     question: 'Le app dimostrative inviano ordini o dati?',

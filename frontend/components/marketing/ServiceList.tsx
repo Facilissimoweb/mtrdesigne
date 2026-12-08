@@ -1,21 +1,24 @@
 import Link from 'next/link';
 import { ReactNode } from 'react';
 
-type Service = {
+export type Service = {
   number: string;
   title: string;
   description: ReactNode;
+  summary: string;
   tag: string;
   audience: string;
   focus: { title: string; text: ReactNode }[];
   outcome: ReactNode;
+  price: string;
 };
 
-const services: Service[] = [
+export const services: Service[] = [
   {
     number: '01',
     title: 'Consulenza strategica & UX/UI',
     description: <>Mettiamo ordine nelle idee, definiamo le priorità e progettiamo percorsi digitali che siano <strong>intuitivi per le persone</strong> e utili per la tua attività.</>,
+    summary: 'Messa a fuoco, architettura delle pagine e prototipo verificato.',
     tag: 'Direzione e progettazione',
     audience: 'Per chi parte da un’idea o da un sito che non racconta più il proprio valore.',
     focus: [
@@ -33,11 +36,37 @@ const services: Service[] = [
       },
     ],
     outcome: 'Direzione chiara, mappa del sito e prototipo.',
+    price: 'da 150 €',
   },
   {
     number: '02',
+    title: 'Landing page',
+    description: <>Una pagina singola, <strong>chiara e orientata all’azione</strong>, per presentare un servizio o un’offerta e portare al contatto.</>,
+    summary: 'Una pagina con un solo obiettivo e modulo di contatto.',
+    tag: 'Pagina singola',
+    audience: 'Per chi vende un servizio preciso e vuole una pagina dove chi arriva chiede subito un preventivo.',
+    focus: [
+      {
+        title: 'Un solo obiettivo',
+        text: 'Messaggio, prova e invito all’azione in una pagina sola, senza dispersioni.',
+      },
+      {
+        title: 'Testi e struttura',
+        text: 'Contenuti scritti dopo il brief, pensati per Google e per le persone.',
+      },
+      {
+        title: 'Modulo di contatto',
+        text: 'Richieste tracciate, pronte da gestire.',
+      },
+    ],
+    outcome: 'Landing page online, pronta a raccogliere richieste.',
+    price: 'da 500 €',
+  },
+  {
+    number: '03',
     title: 'Siti web & web app su misura',
     description: <>Realizzo siti e applicazioni web <strong>responsive, veloci e accessibili</strong>. Ogni dettaglio, dai contenuti alla navigazione, lavora per raccontarti meglio.</>,
+    summary: 'Design su misura, responsive, veloce e accessibile.',
     tag: 'Progetto personalizzato',
     audience: 'Per chi vuole un sito costruito sulla propria identità, non su un template.',
     focus: [
@@ -55,11 +84,13 @@ const services: Service[] = [
       },
     ],
     outcome: 'Sito online e una formazione breve per gestirlo.',
+    price: 'da 1.500 €',
   },
   {
-    number: '03',
+    number: '04',
     title: 'Formula “Sito Gestito”',
     description: <>Una formula in abbonamento (WaaS) per avere il tuo sito online <strong>senza preoccuparti degli aspetti tecnici ricorrenti</strong>. La soluzione e le attività incluse si definiscono insieme.</>,
+    summary: 'Hosting, aggiornamenti, backup e modifiche periodiche inclusi.',
     tag: 'WaaS · Senza pensieri tecnici',
     audience: 'Per chi preferisce dedicarsi al proprio lavoro e lasciare a me la parte tecnica.',
     focus: [
@@ -77,11 +108,13 @@ const services: Service[] = [
       },
     ],
     outcome: 'Sito sempre in ordine, con attività e ore definite insieme.',
+    price: 'da 59 €/mese',
   },
   {
-    number: '04',
+    number: '05',
     title: 'Identità visiva & grafica',
     description: <>Costruiamo un <strong>linguaggio visivo coerente e riconoscibile</strong>: identità, materiali digitali e strumenti per comunicare con continuità.</>,
+    summary: 'Logo, palette, tipografia e materiali digitali.',
     tag: 'Identità e comunicazione',
     audience: 'Per chi vuole essere riconoscibile su ogni supporto, dal biglietto al sito.',
     focus: [
@@ -99,6 +132,31 @@ const services: Service[] = [
       },
     ],
     outcome: 'Un piccolo manuale d’uso e i file pronti.',
+    price: 'da 600 €',
+  },
+  {
+    number: '06',
+    title: 'Gestione di siti e account CMS esistenti',
+    description: <>Mi prendo cura di siti e shop già online su <strong>WordPress, Shopify, Wix, Squarespace e altri CMS</strong>: aggiornamenti, backup, sicurezza e piccole modifiche, così tu pensi solo ai contenuti.</>,
+    summary: 'WordPress, Shopify, Wix, Squarespace e altri CMS.',
+    tag: 'Manutenzione & gestione',
+    audience: 'Per chi ha già un sito o uno shop e vuole qualcuno che lo tenga in ordine e aggiornato.',
+    focus: [
+      {
+        title: 'Aggiornamenti e sicurezza',
+        text: 'Core, temi, plugin e dipendenze aggiornati, con backup prima di ogni intervento.',
+      },
+      {
+        title: 'Contenuti e modifiche',
+        text: 'Testi, foto, prodotti e pagine aggiornati dentro un monte ore concordato.',
+      },
+      {
+        title: 'Monitoraggio',
+        text: 'Controlli su link, prestazioni e uptime, con un referente unico per ogni richiesta.',
+      },
+    ],
+    outcome: 'Sito o shop sempre in ordine, senza pensieri tecnici.',
+    price: 'da 79 €/mese',
   },
 ];
 
@@ -133,6 +191,10 @@ export default function ServiceList() {
               ))}
             </ul>
             <div className="service-card__footer">
+              <p className="service-card__price">
+                <span>A partire da</span>
+                <strong>{service.price}</strong>
+              </p>
               <p className="service-card__outcome">
                 <span>In uscita</span>
                 {service.outcome}

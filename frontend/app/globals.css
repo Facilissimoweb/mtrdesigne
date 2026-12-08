@@ -2494,6 +2494,18 @@ body.menu-open .chat-widget {
   --card-soft: #e2ecea;
 }
 
+.service-card:nth-child(5) {
+  --card-accent: #7a6b8a;
+  --card-accent-deep: #5c4f6b;
+  --card-soft: #ece6f0;
+}
+
+.service-card:nth-child(6) {
+  --card-accent: #6b7a8a;
+  --card-accent-deep: #4f5c6b;
+  --card-soft: #e6ecf0;
+}
+
 .service-card::after {
   position: absolute;
   top: -95px;
@@ -2784,6 +2796,152 @@ body.menu-open .chat-widget {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+.service-card__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: var(--accent-soft, rgba(48, 45, 41, 0.06));
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.service-card__price span {
+  color: var(--card-accent-deep);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.service-card__price strong {
+  font-size: 0.95rem;
+}
+
+.pricing-table {
+  display: grid;
+  gap: 28px;
+  padding: 32px;
+  border: 1px solid rgba(48, 45, 41, 0.1);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(165deg, #fffdf8 0%, #fbf7f0 100%);
+  box-shadow: 0 14px 30px -26px rgba(48, 45, 41, 0.55);
+}
+
+.pricing-table__intro h3 {
+  margin: 6px 0 10px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+}
+
+.pricing-table__intro p {
+  max-width: 640px;
+  color: var(--muted);
+}
+
+.pricing-table__list {
+  display: grid;
+  gap: 12px;
+}
+
+.pricing-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md, 12px);
+  background: var(--card-soft, rgba(48, 45, 41, 0.04));
+  border: 1px solid rgba(48, 45, 41, 0.08);
+}
+
+.pricing-row__main h4 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.pricing-row__main p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.pricing-row__price {
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.pricing-table__addons {
+  padding-top: 8px;
+  border-top: 1px dashed rgba(48, 45, 41, 0.16);
+}
+
+.pricing-table__addons h4 {
+  margin: 0 0 6px;
+}
+
+.pricing-table__addons-note {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.pricing-addons {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.pricing-addons li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(48, 45, 41, 0.03);
+  font-size: 0.88rem;
+}
+
+.pricing-addons strong {
+  color: var(--card-accent-deep, var(--ink));
+}
+
+.pricing-table__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.pricing-table__footer p {
+  margin: 0;
+  max-width: 520px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 640px) {
+  .pricing-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pricing-table__footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 .service-card__cta {
