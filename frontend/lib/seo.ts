@@ -25,10 +25,13 @@ type PageSeo = {
  * derivano dagli stessi valori, così non restano disallineati.
  */
 export function pageMetadata({ title, description, path, type = 'website' }: PageSeo): Metadata {
-  const fullTitle = `${title} | ${siteName}`;
+  // Il punto finale appartiene al testo della pagina, non al tag <title>:
+  // prima del nome del sito non aggiunge nulla e si legge come un refuso.
+  const titleTag = title.replace(/\.$/, '');
+  const fullTitle = `${titleTag} | ${siteName}`;
 
   return {
-    title,
+    title: titleTag,
     description,
     alternates: { canonical: path },
     openGraph: {
