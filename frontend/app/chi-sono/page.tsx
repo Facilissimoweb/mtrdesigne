@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import DeliveryComparison from '@/components/marketing/DeliveryComparison';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -34,15 +33,18 @@ export default function AboutPage() {
         <div className="about-copy" data-reveal>
           <h2>Piacere, sono Teresa.</h2>
           <p>
-            Mi occupo di comunicazione visiva e progetti digitali, accompagnando ogni realtà a trovare il proprio modo di stare online. <strong>Mi interessa capire cosa rende speciale un progetto</strong>, prima ancora di decidere come farlo apparire.
+            Mi occupo di comunicazione visiva e progetti digitali. Accompagno realtà e professionisti a costruire una presenza online coerente, partendo da identità e obiettivi prima dell'aspetto visivo.
           </p>
           <p>
-            Il mio percorso parte dalla Grafica Pubblicitaria e prosegue con la Laurea in Tecniche della Comunicazione Visiva all’Accademia di Belle Arti di Macerata. <strong>Formazione e curiosità mi aiutano a tenere insieme contenuto, forma e tecnologia.</strong>
+            Formazione in Grafica Pubblicitaria e Laurea in Tecniche della Comunicazione Visiva (Accademia di Belle Arti di Macerata). Integro contenuto, forma e tecnologia, con attenzione a leggibilità e accessibilità.
           </p>
           <div className="education-card">
-            <strong>Formazione visiva, sguardo aperto</strong>
+            <strong>Formazione</strong>
             <span>Grafica Pubblicitaria · Laurea in Tecniche della Comunicazione Visiva, Accademia di Belle Arti di Macerata</span>
           </div>
+          <p className="skill-summary">
+            Stack tecnico: UX/UI, architettura dell'informazione, HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS, WordPress, API REST, Node.js, Python, FastAPI, Supabase/PostgreSQL, SEO tecnica, Git, Vercel.
+          </p>
         </div>
       </section>
 
@@ -146,15 +148,6 @@ export default function AboutPage() {
             </article>
           </div>
 
-          <DeliveryComparison
-            footerText="In entrambi i casi il sito nasce su misura: cambia solo chi se ne prende cura dopo la consegna."
-            intro={
-              <>
-                Lo stesso progetto curato, con due formule di consegna: <strong>continui ad appoggiarti a me</strong> per la parte tecnica, oppure <strong>entri in possesso del progetto</strong> e lo porti con te.
-              </>
-            }
-            link={{ href: '/servizi', label: 'Confronta le formule' }}
-          />
         </div>
       </section>
 
