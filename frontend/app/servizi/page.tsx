@@ -1,14 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import DeliveryComparison from '@/components/marketing/DeliveryComparison';
-import PricingTable from '@/components/marketing/PricingTable';
 import ServiceList from '@/components/marketing/ServiceList';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'Servizi & Formule',
   description:
-    'Consulenza UX/UI, siti web e web app su misura, formula Sito Gestito, identità visiva e gestione di siti CMS esistenti. Prezzi di partenza e prezzario.',
+    'Consulenza UX/UI, siti web e web app su misura, formula Sito Gestito, identità visiva e gestione di siti CMS esistenti. Prezzi di partenza.',
   path: '/servizi',
 });
 
@@ -25,26 +23,6 @@ export default function ServicesPage() {
 
       <section className="shell service-section" aria-label="Servizi disponibili">
         <ServiceList />
-        <DeliveryComparison
-          intro={
-            <>
-              Il progetto è sempre su misura: la differenza è in <strong>cosa resta a me dopo la consegna</strong>. Con il Sito Gestito non devi pensare alla parte tecnica; con la consegna in codice ricevi repository e deploy, e da lì gestisci tu o chi preferisci.
-            </>
-          }
-        />
-      </section>
-
-      <section className="shell section" id="prezzi" aria-label="Prezzi">
-        <div className="section-heading" data-reveal>
-          <div>
-            <span className="eyebrow">Prezzi</span>
-            <h2 className="section-title">Prezzi chiari, <em>preventivo su misura.</em></h2>
-          </div>
-          <p className="section-heading__aside">
-            I valori sono <strong>prezzi di partenza</strong>: il totale e cosa è incluso arrivano nel preventivo scritto, prima di decidere.
-          </p>
-        </div>
-        <PricingTable />
       </section>
 
       <section className="shell service-note" data-reveal>
