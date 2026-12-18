@@ -3,6 +3,7 @@ import Link from 'next/link';
 import FaqAccordion from '@/components/marketing/FaqAccordion';
 import ProjectShowcase from '@/components/marketing/ProjectShowcase';
 import Pillars from '@/components/marketing/Pillars';
+import { homeGallery } from '@/lib/home-gallery';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -58,11 +59,11 @@ export default function Home() {
                 sizes="(min-width: 900px) 42vw, (min-width: 700px) 38vw, 100vw"
                 src="/images/hero-designer.png"
               />
-              <div aria-hidden="true" className="hero-art__signature">
-                <div className="hero-art__signature-copy">
-                  <span className="hero-art__signature-name">M. Teresa Rogani</span>
-                  <span className="hero-art__signature-motto">Umanesimo Digitale</span>
-                </div>
+            </div>
+            <div aria-hidden="true" className="hero-art__signature">
+              <div className="hero-art__signature-copy">
+                <span className="hero-art__signature-name">M. Teresa Rogani</span>
+                <span className="hero-art__signature-motto">Umanesimo Digitale</span>
               </div>
             </div>
             <div aria-hidden="true" className="hero-chips">
@@ -107,6 +108,33 @@ export default function Home() {
             </div>
           </div>
           <ProjectShowcase />
+        </div>
+      </section>
+
+      <section className="section section--border">
+        <div className="shell">
+          <div className="section-heading" data-reveal>
+            <div>
+              <span className="eyebrow">Lo studio</span>
+              <h2 className="section-title">Il lavoro, <em>da vicino.</em></h2>
+            </div>
+            <p className="section-heading__aside">
+              <strong>Immagini dal laboratorio.</strong> Spazio a foto, progetti e dettagli del metodo di lavoro.
+            </p>
+          </div>
+          <div className="home-gallery">
+            {homeGallery.map((photo) => (
+              <figure className="home-gallery__item" data-reveal key={photo.src}>
+                <Image
+                  alt={photo.alt}
+                  className="home-gallery__image"
+                  fill
+                  sizes="(min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw"
+                  src={photo.src}
+                />
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 

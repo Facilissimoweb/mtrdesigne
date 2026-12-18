@@ -841,15 +841,15 @@ body.menu-open .chat-widget {
 }
 
 .hero-art__signature {
-  position: absolute;
+  position: relative;
   z-index: 3;
   display: flex;
-  max-width: calc(100% - 24px);
+  width: fit-content;
+  max-width: 100%;
   align-items: center;
   gap: 8px;
-  padding: 7px 11px;
-  right: 16px;
-  bottom: 16px;
+  margin: 34px auto 0;
+  padding: 10px 16px;
   border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.88);
@@ -865,6 +865,41 @@ body.menu-open .chat-widget {
   min-width: 0;
   flex-direction: column;
   gap: 3px;
+}
+
+.home-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.home-gallery__item {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  border: 1px solid rgba(9, 9, 11, 0.08);
+  border-radius: 22px;
+  background: var(--surface-muted);
+  box-shadow: 0 24px 48px -34px rgba(30, 27, 75, 0.45);
+}
+
+.home-gallery__image {
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 899px) {
+  .home-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 599px) {
+  .home-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .hero-art__signature-name {
@@ -5038,9 +5073,8 @@ summary::marker {
   }
 
   .hero-art__signature {
-    right: 10px;
-    bottom: 10px;
-    padding: 6px 9px;
+    margin-top: 26px;
+    padding: 8px 12px;
   }
 
   .page-intro__orb {
