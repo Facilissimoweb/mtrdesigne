@@ -16,18 +16,18 @@ export default function AboutPage() {
       <PageHero
         copy={<>Credo in una tecnologia che <strong>avvicina, semplifica e lascia spazio alle persone</strong>. Per questo unisco sensibilità visiva e pensiero progettuale.</>}
         eyebrow="Chi sono & Metodo"
-        image={{ src: '/images/mtr-hero.jpg', priority: true }}
+        image={{ src: '/images/pages/chi-sono-hero.png', priority: true }}
         title={<>Progetto il digitale con <em>sguardo umano.</em></>}
       />
 
       <section className="shell about-layout">
         <div className="about-art" data-reveal>
           <Image
-            alt="Pennelli e colori su una tavolozza, strumenti per il lavoro di identità visiva"
+            alt="Schizzi di logo, palette colori e linee guida di un progetto di identità visiva"
             className="about-art__image"
             fill
             sizes="(min-width: 700px) 40vw, 100vw"
-            src="/images/visual-design-studio.webp"
+            src="/images/pages/chi-sono-about.png"
           />
         </div>
         <div className="about-copy" data-reveal>

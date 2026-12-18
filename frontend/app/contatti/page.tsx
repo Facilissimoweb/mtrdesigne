@@ -17,18 +17,18 @@ export default function ContactPage() {
       <PageHero
         copy={<>Hai un’idea, una domanda o vuoi capire da dove partire? <strong>Raccontamela: ogni buon progetto comincia con un confronto.</strong></>}
         eyebrow="Parliamone / Contatti"
-        image={{ src: '/images/creative-workspace.webp', priority: true }}
+        image={{ src: '/images/pages/contatti-hero.png', priority: true }}
         title={<>Il prossimo progetto potrebbe <em>iniziare qui.</em></>}
       />
       <section className="shell contact-layout">
         <aside className="contact-details" data-reveal>
           <Image
-            alt="Pennino su un foglio durante la pianificazione di un progetto"
+            alt="Tablet con un'interfaccia di messaggistica e contatto"
             className="contact-details__image"
-            height={700}
+            height={880}
             sizes="(min-width: 900px) 30vw, 100vw"
-            src="/images/project-planning.webp"
-            width={1000}
+            src="/images/pages/contatti-note.png"
+            width={1184}
           />
           <div className="contact-details__content">
             <h2>Una prima chiacchierata, senza impegno.</h2>
