@@ -52,11 +52,11 @@ export default function Home() {
             <span aria-hidden="true" className="hero-art__ring" />
             <div className="hero-art">
               <Image
-                alt="Scrivania di lavoro con laptop, appunti e bozzetti di progettazione"
+                alt="Designer sorridente con grembiule viola mostra un sito web sul tablet nel suo laboratorio di sartoria"
                 className="hero-art__image"
                 fill
                 sizes="(min-width: 900px) 42vw, (min-width: 700px) 38vw, 100vw"
-                src="/images/mtr-hero.jpg"
+                src="/images/hero-designer.png"
               />
               <div aria-hidden="true" className="hero-art__signature">
                 <div className="hero-art__signature-copy">
