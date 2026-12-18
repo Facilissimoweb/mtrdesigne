@@ -1686,7 +1686,7 @@ body.menu-open .chat-widget {
 }
 
 summary::marker {
-  color: var(--sun-deep);
+  color: var(--coral);
 }
 
 .faq-item {
@@ -1742,7 +1742,7 @@ summary::marker {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--sun-deep);
+  background: var(--coral);
   transform: translateY(-50%);
 }
 
@@ -4345,8 +4345,7 @@ summary::marker {
     linear-gradient(168deg, #ffffff 0%, #fffdf2 100%);
 }
 
-.faq-item:hover,
-.faq-item[open] {
+.faq-item:hover {
   border-color: rgba(230, 189, 31, 0.85);
   border-left-color: var(--sun-deep);
   box-shadow:
@@ -4356,10 +4355,16 @@ summary::marker {
 }
 
 .faq-item[open] {
+  border-color: #c7d2fe;
+  border-left-color: var(--coral);
   background:
     radial-gradient(120% 100% at 0% 0%, rgba(255, 255, 255, 0.9), transparent 55%),
     var(--grain),
-    linear-gradient(168deg, #fffdf2 0%, #fff1b8 100%);
+    linear-gradient(168deg, #f7f7ff 0%, #e6e8fb 100%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 2px rgba(9, 9, 11, 0.04),
+    0 18px 38px -26px rgba(79, 70, 229, 0.4);
 }
 
 .service-card {
