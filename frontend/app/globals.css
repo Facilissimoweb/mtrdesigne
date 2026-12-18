@@ -14,6 +14,8 @@
   --accent-soft: #eef2ff;
   --coral: #4f46e5;
   --coral-deep: #4338ca;
+  --sun: #fad643;
+  --sun-deep: #a16207;
   --sage: #6366f1;
   --surface: #ffffff;
   --surface-muted: #fafafa;
@@ -119,7 +121,7 @@ textarea:focus-visible {
 }
 
 ::selection {
-  background: var(--accent);
+  background: rgba(250, 214, 67, 0.55);
   color: var(--ink);
 }
 
@@ -178,7 +180,7 @@ textarea:focus-visible {
   content: '';
   width: 6px;
   height: 6px;
-  background: var(--coral);
+  background: var(--sun-deep);
 }
 
 .display-title {
@@ -500,7 +502,7 @@ textarea:focus-visible {
   --nav-line: rgba(255, 255, 255, 0.12);
   --nav-text: rgba(255, 255, 255, 0.7);
   --nav-text-strong: #ffffff;
-  --nav-accent: #a5b4fc;
+  --nav-accent: var(--sun);
   position: sticky;
   top: 0;
   z-index: 20;
@@ -1211,7 +1213,10 @@ body.menu-open .chat-widget {
   color: var(--paper);
   padding: 52px 28px;
   border-radius: 28px;
-  background: radial-gradient(ellipse 60% 80% at 85% 10%, rgba(99, 102, 241, 0.4), transparent 60%), #09090b;
+  background:
+    radial-gradient(ellipse 45% 65% at 100% 100%, rgba(250, 214, 67, 0.16), transparent 62%),
+    radial-gradient(ellipse 60% 80% at 85% 10%, rgba(99, 102, 241, 0.4), transparent 60%),
+    #09090b;
   box-shadow: 0 32px 70px -40px rgba(9, 9, 11, 0.6);
 }
 
@@ -1221,9 +1226,9 @@ body.menu-open .chat-widget {
   right: -95px;
   width: 250px;
   height: 250px;
-  border: 1px solid rgba(247, 244, 238, 0.2);
+  border: 1px solid rgba(250, 214, 67, 0.3);
   border-radius: 50%;
-  box-shadow: 0 0 0 35px rgba(247, 244, 238, 0.04), 0 0 0 70px rgba(247, 244, 238, 0.03);
+  box-shadow: 0 0 0 35px rgba(250, 214, 67, 0.06), 0 0 0 70px rgba(250, 214, 67, 0.04);
   content: '';
 }
 
@@ -1237,6 +1242,10 @@ body.menu-open .chat-widget {
   border-color: rgba(255, 255, 255, 0.18);
   background: rgba(255, 255, 255, 0.06);
   color: #e4e4e7;
+}
+
+.cta-panel .eyebrow::before {
+  background: var(--sun);
 }
 
 .cta-panel h2 {
@@ -1271,7 +1280,7 @@ body.menu-open .chat-widget {
 }
 
 .site-footer :focus-visible {
-  outline-color: #a5b4fc;
+  outline-color: var(--sun);
 }
 
 .footer-wrap {
@@ -1313,8 +1322,8 @@ body.menu-open .chat-widget {
   height: 8px;
   flex: 0 0 auto;
   border-radius: 50%;
-  background: #818cf8;
-  box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.25);
+  background: var(--sun);
+  box-shadow: 0 0 0 4px rgba(250, 214, 67, 0.25);
   content: '';
 }
 
@@ -1332,7 +1341,7 @@ body.menu-open .chat-widget {
 .footer-title em {
   font-weight: 800;
   font-style: normal;
-  color: #a5b4fc;
+  color: var(--sun);
 }
 
 .footer-copy {
@@ -1369,9 +1378,9 @@ body.menu-open .chat-widget {
 
 .footer-cta:hover {
   transform: translateY(-3px);
-  background: #a5b4fc;
+  background: var(--sun);
   color: #09090b;
-  box-shadow: 0 20px 38px -16px rgba(129, 140, 248, 0.9);
+  box-shadow: 0 20px 38px -16px rgba(250, 214, 67, 0.6);
 }
 
 .footer-whatsapp {
@@ -4376,6 +4385,7 @@ summary::marker {
   --cta-bg: url('/images/backgrounds/cta-bg.webp');
   background:
     linear-gradient(100deg, rgba(9, 9, 11, 0.96) 0%, rgba(9, 9, 11, 0.88) 46%, rgba(9, 9, 11, 0.6) 100%),
+    radial-gradient(ellipse 45% 65% at 100% 100%, rgba(250, 214, 67, 0.18), transparent 62%),
     radial-gradient(ellipse 60% 80% at 85% 10%, rgba(99, 102, 241, 0.45), rgba(99, 102, 241, 0) 60%),
     var(--grain),
     var(--cta-bg) right center / cover no-repeat,
@@ -4766,6 +4776,11 @@ summary::marker {
   left: -26px;
 }
 
+.hero-chip--strategy .hero-chip__dot {
+  background: linear-gradient(135deg, var(--sun), var(--sun-deep));
+  box-shadow: 0 0 0 4px rgba(250, 214, 67, 0.22);
+}
+
 .hero-chip--design {
   top: 12%;
   right: -14px;
@@ -4853,7 +4868,7 @@ summary::marker {
   }
 
   .hero .eyebrow::before {
-    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45);
+    box-shadow: 0 0 0 0 rgba(250, 214, 67, 0.55);
     animation: hero-dot-pulse 2.6s ease-out infinite;
   }
 }
@@ -5220,7 +5235,7 @@ summary::marker {
   }
 
   .hero .eyebrow::before {
-    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45);
+    box-shadow: 0 0 0 0 rgba(250, 214, 67, 0.55);
   }
 
   .hero .eyebrow,
