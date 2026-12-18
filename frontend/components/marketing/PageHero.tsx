@@ -23,6 +23,12 @@ export default function PageHero({ eyebrow, title, copy, image }: PageHeroProps)
       className={`shell page-intro${image ? ' page-intro--with-art' : ' page-intro--pattern'}`}
       data-reveal
     >
+      <div aria-hidden="true" className="page-intro__shapes">
+        <span className="page-intro__orb" />
+        <span className="page-intro__ring" />
+        <span className="page-intro__plus page-intro__plus--a" />
+        <span className="page-intro__plus page-intro__plus--b" />
+      </div>
       <div className="page-intro__body">
         <span className="eyebrow">{eyebrow}</span>
         <h1 className="display-title">{title}</h1>

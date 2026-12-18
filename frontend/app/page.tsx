@@ -16,6 +16,18 @@ export default function Home() {
   return (
     <>
       <section className="hero">
+        <div aria-hidden="true" className="hero-stage">
+          <span className="hero-shape hero-shape--orb" />
+          <span className="hero-shape hero-shape--ring" />
+          <span className="hero-shape hero-shape--square" />
+          <span className="hero-shape hero-shape--square hero-shape--square-alt" />
+          <span className="hero-shape hero-shape--pill" />
+          <span className="hero-shape hero-shape--plus hero-shape--plus-a" />
+          <span className="hero-shape hero-shape--plus hero-shape--plus-b" />
+          <span className="hero-shape hero-shape--plus hero-shape--plus-c" />
+          <span className="hero-shape hero-shape--dot hero-shape--dot-a" />
+          <span className="hero-shape hero-shape--dot hero-shape--dot-b" />
+        </div>
         <div className="shell hero__grid">
           <div className="hero__content" data-reveal>
             <div className="hero-brand">
@@ -51,26 +63,45 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="hero-art" data-reveal>
-            <Image
-              alt="Scrivania di lavoro con laptop, appunti e bozzetti di progettazione"
-              className="hero-art__image"
-              fill
-              sizes="(min-width: 900px) 42vw, (min-width: 700px) 38vw, 100vw"
-              src="/images/mtr-hero.jpg"
-            />
-            <div aria-hidden="true" className="hero-art__signature">
+          <div className="hero-art-wrap" data-reveal>
+            <span aria-hidden="true" className="hero-art__frame" />
+            <span aria-hidden="true" className="hero-art__sphere" />
+            <span aria-hidden="true" className="hero-art__ring" />
+            <div className="hero-art">
               <Image
-                alt=""
-                className="hero-art__signature-logo"
-                height={30}
-                src="/mtrdesign-symbol.png"
-                width={30}
+                alt="Scrivania di lavoro con laptop, appunti e bozzetti di progettazione"
+                className="hero-art__image"
+                fill
+                sizes="(min-width: 900px) 42vw, (min-width: 700px) 38vw, 100vw"
+                src="/images/mtr-hero.jpg"
               />
-              <div className="hero-art__signature-copy">
-                <span className="hero-art__signature-name">M. Teresa Rogani</span>
-                <span className="hero-art__signature-motto">Umanesimo Digitale</span>
+              <div aria-hidden="true" className="hero-art__signature">
+                <Image
+                  alt=""
+                  className="hero-art__signature-logo"
+                  height={30}
+                  src="/mtrdesign-symbol.png"
+                  width={30}
+                />
+                <div className="hero-art__signature-copy">
+                  <span className="hero-art__signature-name">M. Teresa Rogani</span>
+                  <span className="hero-art__signature-motto">Umanesimo Digitale</span>
+                </div>
               </div>
+            </div>
+            <div aria-hidden="true" className="hero-chips">
+              <span className="hero-chip hero-chip--strategy">
+                <span className="hero-chip__dot" />
+                Strategia
+              </span>
+              <span className="hero-chip hero-chip--design">
+                <span className="hero-chip__dot" />
+                Design
+              </span>
+              <span className="hero-chip hero-chip--code">
+                <span className="hero-chip__dot" />
+                Codice
+              </span>
             </div>
           </div>
         </div>
