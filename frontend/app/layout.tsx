@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Fraunces, Inter } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import ChatWidget from '@/components/marketing/ChatWidget';
 import { CookieConsentProvider } from '@/components/marketing/CookieConsent';
 import ScrollReveal from '@/components/marketing/ScrollReveal';
@@ -26,10 +26,9 @@ import {
 import { siteDescription, siteName, siteTitle, siteUrl, socialImage } from '@/lib/seo';
 import './globals.css';
 
-const display = Fraunces({
+const display = Inter({
   subsets: ['latin'],
   display: 'swap',
-  style: ['normal', 'italic'],
   variable: '--font-display',
 });
 
