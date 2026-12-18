@@ -19,14 +19,8 @@ export default function Home() {
         <div aria-hidden="true" className="hero-stage">
           <span className="hero-shape hero-shape--orb" />
           <span className="hero-shape hero-shape--ring" />
-          <span className="hero-shape hero-shape--square" />
-          <span className="hero-shape hero-shape--square hero-shape--square-alt" />
-          <span className="hero-shape hero-shape--pill" />
           <span className="hero-shape hero-shape--plus hero-shape--plus-a" />
           <span className="hero-shape hero-shape--plus hero-shape--plus-b" />
-          <span className="hero-shape hero-shape--plus hero-shape--plus-c" />
-          <span className="hero-shape hero-shape--dot hero-shape--dot-a" />
-          <span className="hero-shape hero-shape--dot hero-shape--dot-b" />
         </div>
         <div className="shell hero__grid">
           <div className="hero__content" data-reveal>
@@ -116,21 +110,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="shell section">
-        <div className="cta-panel" data-reveal>
-          <div className="cta-panel__content">
-            <span className="eyebrow">Hai un’idea in mente?</span>
-            <h2>Facciamole spazio, insieme.</h2>
-            <p>
-              Partiamo da una chiacchierata senza impegno: <strong>mettiamo a fuoco le tue esigenze</strong> e capiamo quale strada può funzionare.
-            </p>
-            <Link className="button-link button-link--light" href="/contatti">
-              Richiedi una consulenza <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
       <section className="section section--border">
         <div className="shell">
           <div className="section-heading" data-reveal>
@@ -144,6 +123,21 @@ export default function Home() {
           </div>
           <div aria-label="Domande frequenti" className="faq-list faq-list--home">
             <FaqAccordion grouped={true} />
+          </div>
+        </div>
+      </section>
+
+      <section className="shell section">
+        <div className="cta-panel" data-reveal>
+          <div className="cta-panel__content">
+            <span className="eyebrow">Hai un’idea in mente?</span>
+            <h2>Facciamole spazio, insieme.</h2>
+            <p>
+              Partiamo da una chiacchierata senza impegno: <strong>mettiamo a fuoco le tue esigenze</strong> e capiamo quale strada può funzionare.
+            </p>
+            <Link className="button-link button-link--light" href="/contatti">
+              Richiedi una consulenza <span aria-hidden="true">↗</span>
+            </Link>
           </div>
         </div>
       </section>
