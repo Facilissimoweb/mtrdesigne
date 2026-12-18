@@ -612,7 +612,7 @@ textarea:focus-visible {
 */
 
 .site-header {
-  --nav-bg: #4f46e5;
+  --nav-bg: #3730a3;
   --nav-line: rgba(255, 255, 255, 0.2);
   --nav-text: rgba(255, 255, 255, 0.82);
   --nav-text-strong: #ffffff;
@@ -624,7 +624,7 @@ textarea:focus-visible {
   backdrop-filter: blur(16px) saturate(140%);
   transition: background 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
   border-bottom: 1px solid var(--nav-line);
-  background: rgba(79, 70, 229, 0.96);
+  background: rgba(55, 48, 163, 0.96);
   color: var(--nav-text-strong);
   box-shadow: none;
 }
@@ -634,7 +634,7 @@ textarea:focus-visible {
 }
 
 .site-header--scrolled {
-  background: rgba(67, 56, 202, 0.98);
+  background: rgba(49, 46, 129, 0.98);
   box-shadow: 0 14px 34px -22px rgba(30, 27, 75, 0.7);
 }
 
@@ -668,6 +668,13 @@ textarea:focus-visible {
   flex-direction: column;
   gap: 3px;
   white-space: nowrap;
+}
+
+.site-header__logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
 }
 
 .brand small {
@@ -1143,6 +1150,14 @@ body.menu-open .chat-widget {
   text-align: left;
 }
 
+.hero-brand__logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  object-fit: cover;
+  margin-bottom: 8px;
+}
+
 .hero-brand__name {
   font-family: var(--font-sans), Inter, system-ui, sans-serif;
   font-size: 1.05rem;
@@ -1525,7 +1540,7 @@ body.menu-open .chat-widget {
   background:
     radial-gradient(circle 180px at 92% 12%, rgba(255, 255, 255, 0.1), transparent 70%),
     radial-gradient(ellipse 45% 65% at 100% 100%, rgba(250, 214, 67, 0.18), transparent 62%),
-    #4f46e5;
+    #3730a3;
   color: #fff;
 }
 
@@ -1736,7 +1751,13 @@ body.menu-open .chat-widget {
   align-items: center;
   justify-content: space-between;
   gap: 12px 24px;
-  padding-top: 24px;
+}
+
+.footer-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
 }
 
 .footer-credit {
@@ -1787,25 +1808,6 @@ body.menu-open .chat-widget {
   color: var(--ink);
 }
 
-.reading-preferences-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  line-height: 1;
-}
-
-.reading-preferences-button svg {
-  display: block;
-}
-
-.nav-reading-button {
-  display: none;
-}
 
 .site-footer .cookie-preferences-button:hover {
   color: #fff;
@@ -1839,6 +1841,16 @@ body.menu-open .chat-widget {
 
 .cookie-banner__brand {
   margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cookie-banner__logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: cover;
 }
 
 .cookie-banner__copy p {
@@ -3435,28 +3447,7 @@ summary::marker {
 
   .menu-toggle {
     display: none;
-  }
-
-  .nav-reading-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border: 1px solid var(--nav-line);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--nav-text-strong);
-    cursor: pointer;
-    transition: background 160ms ease, border-color 160ms ease;
-  }
-
-  .nav-reading-button:hover,
-  .nav-reading-button:focus-visible {
-    background: rgba(255, 255, 255, 0.16);
-    border-color: rgba(255, 255, 255, 0.35);
-  }
-}
+  }}
 
 .visually-hidden {
   position: absolute;

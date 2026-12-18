@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { createWhatsAppLink, PHONE_LINK } from '@/lib/contact';
 import { CookiePreferencesButton } from './CookieConsent';
@@ -75,6 +76,13 @@ export default function SiteFooter() {
           </nav>
         </div>
         <div className="footer-bottom">
+          <Image
+            alt="Logo M. Teresa Rogani"
+            className="footer-logo"
+            height={56}
+            src="/images/brand/logo-tipo.webp"
+            width={56}
+          />
           <p className="footer-credit">
             © {new Date().getFullYear()} M. Teresa Rogani · Web Designer &amp; AI Developer
           </p>

@@ -29,6 +29,14 @@ export default function Home() {
           <div className="hero__content" data-reveal>
             <div className="hero-brand">
               <div className="hero-brand__copy">
+                <Image
+                  alt="Logo M. Teresa Rogani"
+                  className="hero-brand__logo"
+                  height={72}
+                  priority
+                  src="/images/brand/logo-tipo.webp"
+                  width={72}
+                />
                 <span className="hero-brand__name">M. Teresa Rogani</span>
                 <span className="hero-brand__role">Web Designer & AI Developer</span>
                 <span aria-hidden="true" className="hero-brand__divider" />

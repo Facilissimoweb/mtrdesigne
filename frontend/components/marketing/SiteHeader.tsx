@@ -1,10 +1,10 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { createWhatsAppLink, PHONE_LINK } from '@/lib/contact';
-import ReadingPreferencesButton from './ReadingPreferencesButton';
 
 const links = [
   { href: '/', label: 'Home' },
@@ -66,6 +66,14 @@ export default function SiteHeader() {
     <header className={`site-header${menuOpen ? ' site-header--menu-open' : ''}${scrolled ? ' site-header--scrolled' : ''}`}>
       <div className="shell nav-wrap">
         <Link className="brand site-header__brand" href="/" onClick={closeMenu}>
+          <Image
+            alt="Logo M. Teresa Rogani"
+            className="site-header__logo"
+            height={48}
+            priority
+            src="/images/brand/logo-tipo.webp"
+            width={48}
+          />
           <span className="site-header__brand-text">
             M. Teresa Rogani
             <small>Web Designer & AI Developer</small>
@@ -118,11 +126,9 @@ export default function SiteHeader() {
             <a href={whatsappHref} rel="noopener noreferrer" target="_blank">
               WhatsApp <span aria-hidden="true">↗</span>
             </a>
-            <ReadingPreferencesButton onOpen={closeMenu} />
-          </div>
+            </div>
         </nav>
-        <ReadingPreferencesButton className="nav-reading-button" onOpen={closeMenu} />
-      </div>
+        </div>
     </header>
   );
 }

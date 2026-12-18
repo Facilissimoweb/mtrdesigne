@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
@@ -102,10 +103,19 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
       {bannerOpen && (
         <aside aria-label="Preferenze cookie" className="cookie-banner" role="region">
           <div className="cookie-banner__copy">
-            <div className="brand cookie-banner__brand">
-              M. Teresa Rogani
-              <small>Web Designer &amp; AI Developer</small>
-            </div>
+                          <div className="brand cookie-banner__brand">
+                <Image
+                  alt="Logo M. Teresa Rogani"
+                  className="cookie-banner__logo"
+                  height={40}
+                  src="/images/brand/logo-tipo.webp"
+                  width={40}
+                />
+                <span>
+                  M. Teresa Rogani
+                  <small>Web Designer &amp; AI Developer</small>
+                </span>
+              </div>
             <h2>Le tue preferenze cookie</h2>
             <p>
               Le pagine locali sono sempre disponibili. Il consenso viene richiesto solo per anteprime ospitate
