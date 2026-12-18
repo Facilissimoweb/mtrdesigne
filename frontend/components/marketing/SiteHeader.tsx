@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import ReadingPreferencesButton from './ReadingPreferencesButton';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { createWhatsAppLink, PHONE_LINK } from '@/lib/contact';
@@ -126,8 +127,10 @@ export default function SiteHeader() {
             <a href={whatsappHref} rel="noopener noreferrer" target="_blank">
               WhatsApp <span aria-hidden="true">↗</span>
             </a>
+            <ReadingPreferencesButton onOpen={closeMenu} />
             </div>
         </nav>
+        <ReadingPreferencesButton className="nav-reading-button" onOpen={closeMenu} />
         </div>
     </header>
   );

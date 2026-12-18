@@ -514,23 +514,6 @@ export default function ChatWidget() {
       </section>
       <div className="chat-widget__tools">
         <button
-          aria-controls="reading-panel"
-          aria-expanded={isReadingOpen}
-          aria-label={isReadingOpen ? 'Chiudi le opzioni di lettura' : 'Apri le opzioni di lettura facilitata'}
-          className="chat-widget__toggle chat-widget__toggle--utility"
-          onClick={() => {
-            setIsReadingOpen((open) => !open);
-            setIsOpen(false);
-          }}
-          type="button"
-        >
-          <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
-            <circle cx="12" cy="4.2" r="1.9" stroke="currentColor" strokeWidth="1.6" />
-            <path d="M4 8.4c2.5.9 5.1 1.4 8 1.4s5.5-.5 8-1.4" stroke="currentColor" strokeLinecap="round" strokeWidth="1.6" />
-            <path d="M12 9.8v4.2m0 0-3 6.2m3-6.2 3 6.2" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" />
-          </svg>
-        </button>
-        <button
           aria-controls="groq-chat-panel"
           aria-expanded={isOpen}
           aria-label={isOpen ? 'Chiudi la chat' : 'Apri la chat'}

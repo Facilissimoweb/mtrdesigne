@@ -1855,6 +1855,31 @@ body.menu-open .chat-widget {
   gap: 10px;
 }
 
+.reading-preferences-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sun);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.reading-preferences-button svg {
+  display: block;
+  fill: currentColor;
+}
+
+.nav-reading-button {
+  display: none;
+}
+
+.nav-menu__contact .reading-preferences-button {
+  color: var(--sun);
+}
+
 .cookie-banner__logo {
   width: 40px;
   height: 40px;
@@ -3457,9 +3482,30 @@ summary::marker {
     background: var(--sun-light);
   }
 
-  .menu-toggle {
+    .menu-toggle {
     display: none;
-  }}
+  }
+
+  .nav-reading-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(250, 214, 67, 0.45);
+    border-radius: 999px;
+    background: rgba(250, 214, 67, 0.12);
+    color: var(--sun);
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease;
+  }
+
+  .nav-reading-button:hover,
+  .nav-reading-button:focus-visible {
+    background: rgba(250, 214, 67, 0.2);
+    border-color: rgba(250, 214, 67, 0.65);
+  }
+}
 
 .visually-hidden {
   position: absolute;
