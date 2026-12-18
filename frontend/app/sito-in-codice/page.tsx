@@ -96,7 +96,7 @@ export default function CodeDeliveryPage() {
       <PageHero
         copy={<>Progetto, costruisco e poi <strong>ti consegno tutto</strong>: repository, codice e deploy passano sul tuo account. Da quel momento il sito non dipende più da me per restare online.</>}
         eyebrow="Consegna in codice"
-        image={{ src: '/images/pages/sito-codice-hero.png', priority: true }}
+        image={{ src: '/images/pages/sito-codice-hero.webp', priority: true }}
         title={<>Il sito è tuo, <em>davvero.</em></>}
       />
 

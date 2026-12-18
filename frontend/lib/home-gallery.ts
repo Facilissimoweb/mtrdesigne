@@ -6,11 +6,11 @@
  *
  * Per sostituirle con le tue immagini:
  * 1. Metti i file in `frontend/public/images/home/`.
- * 2. Sostituisci `foto-1.png`, `foto-2.png`, `foto-3.png` mantenendo lo stesso nome,
+ * 2. Sostituisci `foto-1.webp`, `foto-2.webp`, `foto-3.webp` mantenendo lo stesso nome,
  *    oppure cambia qui il percorso `src` e il testo `alt`.
  * La forma (`shape`) decide il ritaglio: ovale, arco o goccia.
  *
- * Formato consigliato: 1600 × 1200 circa, JPG o PNG leggero.
+ * Formato consigliato: 1600 × 1200 circa, WebP, JPG o PNG leggero.
  * Per mostrare più o meno foto, aggiungi o togli voci da questo elenco.
  */
 export type HomeGalleryPhoto = {
@@ -21,17 +21,17 @@ export type HomeGalleryPhoto = {
 
 export const homeGallery: HomeGalleryPhoto[] = [
   {
-    src: '/images/home/foto-1.png',
+    src: '/images/home/foto-1.webp',
     alt: 'Gelataia sorridente dietro il bancone della sua gelateria',
     shape: 'oval',
   },
   {
-    src: '/images/home/foto-2.png',
+    src: '/images/home/foto-2.webp',
     alt: 'Pizzaiolo sorridente con una pizza davanti al forno della sua pizzeria',
     shape: 'arch',
   },
   {
-    src: '/images/home/foto-3.png',
+    src: '/images/home/foto-3.webp',
     alt: 'Fioraia che prepara un mazzo di fiori nel suo negozio',
     shape: 'blob',
   },

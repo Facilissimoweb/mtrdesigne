@@ -16,7 +16,7 @@ export default function BlogPage() {
       <PageHero
         copy={<>Uno spazio per parlare di design, esperienze digitali e progetti pensati intorno alle persone.</>}
         eyebrow="Blog & News"
-        image={{ src: '/images/pages/blog-hero.png', priority: true }}
+        image={{ src: '/images/pages/blog-hero.webp', priority: true }}
         title={<>Idee, appunti e <em>novità.</em></>}
       />
 

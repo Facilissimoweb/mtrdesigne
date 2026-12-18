@@ -43,7 +43,7 @@ export const articles: Article[] = [
     standfirst:
       'L’intelligenza artificiale può aiutarci a esplorare e accelerare. Ma un progetto efficace nasce ancora dall’ascolto, dalle domande giuste e da scelte consapevoli.',
     cover: {
-      url: '/images/articles/intelligenza-artificiale-design.jpg',
+      url: '/images/articles/intelligenza-artificiale-design.webp',
       alt: 'Scrivania di lavoro con laptop, quaderno di schizzi e campioni di carta colorata',
     },
     date: '2026-12-06',

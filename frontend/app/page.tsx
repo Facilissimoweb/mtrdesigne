@@ -59,7 +59,7 @@ export default function Home() {
                 className="hero-art__image"
                 fill
                 sizes="(min-width: 900px) 42vw, (min-width: 700px) 38vw, 100vw"
-                src="/images/hero-designer.png"
+                src="/images/hero-designer.webp"
               />
             </div>
             <div aria-hidden="true" className="hero-art__signature">

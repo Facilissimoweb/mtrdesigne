@@ -7,7 +7,7 @@ export const siteDescription =
   'Progetto esperienze digitali, siti web e identità visive per brand che vogliono comunicare con chiarezza.';
 
 export const socialImage = {
-  url: '/images/mtr-hero.jpg',
+  url: '/images/mtr-hero.webp',
   width: 1200,
   height: 896,
   alt: 'Scrivania di lavoro con laptop, appunti e bozzetti di progettazione',

@@ -17,7 +17,7 @@ export default function ServicesPage() {
       <PageHero
         copy={<>Dalla prima intuizione alla presenza online completa, <strong>scegliamo insieme ciò che serve davvero</strong> al tuo progetto.</>}
         eyebrow="Servizi & Formule"
-        image={{ src: '/images/pages/servizi-hero.png', priority: true }}
+        image={{ src: '/images/pages/servizi-hero.webp', priority: true }}
         title={<>Le idee migliori meritano <em>la forma giusta.</em></>}
       />
 
@@ -37,7 +37,7 @@ export default function ServicesPage() {
           className="service-note__image"
           height={880}
           sizes="(min-width: 700px) 45vw, 100vw"
-          src="/images/pages/servizi-note.png"
+          src="/images/pages/servizi-note.webp"
           width={1184}
         />
       </section>

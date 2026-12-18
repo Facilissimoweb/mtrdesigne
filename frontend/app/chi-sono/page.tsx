@@ -16,7 +16,7 @@ export default function AboutPage() {
       <PageHero
         copy={<>Credo in una tecnologia che <strong>avvicina, semplifica e lascia spazio alle persone</strong>. Per questo unisco sensibilità visiva e pensiero progettuale.</>}
         eyebrow="Chi sono & Metodo"
-        image={{ src: '/images/pages/chi-sono-hero.png', priority: true }}
+        image={{ src: '/images/pages/chi-sono-hero.webp', priority: true }}
         title={<>Progetto il digitale con <em>sguardo umano.</em></>}
       />
 
@@ -27,7 +27,7 @@ export default function AboutPage() {
             className="about-art__image"
             fill
             sizes="(min-width: 700px) 40vw, 100vw"
-            src="/images/pages/chi-sono-about.png"
+            src="/images/pages/chi-sono-about.webp"
           />
         </div>
         <div className="about-copy" data-reveal>

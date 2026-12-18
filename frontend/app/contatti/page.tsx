@@ -17,7 +17,7 @@ export default function ContactPage() {
       <PageHero
         copy={<>Hai un’idea, una domanda o vuoi capire da dove partire? <strong>Raccontamela: ogni buon progetto comincia con un confronto.</strong></>}
         eyebrow="Parliamone / Contatti"
-        image={{ src: '/images/pages/contatti-hero.png', priority: true }}
+        image={{ src: '/images/pages/contatti-hero.webp', priority: true }}
         title={<>Il prossimo progetto potrebbe <em>iniziare qui.</em></>}
       />
       <section className="shell contact-layout">
@@ -27,7 +27,7 @@ export default function ContactPage() {
             className="contact-details__image"
             height={880}
             sizes="(min-width: 900px) 30vw, 100vw"
-            src="/images/pages/contatti-note.png"
+            src="/images/pages/contatti-note.webp"
             width={1184}
           />
           <div className="contact-details__content">
