@@ -117,11 +117,11 @@ export default function Home() {
         <div className="shell">
           <div className="section-heading" data-reveal>
             <div>
-              <span className="eyebrow">Lo studio</span>
-              <h2 className="section-title">Il lavoro, <em>da vicino.</em></h2>
+              <span className="eyebrow">Per chi lavoro</span>
+              <h2 className="section-title">Ogni mestiere, <em>la sua vetrina.</em></h2>
             </div>
             <p className="section-heading__aside">
-              <strong>Immagini dal laboratorio.</strong> Spazio a foto, progetti e dettagli del metodo di lavoro.
+              <strong>Gelaterie, pizzerie, negozi, laboratori:</strong> ogni attività ha bisogno di un sito che la faccia trovare e la racconti bene.
             </p>
           </div>
           <div className="home-gallery">
