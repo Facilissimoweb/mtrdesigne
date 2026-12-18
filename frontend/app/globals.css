@@ -489,22 +489,37 @@ textarea:focus-visible {
   }
 }
 
+/*
+  Barra di navigazione scura: sfondo quasi nero, testi bianchi e accento
+  indaco chiaro. Le variabili locali valgono sia per il desktop sia per il
+  pannello del menu mobile.
+*/
+
 .site-header {
+  --nav-bg: #0b0b12;
+  --nav-line: rgba(255, 255, 255, 0.12);
+  --nav-text: rgba(255, 255, 255, 0.7);
+  --nav-text-strong: #ffffff;
+  --nav-accent: #a5b4fc;
   position: sticky;
   top: 0;
   z-index: 20;
-  -webkit-backdrop-filter: blur(14px) saturate(130%);
-  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
   transition: background 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
-  border-bottom: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.72);
+  border-bottom: 1px solid var(--nav-line);
+  background: rgba(11, 11, 18, 0.94);
+  color: var(--nav-text-strong);
   box-shadow: none;
 }
 
+.site-header :focus-visible {
+  outline-color: var(--nav-accent);
+}
+
 .site-header--scrolled {
-  background: rgba(255, 255, 255, 0.9);
-  border-bottom-color: var(--line);
-  box-shadow: 0 10px 30px -24px rgba(9, 9, 11, 0.35);
+  background: rgba(11, 11, 18, 0.98);
+  box-shadow: 0 14px 34px -22px rgba(0, 0, 0, 0.7);
 }
 
 .nav-wrap {
@@ -529,6 +544,7 @@ textarea:focus-visible {
   flex-direction: row;
   align-items: center;
   gap: 12px;
+  color: var(--nav-text-strong);
 }
 
 .site-header__brand-text {
@@ -542,6 +558,7 @@ textarea:focus-visible {
   display: block;
   flex: 0 0 auto;
   object-fit: contain;
+  filter: brightness(0) invert(1);
   width: 38px;
   height: 38px;
 }
@@ -555,10 +572,15 @@ textarea:focus-visible {
   font-size: 0.65rem;
 }
 
+.site-header .brand small {
+  color: rgba(255, 255, 255, 0.64);
+}
+
 /*
-  Menu telefono: pannello a tutta altezza sotto la barra, elenco numerato in
-  serif e contatti rapidi in fondo. Si apre con slide + fade, si chiude con
-  Esc, con un link o quando il viewport torna alla larghezza desktop.
+  Menu telefono: pannello scuro a tutta altezza sotto la barra, voci in sans
+  moderno con numero indice e contatti rapidi in fondo. Si apre con slide +
+  fade, si chiude con Esc, con un link o quando il viewport torna alla
+  larghezza desktop.
 */
 
 .nav-menu {
@@ -570,17 +592,15 @@ textarea:focus-visible {
   height: calc(100vh - 100% - 1px);
   height: calc(100dvh - 100% - 1px);
   flex-direction: column;
-  padding: 14px 20px max(24px, env(safe-area-inset-bottom));
+  padding: 18px 20px max(24px, env(safe-area-inset-bottom));
   overflow-y: auto;
   overscroll-behavior: contain;
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--nav-line);
+  background: var(--nav-bg);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-10px);
   transition: opacity 180ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 240ms;
-  border-top: 1px solid var(--line);
-  background: #fff;
-  box-shadow: 0 24px 50px -20px rgba(9, 9, 11, 0.2);
 }
 
 .nav-menu--open {
@@ -591,7 +611,7 @@ textarea:focus-visible {
 }
 
 .site-header--menu-open {
-  background: var(--paper);
+  background: var(--nav-bg);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
@@ -604,52 +624,45 @@ body.menu-open .chat-widget {
 }
 
 .nav-menu__list {
-  margin: 0 0 24px;
+  margin: 0 0 20px;
   padding: 0;
   list-style: none;
 }
 
 .nav-link {
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr);
+  grid-template-columns: 32px minmax(0, 1fr);
   align-items: center;
-  gap: 12px;
-  padding: 17px 0;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink);
+  gap: 10px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--nav-line);
+  color: var(--nav-text-strong);
   transition: color 160ms ease;
 }
 
 .nav-link__index {
-  color: var(--muted);
-  font-size: 0.62rem;
-  font-weight: 650;
-  letter-spacing: 0.14em;
+  color: var(--nav-accent);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
 }
 
 .nav-link__label {
-  font-family: var(--serif);
-  font-size: 1.55rem;
-  line-height: 1.15;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .nav-link:hover,
-.nav-link:focus-visible {
-  color: var(--coral-deep);
-}
-
+.nav-link:focus-visible,
 .nav-menu__list .nav-link[aria-current='page'] {
-  color: var(--coral-deep);
+  color: var(--nav-accent);
 }
 
 .nav-menu__list .nav-link[aria-current='page'] .nav-link__label {
-  font-style: italic;
-}
-
-.nav-menu__list .nav-link[aria-current='page'] .nav-link__index {
-  color: var(--coral);
+  font-weight: 700;
 }
 
 .nav-cta {
@@ -658,45 +671,43 @@ body.menu-open .chat-widget {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  margin-top: auto;
   width: 100%;
-  padding: 16px 24px;
-  border: 1px solid var(--ink);
-  font-size: 0.84rem;
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms ease, border-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
-  border-radius: 10px;
-  border-color: var(--coral);
+  padding: 15px 22px;
+  border: 1px solid var(--coral);
+  border-radius: 999px;
   background: var(--coral);
   color: #fff;
-  box-shadow: 0 10px 22px -14px rgba(79, 70, 229, 0.8);
+  font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
+  box-shadow: 0 12px 26px -16px rgba(79, 70, 229, 0.9);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms ease, border-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
 }
 
 .nav-cta:hover,
 .nav-cta:focus-visible {
   transform: translateY(-2px);
-  color: white;
+  color: #fff;
   border-color: var(--coral-deep);
   background: var(--coral-deep);
-  box-shadow: 0 12px 24px -14px rgba(67, 56, 202, 0.9);
+  box-shadow: 0 14px 28px -16px rgba(67, 56, 202, 0.95);
 }
 
 .nav-menu__contact {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 8px 18px;
-  margin-top: 20px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
+  gap: 10px 18px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--nav-line);
 }
 
 .nav-menu__contact p {
   flex-basis: 100%;
   margin: 0;
-  color: var(--muted);
+  color: var(--nav-text);
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -708,18 +719,20 @@ body.menu-open .chat-widget {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--ink);
+  color: var(--nav-text-strong);
   cursor: pointer;
   font: inherit;
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
+  transition: color 160ms ease;
 }
 
 .nav-menu__contact a:hover,
-.nav-menu__contact button:hover {
-  color: var(--coral-deep);
+.nav-menu__contact button:hover,
+.nav-menu__contact a:focus-visible,
+.nav-menu__contact button:focus-visible {
+  color: var(--nav-accent);
 }
 
 .menu-toggle {
@@ -730,22 +743,15 @@ body.menu-open .chat-widget {
   height: 46px;
   place-content: center;
   gap: 5px;
-  border: 1.5px solid var(--ink);
-  transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
-  border-radius: 10px;
-  border-color: var(--line);
-  background: #fff;
-  box-shadow: none;
+  border: 1px solid var(--nav-line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
 .menu-toggle:hover {
-  box-shadow: 0 6px 16px -6px rgba(9, 9, 11, 0.35);
-  border-color: var(--ink);
-  background: var(--ink);
-}
-
-.menu-toggle:hover span {
-  background: var(--paper);
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .menu-toggle:active {
@@ -753,27 +759,23 @@ body.menu-open .chat-widget {
 }
 
 .menu-toggle span {
-  width: 16px;
-  height: 1px;
-  background: var(--ink);
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease;
+  width: 18px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: var(--nav-text-strong);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .menu-toggle--open {
-  border-color: var(--ink);
-  background: var(--ink);
-}
-
-.menu-toggle--open span {
-  background: var(--paper);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .menu-toggle--open span:first-child {
-  transform: translateY(3px) rotate(45deg);
+  transform: translateY(3.25px) rotate(45deg);
 }
 
 .menu-toggle--open span:last-child {
-  transform: translateY(-3px) rotate(-45deg);
+  transform: translateY(-3.25px) rotate(-45deg);
 }
 
 .hero {
@@ -3706,32 +3708,21 @@ summary::marker {
 }
 
 /*
-  Navbar desktop (da 820px): voci in maiuscoletto spaziato, voce attiva con
-  puntino coral, CTA a pill piena come il resto dei bottoni del sito. Questi
-  sono i valori compatti: da 1024px c'è più spazio e si allargano.
+  Navbar desktop (da 820px): voci in sans, voce attiva sottolineata in
+  indaco chiaro e CTA a pillola. Il pannello del menu mobile si azzera e
+  diventa una riga unica.
 */
 
 @media (min-width: 820px) {
-  .site-header {
-    box-shadow: none;
-  }
-
-  .nav-wrap {
-    min-height: 68px;
-  }
-
   .nav-menu {
     position: static;
-    display: flex;
     height: auto;
     flex-direction: row;
     align-items: center;
     padding: 0;
     overflow: visible;
     border: 0;
-    border-top: 1px solid var(--line);
-    background: #fff;
-    box-shadow: 0 24px 50px -20px rgba(9, 9, 11, 0.2);
+    background: transparent;
     opacity: 1;
     visibility: visible;
     transform: none;
@@ -3753,11 +3744,13 @@ summary::marker {
     border: 0;
     line-height: 1;
     padding: 8px 0;
-    color: var(--muted);
-    font-size: 0.875rem;
-    font-weight: 500;
-    letter-spacing: 0;
-    text-transform: none;
+    color: var(--nav-text);
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible,
+  .nav-menu__list .nav-link[aria-current='page'] {
+    color: var(--nav-text-strong);
   }
 
   .nav-link__index {
@@ -3765,8 +3758,10 @@ summary::marker {
   }
 
   .nav-link__label {
-    font: inherit;
-    letter-spacing: inherit;
+    font-size: 0.875rem;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: 0;
   }
 
   .nav-link::after {
@@ -3780,27 +3775,17 @@ summary::marker {
     bottom: 2px;
     height: 2px;
     border-radius: 999px;
-    background: var(--coral);
+    background: var(--nav-accent);
   }
 
   .nav-link:hover::after,
-  .nav-link:focus-visible::after {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
-
+  .nav-link:focus-visible::after,
   .nav-menu__list .nav-link[aria-current='page']::after {
     transform: scaleX(1);
     transform-origin: left;
-    background: var(--coral-deep);
-  }
-
-  .nav-menu__list .nav-link[aria-current='page'] {
-    color: var(--ink);
   }
 
   .nav-menu__list .nav-link[aria-current='page'] .nav-link__label {
-    font-style: normal;
     font-weight: 600;
   }
 
@@ -3812,17 +3797,12 @@ summary::marker {
     display: inline-flex;
     min-height: 0;
     width: auto;
-    margin-top: 0;
     padding: 10px 18px;
-    border-radius: 10px;
     font-size: 0.84rem;
-    font-weight: 600;
-    letter-spacing: 0;
-    text-transform: none;
   }
 
   .nav-cta[aria-current='page'] {
-    color: white;
+    color: #fff;
     border-color: var(--coral-deep);
     background: var(--coral-deep);
   }
