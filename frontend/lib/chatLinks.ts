@@ -1,7 +1,6 @@
 export const pageRoutes: Record<string, string> = {
   'chi sono': '/chi-sono',
   servizi: '/servizi',
-  progetti: '/progetti',
   contatti: '/contatti',
   blog: '/blog',
   'blog / news': '/blog',
@@ -15,7 +14,6 @@ export const pageRoutes: Record<string, string> = {
   'cookie policy': '/cookie-policy',
   '/chi-sono': '/chi-sono',
   '/servizi': '/servizi',
-  '/progetti': '/progetti',
   '/contatti': '/contatti',
   '/blog': '/blog',
   '/faq': '/faq',

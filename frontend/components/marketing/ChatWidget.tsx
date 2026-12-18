@@ -30,7 +30,7 @@ function isStoredMessage(value: unknown): value is ChatMessage {
   );
 }
 
-const inlineTokenPattern = /\*\*[^*\n]+\*\*|\[[^\]\n]+\]\([^)\s]+\)|https?:\/\/[^\s<>()]+|\/(?:chi-sono|servizi|progetti|contatti|blog|faq|privacy-policy|cookie-policy)\/?|\b(?:Blog\s*(?:\/|&)\s*News|Chi\s+sono|Contatti|Servizi|Progetti|Blog|FAQ|Privacy|Cookie)\b/gi;
+const inlineTokenPattern = /\*\*[^*\n]+\*\*|\[[^\]\n]+\]\([^)\s]+\)|https?:\/\/[^\s<>()]+|\/(?:chi-sono|servizi|contatti|blog|faq|privacy-policy|cookie-policy)\/?|\b(?:Blog\s*(?:\/|&)\s*News|Chi\s+sono|Contatti|Servizi|Blog|FAQ|Privacy|Cookie)\b/gi;
 
 const markdownLinkPattern = /^\[([^\]\n]+)\]\(([^)\s]+)\)$/;
 

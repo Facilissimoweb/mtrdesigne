@@ -50,9 +50,6 @@ export default function Home() {
               <Link className="button-link" href="/contatti">
                 Raccontami il tuo progetto <span aria-hidden="true">↗</span>
               </Link>
-              <Link className="text-link" href="/progetti">
-                Guarda i progetti <span aria-hidden="true">↗</span>
-              </Link>
             </div>
           </div>
           <div className="hero-art-wrap" data-reveal>
@@ -114,9 +111,6 @@ export default function Home() {
               <span className="eyebrow">Un progetto, tre tappe</span>
               <h2 className="section-title">Idee che prendono <em>forma.</em></h2>
             </div>
-            <Link className="text-link" href="/progetti">
-              Tutti i progetti <span aria-hidden="true">↗</span>
-            </Link>
           </div>
           <ProjectShowcase />
         </div>

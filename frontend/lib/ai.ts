@@ -149,7 +149,6 @@ const pages = [
     description:
       'Cosa comprende la consegna in codice: repository GitHub, deploy Vercel, account intestati al cliente, documentazione e confronto con il Sito Gestito.',
   },
-  { path: '/progetti', title: 'Progetti', description: 'Portfolio con casi studio, anteprime navigabili e concept.' },
   {
     path: '/blog',
     title: 'Blog & News',
@@ -234,7 +233,7 @@ export function buildLlmsTxt(): string {
   for (const project of projectCatalog) {
     lines.push(`- **${project.name}** (${project.category}): ${project.description}`);
   }
-  lines.push('', `Portfolio completo: ${siteUrl}/progetti`, '');
+  lines.push('');
 
   lines.push('## Domande frequenti', '');
   for (const { question, answer } of faqQuestions) {

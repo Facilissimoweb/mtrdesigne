@@ -10,7 +10,6 @@ const links = [
   { href: '/', label: 'Home' },
   { href: '/chi-sono', label: 'Chi sono' },
   { href: '/servizi', label: 'Servizi' },
-  { href: '/progetti', label: 'Progetti' },
   { href: '/blog', label: 'Blog / News' },
 ];
 
