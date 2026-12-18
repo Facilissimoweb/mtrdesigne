@@ -131,22 +131,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--border section--muted">
-        <div className="shell blog-preview" data-reveal>
-          <div>
-            <span className="eyebrow">Blog & News</span>
-            <h2 className="section-title">Intelligenza artificiale e <em>design umano.</em></h2>
-            <p className="blog-preview__copy">
-              Nel primo articolo esploro come l’AI può affiancare il lavoro di design senza sostituire ascolto,
-              sensibilità e scelte consapevoli.
-            </p>
-          </div>
-          <Link className="text-link" href="/blog/intelligenza-artificiale-design">
-            Leggi il primo articolo <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
-      </section>
-
       <section className="section section--border">
         <div className="shell">
           <div className="section-heading" data-reveal>
