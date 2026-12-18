@@ -2,9 +2,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import FaqAccordion from '@/components/marketing/FaqAccordion';
 import ProjectShowcase from '@/components/marketing/ProjectShowcase';
+import PhotoSlot from '@/components/marketing/PhotoSlot';
 import Pillars from '@/components/marketing/Pillars';
 import { homeGallery } from '@/lib/home-gallery';
 import { pageMetadata } from '@/lib/seo';
+import { sitePhotos } from '@/lib/site-photos';
 
 export const metadata = pageMetadata({
   title: 'Web design, siti e identità visiva',
@@ -124,7 +126,7 @@ export default function Home() {
           </div>
           <div className="home-gallery">
             {homeGallery.map((photo) => (
-              <figure className="home-gallery__item" data-reveal key={photo.src}>
+              <figure className={`home-gallery__item home-gallery__item--${photo.shape}`} data-reveal key={photo.src}>
                 <Image
                   alt={photo.alt}
                   className="home-gallery__image"
@@ -140,17 +142,22 @@ export default function Home() {
 
       <section className="section section--border">
         <div className="shell">
-          <div className="section-heading" data-reveal>
+          <div className="with-photo with-photo--right">
+            <PhotoSlot alt={sitePhotos.homeFaq.alt} shape="oval" src={sitePhotos.homeFaq.src} />
             <div>
-              <span className="eyebrow">FAQ</span>
-              <h2 className="section-title">Qualche risposta, <em>prima di iniziare.</em></h2>
+              <div className="section-heading" data-reveal>
+                <div>
+                  <span className="eyebrow">FAQ</span>
+                  <h2 className="section-title">Qualche risposta, <em>prima di iniziare.</em></h2>
+                </div>
+                <Link className="text-link" href="/faq">
+                  Tutte le FAQ <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
+              <div aria-label="Domande frequenti" className="faq-list faq-list--home">
+                <FaqAccordion grouped={true} />
+              </div>
             </div>
-            <Link className="text-link" href="/faq">
-              Tutte le FAQ <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-          <div aria-label="Domande frequenti" className="faq-list faq-list--home">
-            <FaqAccordion grouped={true} />
           </div>
         </div>
       </section>

@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import PageHero from '@/components/marketing/PageHero';
+import PhotoSlot from '@/components/marketing/PhotoSlot';
 import { pageMetadata } from '@/lib/seo';
+import { sitePhotos } from '@/lib/site-photos';
 
 export const metadata = pageMetadata({
   title: 'Sito su misura in codice',
@@ -100,22 +102,27 @@ export default function CodeDeliveryPage() {
 
       <section className="section section--border">
         <div className="shell">
-          <div className="section-heading" data-reveal>
+          <div className="with-photo with-photo--right">
+            <PhotoSlot alt={sitePhotos.sitoCodice.alt} shape="arch" src={sitePhotos.sitoCodice.src} />
             <div>
-              <span className="eyebrow">Cosa ricevi</span>
-              <h2 className="section-title">Tutto quello che serve <em>per continuare da solo.</em></h2>
+              <div className="section-heading" data-reveal>
+                <div>
+                  <span className="eyebrow">Cosa ricevi</span>
+                  <h2 className="section-title">Tutto quello che serve <em>per continuare da solo.</em></h2>
+                </div>
+                <p className="section-heading__aside">
+                  Non è un archivio da mettere da parte: è un progetto che puoi avviare, modificare e spostare senza chiedermi il permesso.
+                </p>
+              </div>
+              <div className="code-grid">
+                {deliverables.map((item) => (
+                  <article className="code-card" data-reveal key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </article>
+                ))}
+              </div>
             </div>
-            <p className="section-heading__aside">
-              Non è un archivio da mettere da parte: è un progetto che puoi avviare, modificare e spostare senza chiedermi il permesso.
-            </p>
-          </div>
-          <div className="code-grid">
-            {deliverables.map((item) => (
-              <article className="code-card" data-reveal key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
-            ))}
           </div>
         </div>
       </section>
