@@ -18,6 +18,7 @@ export default function ContactPage() {
         copy={<>Hai un’idea, una domanda o vuoi capire da dove partire? <strong>Raccontamela: ogni buon progetto comincia con un confronto.</strong></>}
         eyebrow="Parliamone / Contatti"
         image={{ src: '/images/pages/contatti-hero.webp', priority: true }}
+        fullBleed
         title={<>Il prossimo progetto potrebbe <em>iniziare qui.</em></>}
       />
       <section className="shell contact-layout">

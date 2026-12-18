@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const siteUrl = 'https://www.mtrdesign.me';
 export const siteName = 'M. Teresa Rogani';
-export const siteTitle = 'M. Teresa Rogani — Web & Graphic Designer';
+export const siteTitle = 'M. Teresa Rogani — Web Designer & AI Developer';
 export const siteDescription =
   'Progetto esperienze digitali, siti web e identità visive per brand che vogliono comunicare con chiarezza.';
 

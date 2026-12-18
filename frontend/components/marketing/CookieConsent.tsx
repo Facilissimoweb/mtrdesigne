@@ -104,7 +104,7 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
           <div className="cookie-banner__copy">
             <div className="brand cookie-banner__brand">
               M. Teresa Rogani
-              <small>Web &amp; Graphic Designer</small>
+              <small>Web Designer &amp; AI Developer</small>
             </div>
             <h2>Le tue preferenze cookie</h2>
             <p>

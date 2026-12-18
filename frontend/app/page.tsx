@@ -11,7 +11,7 @@ import { sitePhotos } from '@/lib/site-photos';
 export const metadata = pageMetadata({
   title: 'Web design, siti e identità visiva',
   description:
-    'Siti web, web app e identità visive progettati con ascolto e cura: il digitale più umano di M. Teresa Rogani, web e graphic designer a Macerata.',
+    'Siti web, web app e identità visive progettati con ascolto e cura: il digitale più umano di M. Teresa Rogani, Web Designer & AI Developer a Macerata.',
   path: '/',
 });
 
@@ -30,7 +30,7 @@ export default function Home() {
             <div className="hero-brand">
               <div className="hero-brand__copy">
                 <span className="hero-brand__name">M. Teresa Rogani</span>
-                <span className="hero-brand__role">Web Graphic Design</span>
+                <span className="hero-brand__role">Web Designer & AI Developer</span>
                 <span aria-hidden="true" className="hero-brand__divider" />
                 <span className="hero-brand__motto">Umanesimo Digitale</span>
               </div>
@@ -40,7 +40,7 @@ export default function Home() {
               Il digitale, <em>più umano.</em>
             </h1>
             <p className="hero__copy">
-              Sono M.Teresa, web e graphic designer. Aiuto professionisti e piccole realtà a trasformare idee
+              Sono M.Teresa, Web Designer & AI Developer. Aiuto professionisti e piccole realtà a trasformare idee
               in <strong>esperienze digitali chiare, belle da vivere e semplici da usare</strong>.
             </p>
             <div className="hero__actions">

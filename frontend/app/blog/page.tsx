@@ -17,6 +17,7 @@ export default function BlogPage() {
         copy={<>Uno spazio per parlare di design, esperienze digitali e progetti pensati intorno alle persone.</>}
         eyebrow="Blog & News"
         image={{ src: '/images/pages/blog-hero.webp', priority: true }}
+        fullBleed
         title={<>Idee, appunti e <em>novità.</em></>}
       />
 

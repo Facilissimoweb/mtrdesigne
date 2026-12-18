@@ -77,7 +77,7 @@ export default function SiteFooter() {
         </div>
         <div className="footer-bottom">
           <p className="footer-credit">
-            © {new Date().getFullYear()} M. Teresa Rogani · Web &amp; Graphic Designer
+            © {new Date().getFullYear()} M. Teresa Rogani · Web Designer &amp; AI Developer
           </p>
           <div className="footer-legal">
             <Link href="/privacy-policy">Privacy</Link>

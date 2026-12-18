@@ -68,7 +68,7 @@ export default function SiteHeader() {
         <Link className="brand site-header__brand" href="/" onClick={closeMenu}>
           <span className="site-header__brand-text">
             M. Teresa Rogani
-            <small>Web & Graphic Designer</small>
+            <small>Web Designer & AI Developer</small>
           </span>
         </Link>
         <button

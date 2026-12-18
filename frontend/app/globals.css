@@ -160,6 +160,10 @@ textarea:focus-visible {
   margin-inline: auto;
 }
 
+.overflow-x-clip {
+  overflow-x: clip;
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -553,8 +557,9 @@ textarea:focus-visible {
 
 @media (max-width: 899px) {
   .page-intro {
-    margin-top: 18px;
-    margin-bottom: 30px;
+    margin-top: 0;
+    margin-bottom: 24px;
+    padding-top: 12px;
   }
 
   .page-intro__frame {

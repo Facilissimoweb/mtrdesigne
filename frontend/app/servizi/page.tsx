@@ -18,6 +18,7 @@ export default function ServicesPage() {
         copy={<>Dalla prima intuizione alla presenza online completa, <strong>scegliamo insieme ciò che serve davvero</strong> al tuo progetto.</>}
         eyebrow="Servizi & Formule"
         image={{ src: '/images/pages/servizi-hero.webp', priority: true }}
+        fullBleed
         title={<>Le idee migliori meritano <em>la forma giusta.</em></>}
       />
 

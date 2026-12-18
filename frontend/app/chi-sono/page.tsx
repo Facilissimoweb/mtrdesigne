@@ -17,6 +17,7 @@ export default function AboutPage() {
         copy={<>Credo in una tecnologia che <strong>avvicina, semplifica e lascia spazio alle persone</strong>. Per questo unisco sensibilità visiva e pensiero progettuale.</>}
         eyebrow="Chi sono & Metodo"
         image={{ src: '/images/pages/chi-sono-hero.webp', priority: true }}
+        fullBleed
         title={<>Progetto il digitale con <em>sguardo umano.</em></>}
       />
 

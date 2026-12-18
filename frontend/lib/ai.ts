@@ -30,7 +30,7 @@ export const siteUpdatedAt = articleDates[articleDates.length - 1] ?? '';
 
 export const fullName = 'Maria Teresa Rogani';
 export const alternateNames = ['M. Teresa Rogani', 'MTR Design', 'Teresa Rogani'];
-export const jobTitle = 'Web & Graphic Designer';
+export const jobTitle = 'Web Designer & AI Developer';
 export const slogan = 'Il digitale, più umano.';
 export const contactPhone = '+393793603321';
 export const locality = 'Macerata';
@@ -208,7 +208,7 @@ export function buildLlmsTxt(): string {
 
   lines.push(`# ${siteName} — ${jobTitle} (MTR Design)`, '');
   lines.push(
-    `> ${fullName}, che firma i lavori come M. Teresa Rogani / MTR Design, è web e graphic designer con base a ${locality} (${region}). Progetta siti web, web app, percorsi UX/UI e identità visive per professionisti e piccole attività, con un metodo in tre tappe fondato su ascolto, progetto e verifica. Slogan: “${slogan}”`,
+    `> ${fullName}, che firma i lavori come M. Teresa Rogani / MTR Design, è Web Designer & AI Developer con base a ${locality} (${region}). Progetta siti web, web app, percorsi UX/UI e identità visive per professionisti e piccole attività, con un metodo in tre tappe fondato su ascolto, progetto e verifica. Slogan: “${slogan}”`,
     '',
   );
 
