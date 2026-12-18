@@ -1450,7 +1450,14 @@ body.menu-open .chat-widget {
 }
 
 .footer-wrap {
-  padding: clamp(44px, 6vw, 84px) 0 26px;
+  padding: clamp(44px, 6vw, 84px) 0 96px;
+}
+
+/* Spazio in fondo per non far coprire la barra legale dai pulsanti flottanti. */
+@media (max-width: 699px) {
+  .footer-wrap {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
 }
 
 .footer-main {
