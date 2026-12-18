@@ -673,8 +673,11 @@ textarea:focus-visible {
 .site-header__logo {
   width: 48px;
   height: 48px;
-  border-radius: 12px;
-  object-fit: cover;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  object-fit: contain;
+  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.45);
 }
 
 .brand small {
@@ -1153,9 +1156,12 @@ body.menu-open .chat-widget {
 .hero-brand__logo {
   width: 72px;
   height: 72px;
-  border-radius: 16px;
-  object-fit: cover;
+  padding: 6px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  object-fit: contain;
   margin-bottom: 8px;
+  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.45);
 }
 
 .hero-brand__name {
@@ -1756,8 +1762,11 @@ body.menu-open .chat-widget {
 .footer-logo {
   width: 56px;
   height: 56px;
-  border-radius: 12px;
-  object-fit: cover;
+  padding: 5px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  object-fit: contain;
+  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.45);
 }
 
 .footer-credit {
@@ -1849,8 +1858,11 @@ body.menu-open .chat-widget {
 .cookie-banner__logo {
   width: 40px;
   height: 40px;
-  border-radius: 10px;
-  object-fit: cover;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  object-fit: contain;
+  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.45);
 }
 
 .cookie-banner__copy p {
