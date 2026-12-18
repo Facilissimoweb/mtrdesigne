@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -68,14 +67,6 @@ export default function SiteHeader() {
     <header className={`site-header${menuOpen ? ' site-header--menu-open' : ''}${scrolled ? ' site-header--scrolled' : ''}`}>
       <div className="shell nav-wrap">
         <Link className="brand site-header__brand" href="/" onClick={closeMenu}>
-          <Image
-            alt=""
-            className="site-header__logo"
-            height={44}
-            priority
-            src="/mtrdesign-symbol.png"
-            width={44}
-          />
           <span className="site-header__brand-text">
             M. Teresa Rogani
             <small>Web & Graphic Designer</small>

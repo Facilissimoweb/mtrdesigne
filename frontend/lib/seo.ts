@@ -7,10 +7,10 @@ export const siteDescription =
   'Progetto esperienze digitali, siti web e identità visive per brand che vogliono comunicare con chiarezza.';
 
 export const socialImage = {
-  url: '/maria-teresa-rogani-logo.png',
-  width: 768,
-  height: 768,
-  alt: 'Logo M. Teresa Rogani, web e graphic designer',
+  url: '/images/mtr-hero.jpg',
+  width: 1200,
+  height: 896,
+  alt: 'Scrivania di lavoro con laptop, appunti e bozzetti di progettazione',
 };
 
 /**
@@ -24,7 +24,7 @@ type PageSeo = {
   description: string;
   path: string;
   type?: 'website' | 'article';
-  /** Immagine della pagina; se manca si usa il logo del sito. */
+  /** Immagine della pagina; se manca si usa l'immagine di condivisione del sito. */
   image?: SocialImage;
 };
 
@@ -43,9 +43,8 @@ export function pageMetadata({
   // prima del nome del sito non aggiunge nulla e si legge come un refuso.
   const titleTag = title.replace(/\.$/, '');
   const fullTitle = `${titleTag} | ${siteName}`;
-  // Il logo quadrato del sito va con la card piccola; se la pagina sceglie
-  // un'immagine propria è pensata per la condivisione, quindi card grande.
-  const card = image ? 'summary_large_image' : 'summary';
+  // Le immagini di condivisione sono orizzontali, quindi card grande.
+  const card = 'summary_large_image';
   const shareImage = image ?? socialImage;
 
   return {

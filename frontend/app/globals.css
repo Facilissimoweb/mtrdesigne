@@ -554,15 +554,6 @@ textarea:focus-visible {
   white-space: nowrap;
 }
 
-.site-header__logo {
-  display: block;
-  flex: 0 0 auto;
-  object-fit: contain;
-  filter: brightness(0) invert(1);
-  width: 38px;
-  height: 38px;
-}
-
 .brand small {
   color: var(--muted);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
@@ -801,21 +792,6 @@ body.menu-open .chat-widget {
   background: radial-gradient(closest-side, rgba(79, 70, 229, 0.16), rgba(79, 70, 229, 0.04) 55%, transparent);
 }
 
-.hero::after {
-  position: absolute;
-  z-index: 0;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  background: url('/maria-teresa-figure-watermark.png') center / contain no-repeat;
-  content: '';
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  top: 45%;
-  left: 50%;
-  width: min(760px, 110vw);
-  opacity: 0.025;
-}
-
 .hero__grid {
   position: relative;
   z-index: 1;
@@ -878,14 +854,6 @@ body.menu-open .chat-widget {
   backdrop-filter: blur(12px) saturate(1.2);
 }
 
-.hero-art__signature-logo {
-  display: block;
-  width: 30px;
-  height: 30px;
-  flex: 0 0 auto;
-  object-fit: contain;
-}
-
 .hero-art__signature-copy {
   display: flex;
   min-width: 0;
@@ -914,14 +882,6 @@ body.menu-open .chat-widget {
   justify-content: center;
   gap: 12px;
   margin-bottom: 26px;
-}
-
-.hero-brand__logo {
-  display: block;
-  flex: 0 0 auto;
-  object-fit: contain;
-  width: 52px;
-  height: 52px;
 }
 
 .hero-brand__copy {
@@ -5773,11 +5733,6 @@ summary::marker {
     right: 10px;
     bottom: 10px;
     padding: 6px 9px;
-  }
-
-  .hero-art__signature-logo {
-    width: 24px;
-    height: 24px;
   }
 
   .page-intro__orb {

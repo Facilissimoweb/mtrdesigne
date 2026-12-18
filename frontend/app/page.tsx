@@ -31,14 +31,6 @@ export default function Home() {
         <div className="shell hero__grid">
           <div className="hero__content" data-reveal>
             <div className="hero-brand">
-              <Image
-                alt=""
-                className="hero-brand__logo"
-                height={88}
-                priority
-                src="/mtrdesign-symbol.png"
-                width={88}
-              />
               <div className="hero-brand__copy">
                 <span className="hero-brand__name">M. Teresa Rogani</span>
                 <span className="hero-brand__role">Web Graphic Design</span>
@@ -76,13 +68,6 @@ export default function Home() {
                 src="/images/mtr-hero.jpg"
               />
               <div aria-hidden="true" className="hero-art__signature">
-                <Image
-                  alt=""
-                  className="hero-art__signature-logo"
-                  height={30}
-                  src="/mtrdesign-symbol.png"
-                  width={30}
-                />
                 <div className="hero-art__signature-copy">
                   <span className="hero-art__signature-name">M. Teresa Rogani</span>
                   <span className="hero-art__signature-motto">Umanesimo Digitale</span>

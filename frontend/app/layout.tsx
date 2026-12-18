@@ -84,7 +84,7 @@ const postalAddress = {
   addressCountry: country,
 };
 
-const logoImage = {
+const brandImage = {
   '@type': 'ImageObject',
   url: `${siteUrl}${socialImage.url}`,
   width: socialImage.width,
@@ -108,7 +108,7 @@ const structuredData = {
       jobTitle,
       description: siteDescription,
       url: `${siteUrl}/chi-sono`,
-      image: logoImage,
+      image: brandImage,
       telephone: contactPhone,
       address: postalAddress,
       knowsAbout,
@@ -122,7 +122,7 @@ const structuredData = {
       slogan,
       description: siteDescription,
       url: siteUrl,
-      image: logoImage,
+      image: brandImage,
       telephone: contactPhone,
       address: postalAddress,
       founder: { '@id': personId },
