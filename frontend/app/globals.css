@@ -735,6 +735,47 @@ textarea:focus-visible {
   backdrop-filter: none;
 }
 
+@media (max-width: 899px) {
+  .site-header {
+    top: 10px;
+    width: calc(100% - 24px);
+    max-width: 520px;
+    margin: 0 auto;
+    border-radius: 999px;
+    border: 1px solid var(--nav-line);
+  }
+
+  .site-header--menu-open {
+    border-radius: 28px;
+  }
+
+  .nav-wrap {
+    min-height: 56px;
+    padding-inline: 8px;
+  }
+
+  .site-header__brand-text {
+    gap: 1px;
+    font-size: 0.92rem;
+  }
+
+  .site-header .brand small {
+    font-size: 0.55rem;
+  }
+
+  .site-header__logo {
+    width: 36px;
+    height: 36px;
+    padding: 3px;
+    border-radius: 12px;
+  }
+
+  .menu-toggle {
+    width: 36px;
+    height: 36px;
+  }
+}
+
 /* Il widget chat resta fisso in basso a destra: mentre il menu è aperto
    coprirebbe i contatti rapidi del pannello, quindi lo nascondiamo. */
 
