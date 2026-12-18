@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import FaqAccordion from '@/components/marketing/FaqAccordion';
+import PageHero from '@/components/marketing/PageHero';
 import JsonLd from '@/components/seo/JsonLd';
 import { faqAnswerToPlain, faqQuestions } from '@/lib/faq';
 import { pageMetadata } from '@/lib/seo';
@@ -25,13 +26,11 @@ export default function FaqPage() {
   return (
     <>
       <JsonLd data={faqStructuredData} />
-      <section className="shell page-intro" data-reveal>
-        <span className="eyebrow">Domande frequenti</span>
-        <h1 className="display-title">Qualche risposta, <em>prima di iniziare.</em></h1>
-        <p className="page-intro__copy">
-          Se hai un’esigenza specifica, possiamo parlarne durante una prima chiacchierata senza impegno.
-        </p>
-      </section>
+      <PageHero
+        copy={<>Se hai un’esigenza specifica, possiamo parlarne durante una prima chiacchierata senza impegno.</>}
+        eyebrow="Domande frequenti"
+        title={<>Qualche risposta, <em>prima di iniziare.</em></>}
+      />
 
       <section className="shell faq-list" aria-label="Domande frequenti">
         <FaqAccordion />

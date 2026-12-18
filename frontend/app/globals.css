@@ -21,6 +21,7 @@
   --radius-md: 12px;
   --radius-lg: 20px;
   --radius-sm: 14px;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
 }
 
 /*
@@ -296,22 +297,195 @@ textarea:focus-visible {
 }
 
 .page-intro {
-  padding: 84px 0 52px;
+  position: relative;
+  margin-top: 28px;
+  margin-bottom: 40px;
+  padding: clamp(26px, 5vw, 52px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgba(255, 255, 255, 0.95), transparent 58%),
+    var(--grain),
+    linear-gradient(135deg, #eef2ff 0%, #f7f7fb 46%, #ffffff 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 24px 55px -40px rgba(9, 9, 11, 0.35);
   text-align: left;
 }
 
+/* Trama a puntini in dissolvenza: dà corpo al fondo senza rumore visivo. */
+.page-intro::before {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(9, 9, 11, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+  content: '';
+  opacity: 0.5;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(120deg, #000, transparent 52%);
+  mask-image: linear-gradient(120deg, #000, transparent 52%);
+}
+
+/* Variante a due colonne usata da PageHero (pagine interne). */
+.page-intro--with-art,
+.page-intro--pattern {
+  display: grid;
+  gap: 30px;
+}
+
+.page-intro__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .page-intro .display-title {
-  max-width: 970px;
-  margin-left: 0;
-  margin-right: 0;
+  max-width: 900px;
+  margin: 18px 0 0;
+  line-height: 1.05;
+}
+
+.page-intro--with-art .display-title,
+.page-intro--pattern .display-title {
+  max-width: 15ch;
+  font-size: clamp(2.15rem, 4.9vw, 3.9rem);
+  line-height: 1.03;
+}
+
+.blog-article-intro .display-title {
+  max-width: 820px;
+  font-size: clamp(2.1rem, 4.8vw, 3.7rem);
+  line-height: 1.05;
 }
 
 .page-intro__copy {
-  max-width: 580px;
+  max-width: 560px;
+  margin: 20px 0 0;
   color: var(--muted);
-  margin-top: 22px;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   line-height: 1.7;
+}
+
+.page-intro__copy strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.page-intro__art {
+  position: relative;
+  z-index: 1;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(9, 9, 11, 0.08);
+  border-radius: 20px;
+  background: var(--grain), #eef0f6;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 22px 46px -30px rgba(9, 9, 11, 0.45);
+}
+
+.page-intro__image {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-intro:hover .page-intro__image {
+  transform: scale(1.045);
+}
+
+/* Velo indaco e ombra bassa: l'immagine entra nel tema chiaro. */
+.page-intro__art::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(79, 70, 229, 0.2), transparent 46%),
+    linear-gradient(0deg, rgba(9, 9, 11, 0.24), transparent 55%);
+  content: '';
+  pointer-events: none;
+}
+
+.page-intro__sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.38) 46%,
+    rgba(255, 255, 255, 0.08) 54%,
+    transparent 66%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transform: translateX(-120%);
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-intro:hover .page-intro__sheen {
+  transform: translateX(120%);
+}
+
+/* Variante senza foto (FAQ): pannello scuro con alone e griglia. */
+.page-intro__art--pattern {
+  background:
+    radial-gradient(circle at 72% 28%, rgba(129, 140, 248, 0.95), transparent 55%),
+    radial-gradient(circle at 22% 82%, rgba(30, 27, 110, 0.9), transparent 60%),
+    var(--grain),
+    #0b0b12;
+}
+
+.page-intro__art--pattern::after {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), transparent 42%);
+}
+
+.page-intro__mesh {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 38px 38px;
+  -webkit-mask-image: radial-gradient(circle at 65% 40%, #000, transparent 78%);
+  mask-image: radial-gradient(circle at 65% 40%, #000, transparent 78%);
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-intro:hover .page-intro__mesh {
+  transform: scale(1.06);
+}
+
+@media (max-width: 899px) {
+  .page-intro {
+    margin-top: 18px;
+    margin-bottom: 30px;
+  }
+
+  .page-intro__art {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (min-width: 900px) {
+  .page-intro--with-art,
+  .page-intro--pattern {
+    grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.78fr);
+    align-items: stretch;
+    gap: clamp(28px, 4vw, 56px);
+  }
+
+  .page-intro__body {
+    align-self: center;
+  }
+
+  .page-intro__art {
+    min-height: 320px;
+    aspect-ratio: auto;
+  }
 }
 
 .site-header {
@@ -4582,4 +4756,222 @@ summary::marker {
     grid-template-areas: 'details stage';
     align-items: center;
   }
+}
+
+/* ==================================================================
+   Matericità: grana sulle superfici, luce al passaggio sulle schede
+   ================================================================== */
+
+.pillar,
+.skill-card,
+.code-card,
+.delivery-option,
+.pricing-table,
+.education-card,
+.blog-article__cta,
+.blog-card,
+.contact-details,
+.service-note {
+  position: relative;
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgba(255, 255, 255, 0.95), transparent 55%),
+    var(--grain),
+    linear-gradient(168deg, #ffffff 0%, #f7f8fb 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(9, 9, 11, 0.04),
+    0 20px 44px -32px rgba(9, 9, 11, 0.32);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.pillar,
+.skill-card,
+.code-card,
+.delivery-option,
+.blog-card {
+  overflow: hidden;
+}
+
+.pillar:hover,
+.pillar:focus-within,
+.skill-card:hover,
+.code-card:hover,
+.delivery-option:hover,
+.blog-card:hover {
+  transform: translateY(-4px);
+  border-color: #c7d2fe;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 2px rgba(9, 9, 11, 0.04),
+    0 26px 52px -28px rgba(79, 70, 229, 0.35);
+}
+
+/* Luce radente in alto a destra che si accende al passaggio. */
+.pillar::after,
+.skill-card::after,
+.code-card::after,
+.delivery-option::after,
+.blog-card::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(360px circle at 80% 0%, rgba(129, 140, 248, 0.18), transparent 62%);
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
+.pillar:hover::after,
+.pillar:focus-within::after,
+.skill-card:hover::after,
+.code-card:hover::after,
+.delivery-option:hover::after,
+.blog-card:hover::after {
+  opacity: 1;
+}
+
+.faq-item {
+  position: relative;
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgba(255, 255, 255, 0.95), transparent 55%),
+    var(--grain),
+    linear-gradient(168deg, #ffffff 0%, #f7f8fb 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(9, 9, 11, 0.04),
+    0 16px 36px -30px rgba(9, 9, 11, 0.3);
+  transition: border-color 200ms ease, box-shadow 200ms ease, background 200ms ease;
+}
+
+.faq-list--home .faq-item {
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgba(255, 255, 255, 0.95), transparent 55%),
+    var(--grain),
+    linear-gradient(168deg, #ffffff 0%, #f7f8fb 100%);
+}
+
+.faq-item:hover,
+.faq-item[open] {
+  border-color: #c7d2fe;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 2px rgba(9, 9, 11, 0.04),
+    0 18px 38px -26px rgba(79, 70, 229, 0.35);
+}
+
+.service-card {
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgba(255, 255, 255, 0.95), transparent 55%),
+    var(--grain),
+    linear-gradient(168deg, #ffffff 0%, #f7f8fb 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(9, 9, 11, 0.04),
+    0 20px 44px -32px rgba(9, 9, 11, 0.32);
+}
+
+.service-card::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at 82% 0%, rgba(129, 140, 248, 0.16), transparent 62%);
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
+.service-card:hover::after,
+.service-card[open]::after {
+  opacity: 1;
+}
+
+.service-card:hover {
+  border-color: #c7d2fe;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 2px rgba(9, 9, 11, 0.04),
+    0 26px 50px -28px rgba(79, 70, 229, 0.32);
+}
+
+/* Schede progetto: cornice morbida, grana e luce che segue il passaggio. */
+.project-art {
+  border: 1px solid rgba(9, 9, 11, 0.08);
+  border-radius: 22px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.75), transparent 55%),
+    var(--grain),
+    #f1f1f4;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 18px 40px -30px rgba(9, 9, 11, 0.4);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.project-art--terra {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.8), transparent 55%),
+    var(--grain),
+    #eef2ff;
+}
+
+.project-art--ru {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.8), transparent 55%),
+    var(--grain),
+    #f4f4f5;
+}
+
+.project-art--amala {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.12), transparent 55%),
+    var(--grain),
+    #211e1d;
+}
+
+.project-art--carta {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.42), transparent 58%),
+    var(--grain),
+    #ececef;
+}
+
+.project-art::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(420px circle at 78% 8%, rgba(255, 255, 255, 0.55), transparent 60%),
+    linear-gradient(115deg, transparent 34%, rgba(255, 255, 255, 0.34) 48%, transparent 62%);
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+.project-card:hover .project-art::after {
+  opacity: 1;
+}
+
+.project-card:hover .project-art {
+  border-color: #c7d2fe;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 28px 50px -28px rgba(79, 70, 229, 0.35);
+}
+
+.cta-panel {
+  background:
+    radial-gradient(ellipse 60% 80% at 85% 10%, rgba(99, 102, 241, 0.45), transparent 60%),
+    var(--grain),
+    #09090b;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 36px 80px -44px rgba(9, 9, 11, 0.65);
+}
+
+.contact-details,
+.service-note {
+  overflow: hidden;
 }

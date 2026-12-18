@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PageHero from '@/components/marketing/PageHero';
 import { articlePath, articles, plainTitle } from '@/lib/articles';
 import { pageMetadata } from '@/lib/seo';
 
@@ -12,13 +13,12 @@ export const metadata = pageMetadata({
 export default function BlogPage() {
   return (
     <>
-      <section className="shell page-intro" data-reveal>
-        <span className="eyebrow">Blog & News</span>
-        <h1 className="display-title">Idee, appunti e <em>novità.</em></h1>
-        <p className="page-intro__copy">
-          Uno spazio per parlare di design, esperienze digitali e progetti pensati intorno alle persone.
-        </p>
-      </section>
+      <PageHero
+        copy={<>Uno spazio per parlare di design, esperienze digitali e progetti pensati intorno alle persone.</>}
+        eyebrow="Blog & News"
+        image={{ src: '/images/articles/intelligenza-artificiale-design.jpg', priority: true }}
+        title={<>Idee, appunti e <em>novità.</em></>}
+      />
 
       <section aria-label="Articoli" className="shell blog-list">
         {/* Ogni scheda viene dal registro: un articolo si scrive in un posto solo. */}

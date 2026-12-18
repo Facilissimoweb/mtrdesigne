@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import ContactForm from '@/components/marketing/ContactForm';
+import PageHero from '@/components/marketing/PageHero';
 import { createWhatsAppLink, PHONE_LINK } from '@/lib/contact';
 import { pageMetadata } from '@/lib/seo';
 
@@ -13,13 +14,12 @@ export const metadata = pageMetadata({
 export default function ContactPage() {
   return (
     <>
-      <section className="shell page-intro" data-reveal>
-        <span className="eyebrow">Parliamone / Contatti</span>
-        <h1 className="display-title">Il prossimo progetto potrebbe <em>iniziare qui.</em></h1>
-        <p className="page-intro__copy">
-          Hai un’idea, una domanda o vuoi capire da dove partire? <strong>Raccontamela: ogni buon progetto comincia con un confronto.</strong>
-        </p>
-      </section>
+      <PageHero
+        copy={<>Hai un’idea, una domanda o vuoi capire da dove partire? <strong>Raccontamela: ogni buon progetto comincia con un confronto.</strong></>}
+        eyebrow="Parliamone / Contatti"
+        image={{ src: '/images/creative-workspace.webp', priority: true }}
+        title={<>Il prossimo progetto potrebbe <em>iniziare qui.</em></>}
+      />
       <section className="shell contact-layout">
         <aside className="contact-details" data-reveal>
           <Image

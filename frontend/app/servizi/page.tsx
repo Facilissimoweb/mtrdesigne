@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import PageHero from '@/components/marketing/PageHero';
 import ServiceList from '@/components/marketing/ServiceList';
 import { pageMetadata } from '@/lib/seo';
 
@@ -13,13 +14,12 @@ export const metadata = pageMetadata({
 export default function ServicesPage() {
   return (
     <>
-      <section className="shell page-intro" data-reveal>
-        <span className="eyebrow">Servizi & Formule</span>
-        <h1 className="display-title">Le idee migliori meritano <em>la forma giusta.</em></h1>
-        <p className="page-intro__copy">
-          Dalla prima intuizione alla presenza online completa, <strong>scegliamo insieme ciò che serve davvero</strong> al tuo progetto.
-        </p>
-      </section>
+      <PageHero
+        copy={<>Dalla prima intuizione alla presenza online completa, <strong>scegliamo insieme ciò che serve davvero</strong> al tuo progetto.</>}
+        eyebrow="Servizi & Formule"
+        image={{ src: '/images/project-planning.webp', priority: true }}
+        title={<>Le idee migliori meritano <em>la forma giusta.</em></>}
+      />
 
       <section className="shell service-section" aria-label="Servizi disponibili">
         <ServiceList />

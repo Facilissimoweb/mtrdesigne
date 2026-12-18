@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import PageHero from '@/components/marketing/PageHero';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -12,13 +13,12 @@ export const metadata = pageMetadata({
 export default function AboutPage() {
   return (
     <>
-      <section className="shell page-intro" data-reveal>
-        <span className="eyebrow">Chi sono & Metodo</span>
-        <h1 className="display-title">Progetto il digitale con <em>sguardo umano.</em></h1>
-        <p className="page-intro__copy">
-          Credo in una tecnologia che <strong>avvicina, semplifica e lascia spazio alle persone</strong>. Per questo unisco sensibilità visiva e pensiero progettuale.
-        </p>
-      </section>
+      <PageHero
+        copy={<>Credo in una tecnologia che <strong>avvicina, semplifica e lascia spazio alle persone</strong>. Per questo unisco sensibilità visiva e pensiero progettuale.</>}
+        eyebrow="Chi sono & Metodo"
+        image={{ src: '/images/mtr-hero.jpg', priority: true }}
+        title={<>Progetto il digitale con <em>sguardo umano.</em></>}
+      />
 
       <section className="shell about-layout">
         <div className="about-art" data-reveal>

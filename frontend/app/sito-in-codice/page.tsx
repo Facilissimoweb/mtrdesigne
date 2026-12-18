@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PageHero from '@/components/marketing/PageHero';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -90,13 +91,12 @@ const comparison = [
 export default function CodeDeliveryPage() {
   return (
     <>
-      <section className="shell page-intro" data-reveal>
-        <span className="eyebrow">Consegna in codice</span>
-        <h1 className="display-title">Il sito è tuo, <em>davvero.</em></h1>
-        <p className="page-intro__copy">
-          Progetto, costruisco e poi <strong>ti consegno tutto</strong>: repository, codice e deploy passano sul tuo account. Da quel momento il sito non dipende più da me per restare online.
-        </p>
-      </section>
+      <PageHero
+        copy={<>Progetto, costruisco e poi <strong>ti consegno tutto</strong>: repository, codice e deploy passano sul tuo account. Da quel momento il sito non dipende più da me per restare online.</>}
+        eyebrow="Consegna in codice"
+        image={{ src: '/images/studio-web-design.webp', priority: true }}
+        title={<>Il sito è tuo, <em>davvero.</em></>}
+      />
 
       <section className="section section--border">
         <div className="shell">

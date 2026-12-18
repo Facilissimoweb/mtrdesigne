@@ -1,3 +1,4 @@
+import PageHero from '@/components/marketing/PageHero';
 import ProjectGrid from '@/components/marketing/ProjectGrid';
 import RuShowcase from '@/components/marketing/RuShowcase';
 import { pageMetadata } from '@/lib/seo';
@@ -12,13 +13,12 @@ export const metadata = pageMetadata({
 export default function ProjectsPage() {
   return (
     <>
-      <section className="shell page-intro" data-reveal>
-        <span className="eyebrow">Portfolio · Casi studio</span>
-        <h1 className="display-title">Progetti pensati per <em>farsi ricordare.</em></h1>
-        <p className="page-intro__copy">
-          Una raccolta di direzioni creative tra esperienze digitali, siti vetrina e identità visive. <strong>Ogni progetto comincia dalle persone a cui si rivolge.</strong>
-        </p>
-      </section>
+      <PageHero
+        copy={<>Una raccolta di direzioni creative tra esperienze digitali, siti vetrina e identità visive. <strong>Ogni progetto comincia dalle persone a cui si rivolge.</strong></>}
+        eyebrow="Portfolio · Casi studio"
+        image={{ src: '/images/visual-design-studio.webp', priority: true }}
+        title={<>Progetti pensati per <em>farsi ricordare.</em></>}
+      />
       <section className="shell feature-section" aria-label="Progetto in evidenza: Rù">
         <RuShowcase />
       </section>
