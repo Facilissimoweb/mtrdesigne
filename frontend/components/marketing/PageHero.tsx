@@ -71,7 +71,7 @@ export default function PageHero({ eyebrow, title, copy, image, fullBleed = fals
 
   if (fullBleed) {
     return (
-      <section className="page-intro w-full overflow-x-clip" data-reveal>
+      <section className="page-intro w-full overflow-x-clip">
         {shapes}
         <div className={`shell ${variantClass}`}>{content}</div>
       </section>
@@ -79,7 +79,7 @@ export default function PageHero({ eyebrow, title, copy, image, fullBleed = fals
   }
 
   return (
-    <section className={`shell page-intro ${variantClass}`} data-reveal>
+    <section className={`shell page-intro ${variantClass}`}>
       {shapes}
       {content}
     </section>
