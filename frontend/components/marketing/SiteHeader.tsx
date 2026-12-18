@@ -121,6 +121,7 @@ export default function SiteHeader() {
             <ReadingPreferencesButton onOpen={closeMenu} />
           </div>
         </nav>
+        <ReadingPreferencesButton className="nav-reading-button" onOpen={closeMenu} />
       </div>
     </header>
   );

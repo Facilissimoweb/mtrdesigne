@@ -1787,6 +1787,26 @@ body.menu-open .chat-widget {
   color: var(--ink);
 }
 
+.reading-preferences-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.reading-preferences-button svg {
+  display: block;
+}
+
+.nav-reading-button {
+  display: none;
+}
+
 .site-footer .cookie-preferences-button:hover {
   color: #fff;
 }
@@ -3415,6 +3435,26 @@ summary::marker {
 
   .menu-toggle {
     display: none;
+  }
+
+  .nav-reading-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--nav-line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--nav-text-strong);
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease;
+  }
+
+  .nav-reading-button:hover,
+  .nav-reading-button:focus-visible {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.35);
   }
 }
 

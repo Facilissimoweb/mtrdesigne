@@ -69,19 +69,14 @@ export default function PageHero({ eyebrow, title, copy, image, fullBleed = fals
     </>
   );
 
-  if (fullBleed) {
-    return (
-      <section className="page-intro w-full overflow-x-clip">
-        {shapes}
-        <div className={`shell ${variantClass}`}>{content}</div>
-      </section>
-    );
-  }
+  const sectionClassName = fullBleed
+    ? 'page-intro w-full overflow-x-clip'
+    : `shell page-intro ${variantClass}`;
 
   return (
-    <section className={`shell page-intro ${variantClass}`}>
+    <section className={sectionClassName}>
       {shapes}
-      {content}
+      {fullBleed ? <div className={`shell ${variantClass}`}>{content}</div> : content}
     </section>
   );
 }

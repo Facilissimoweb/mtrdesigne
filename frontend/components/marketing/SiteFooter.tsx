@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { createWhatsAppLink, PHONE_LINK } from '@/lib/contact';
 import { CookiePreferencesButton } from './CookieConsent';
-import ReadingPreferencesButton from './ReadingPreferencesButton';
 
 const whatsappHref = createWhatsAppLink(
   'Ciao Teresa, arrivo dal sito e vorrei parlare di un possibile progetto.',
@@ -83,7 +82,6 @@ export default function SiteFooter() {
             <Link href="/privacy-policy">Privacy</Link>
             <Link href="/cookie-policy">Cookie</Link>
             <CookiePreferencesButton />
-            <ReadingPreferencesButton />
           </div>
         </div>
       </div>
