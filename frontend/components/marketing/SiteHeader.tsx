@@ -88,8 +88,17 @@ export default function SiteHeader() {
           onClick={() => setMenuOpen((isOpen) => !isOpen)}
           type="button"
         >
-          <span />
-          <span />
+          {menuOpen ? (
+            <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
+              <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
+            </svg>
+          ) : (
+            <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+              <circle cx="12" cy="6" r="1.9" />
+              <circle cx="12" cy="12" r="1.9" />
+              <circle cx="12" cy="18" r="1.9" />
+            </svg>
+          )}
         </button>
         <nav
           aria-label="Navigazione principale"
