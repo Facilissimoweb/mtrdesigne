@@ -16,23 +16,23 @@
 export type HomeGalleryPhoto = {
   src: string;
   alt: string;
-  shape: 'oval' | 'arch' | 'blob' | 'rect';
+  shape: 'oval' | 'arch' | 'blob';
 };
 
 export const homeGallery: HomeGalleryPhoto[] = [
   {
     src: '/images/home/foto-1.webp',
     alt: 'Fioraia che prepara un mazzo di fiori nel suo negozio',
-    shape: 'rect',
+    shape: 'oval',
   },
   {
     src: '/images/home/foto-2.webp',
     alt: 'Gelataia sorridente dietro il bancone della sua gelateria',
-    shape: 'rect',
+    shape: 'blob',
   },
   {
     src: '/images/home/foto-3.webp',
     alt: 'Pizzaiolo sorridente con una pizza davanti al forno della sua pizzeria',
-    shape: 'rect',
+    shape: 'arch',
   },
 ];
