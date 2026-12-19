@@ -135,7 +135,6 @@ export default function Home() {
           <div className="home-gallery">
             {homeGallery.map((photo) => (
               <figure className={`home-gallery__item home-gallery__item--${photo.shape}`} data-reveal key={photo.src}>
-                {photo.label ? <span className="home-gallery__label">{photo.label}</span> : null}
                 <Image
                   alt={photo.alt}
                   className="home-gallery__image"
