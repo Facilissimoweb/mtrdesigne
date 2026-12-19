@@ -1524,6 +1524,28 @@ body.menu-open .chat-widget {
   box-shadow: 0 32px 70px -40px rgba(9, 9, 11, 0.6);
 }
 
+.cta-panel::before {
+  position: absolute;
+  right: clamp(-20px, 2vw, 32px);
+  bottom: -24px;
+  z-index: 0;
+  width: clamp(180px, 26vw, 340px);
+  aspect-ratio: 640 / 657;
+  background: url('/images/brand/chat-mascot.webp') center / contain no-repeat;
+  content: '';
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+@media (max-width: 699px) {
+  .cta-panel::before {
+    right: -36px;
+    bottom: -18px;
+    width: 150px;
+    opacity: 0.16;
+  }
+}
+
 .cta-panel::after {
   position: absolute;
   top: -90px;
@@ -1534,6 +1556,7 @@ body.menu-open .chat-widget {
   border-radius: 50%;
   box-shadow: 0 0 0 35px rgba(250, 214, 67, 0.06), 0 0 0 70px rgba(250, 214, 67, 0.04);
   content: '';
+  pointer-events: none;
 }
 
 .cta-panel__content {
@@ -1590,6 +1613,27 @@ body.menu-open .chat-widget {
   position: absolute;
   pointer-events: none;
   z-index: 0;
+}
+
+.footer-mascot {
+  position: absolute;
+  right: clamp(-30px, 1vw, 12px);
+  bottom: 64px;
+  z-index: 0;
+  width: clamp(220px, 30vw, 420px);
+  height: auto;
+  opacity: 0.14;
+  pointer-events: none;
+  transform: rotate(-4deg);
+}
+
+@media (max-width: 699px) {
+  .footer-mascot {
+    right: -50px;
+    bottom: 36px;
+    width: 210px;
+    opacity: 0.12;
+  }
 }
 
 .site-footer::before {
@@ -3818,6 +3862,20 @@ summary::marker {
   padding: 18px 20px;
   border-bottom: 1px solid var(--line);
   background: #fff;
+}
+
+.chat-panel__heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.chat-panel__mascot {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
 }
 
 .chat-panel__header .eyebrow {

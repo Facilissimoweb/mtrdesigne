@@ -434,9 +434,19 @@ export default function ChatWidget() {
         }}
       >
         <header className="chat-panel__header">
-          <div>
-            <span className="eyebrow">Assistente virtuale</span>
-            <h2 id="chat-panel-title">Parliamone / Contatti</h2>
+          <div className="chat-panel__heading">
+            <Image
+              alt=""
+              aria-hidden="true"
+              className="chat-panel__mascot"
+              height={44}
+              src="/images/brand/chat-mascot.webp"
+              width={44}
+            />
+            <div>
+              <span className="eyebrow">Assistente virtuale</span>
+              <h2 id="chat-panel-title">Parliamone / Contatti</h2>
+            </div>
           </div>
           <button
             aria-label="Chiudi la chat"

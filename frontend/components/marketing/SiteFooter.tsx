@@ -19,6 +19,14 @@ const exploreLinks = [
 export default function SiteFooter() {
   return (
     <footer className="site-footer">
+      <Image
+        alt=""
+        aria-hidden="true"
+        className="footer-mascot"
+        height={657}
+        src="/images/brand/chat-mascot.webp"
+        width={640}
+      />
       <div className="shell footer-wrap">
         <div className="footer-main">
           <div className="footer-brand">
