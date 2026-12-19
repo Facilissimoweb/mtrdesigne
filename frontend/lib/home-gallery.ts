@@ -17,6 +17,8 @@ export type HomeGalleryPhoto = {
   src: string;
   alt: string;
   shape: 'oval' | 'arch' | 'blob';
+  label?: string;
+  clean?: boolean;
 };
 
 export const homeGallery: HomeGalleryPhoto[] = [
@@ -29,6 +31,8 @@ export const homeGallery: HomeGalleryPhoto[] = [
     src: '/images/home/foto-2.webp',
     alt: 'Gelataia sorridente dietro il bancone della sua gelateria',
     shape: 'blob',
+    label: 'GELATERIA',
+    clean: true,
   },
   {
     src: '/images/home/foto-3.webp',

@@ -1130,11 +1130,37 @@ body.menu-open .chat-widget {
   border-radius: 58% 42% 55% 45% / 45% 52% 48% 55%;
 }
 
+.home-gallery__item--clean .home-gallery__image {
+  padding: 0;
+  object-fit: cover;
+}
+
 .home-gallery__image {
   padding: 13%;
   object-fit: contain;
   object-position: center;
   background: var(--surface-muted);
+}
+
+.home-gallery__label {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  z-index: 1;
+  transform: translateX(-50%);
+  padding: 0.35rem 0.9rem;
+  border: 2px solid rgba(55, 48, 163, 0.9);
+  border-radius: 999px;
+  background: var(--sun);
+  color: #3730a3;
+  font-family: var(--font-sans), Inter, system-ui, sans-serif;
+  font-size: clamp(0.7rem, 1.4vw, 1rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px -10px rgba(30, 27, 75, 0.55);
 }
 
 @media (max-width: 899px) {
