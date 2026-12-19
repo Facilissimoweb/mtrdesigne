@@ -606,13 +606,17 @@ textarea:focus-visible {
 }
 
 /*
-  Barra di navigazione viola: sfondo indaco del brand, testi bianchi e accento
-  giallo. Le variabili locali valgono sia per il desktop sia per il pannello
+  Barra di navigazione a due colori: gradiente dal viola d'accento al giallo.
+  I testi restano bianchi sulla parte viola; gli elementi sulla parte gialla
+  (CTA, icona accessibilità, manubrio mobile, contatti del pannello) sono
+  scuri. Le variabili locali valgono sia per il desktop sia per il pannello
   del menu mobile.
 */
 
 .site-header {
-  --nav-bg: #3730a3;
+  --nav-gradient: linear-gradient(102deg, #4f46e5 0%, #574ae2 46%, #7c63d2 72%, #fad643 100%);
+  --nav-gradient-scrolled: linear-gradient(102deg, #4338ca 0%, #4c41d6 46%, #7259c8 72%, #f0c83a 100%);
+  --nav-panel-gradient: linear-gradient(180deg, #4f46e5 0%, #5849e0 40%, #8d70cf 62%, #fad643 82%);
   --nav-line: rgba(255, 255, 255, 0.2);
   --nav-text: rgba(255, 255, 255, 0.82);
   --nav-text-strong: #ffffff;
@@ -622,19 +626,19 @@ textarea:focus-visible {
   z-index: 20;
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   backdrop-filter: blur(16px) saturate(140%);
-  transition: background 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  transition: box-shadow 220ms ease, border-color 220ms ease;
   border-bottom: 1px solid var(--nav-line);
-  background: rgba(55, 48, 163, 0.96);
+  background: var(--nav-gradient);
   color: var(--nav-text-strong);
   box-shadow: none;
 }
 
 .site-header :focus-visible {
-  outline-color: var(--nav-accent);
+  outline-color: currentColor;
 }
 
 .site-header--scrolled {
-  background: rgba(49, 46, 129, 0.98);
+  background: var(--nav-gradient-scrolled);
   box-shadow: 0 14px 34px -22px rgba(30, 27, 75, 0.7);
 }
 
@@ -694,10 +698,10 @@ textarea:focus-visible {
 }
 
 /*
-  Menu telefono: pannello scuro a tutta altezza sotto la barra, voci in sans
-  moderno con numero indice e contatti rapidi in fondo. Si apre con slide +
-  fade, si chiude con Esc, con un link o quando il viewport torna alla
-  larghezza desktop.
+  Menu telefono: pannello a tutta altezza sotto la barra, dal viola in alto al
+  giallo in basso, voci in sans moderno con numero indice e contatti rapidi
+  scuri in fondo. Si apre con slide + fade, si chiude con Esc, con un link o
+  quando il viewport torna alla larghezza desktop.
 */
 
 .nav-menu {
@@ -713,9 +717,7 @@ textarea:focus-visible {
   overflow-y: auto;
   overscroll-behavior: contain;
   border-top: 1px solid var(--nav-line);
-  background:
-    radial-gradient(70% 45% at 100% 0%, rgba(250, 214, 67, 0.14), transparent 70%),
-    var(--nav-bg);
+  background: var(--nav-panel-gradient);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-10px);
@@ -730,7 +732,6 @@ textarea:focus-visible {
 }
 
 .site-header--menu-open {
-  background: var(--nav-bg);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
@@ -833,25 +834,25 @@ body.menu-open .chat-widget {
   gap: 14px;
   width: 100%;
   padding: 15px 22px;
-  border: 1px solid var(--sun);
+  border: 1px solid var(--ink);
   border-radius: 999px;
-  background: var(--sun);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--sun);
   font-size: 0.9rem;
   font-weight: 650;
   letter-spacing: 0;
   text-transform: none;
-  box-shadow: 0 12px 26px -16px rgba(250, 214, 67, 0.7);
+  box-shadow: 0 12px 26px -16px rgba(9, 9, 11, 0.6);
   transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms ease, border-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
 }
 
 .nav-cta:hover,
 .nav-cta:focus-visible {
   transform: translateY(-2px);
-  color: var(--ink);
-  border-color: var(--sun-light);
-  background: var(--sun-light);
-  box-shadow: 0 14px 28px -16px rgba(250, 214, 67, 0.85);
+  color: var(--sun-light);
+  border-color: #27272a;
+  background: #18181b;
+  box-shadow: 0 14px 28px -16px rgba(9, 9, 11, 0.7);
 }
 
 .nav-menu__contact {
@@ -861,13 +862,13 @@ body.menu-open .chat-widget {
   gap: 10px 18px;
   margin-top: auto;
   padding-top: 20px;
-  border-top: 1px solid var(--nav-line);
+  border-top: 1px solid rgba(9, 9, 11, 0.22);
 }
 
 .nav-menu__contact p {
   flex-basis: 100%;
   margin: 0;
-  color: var(--nav-text);
+  color: rgba(9, 9, 11, 0.75);
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -879,7 +880,7 @@ body.menu-open .chat-widget {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--nav-text-strong);
+  color: var(--ink);
   cursor: pointer;
   font: inherit;
   font-size: 0.86rem;
@@ -892,7 +893,7 @@ body.menu-open .chat-widget {
 .nav-menu__contact button:hover,
 .nav-menu__contact a:focus-visible,
 .nav-menu__contact button:focus-visible {
-  color: var(--nav-accent);
+  color: #3730a3;
 }
 
 .menu-toggle {
@@ -905,7 +906,7 @@ body.menu-open .chat-widget {
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: var(--nav-text-strong);
+  color: var(--ink);
   transition: transform 180ms ease, opacity 180ms ease;
 }
 
@@ -1910,7 +1911,7 @@ body.menu-open .chat-widget {
 }
 
 .nav-menu__contact .reading-preferences-button {
-  color: var(--sun);
+  color: var(--ink);
 }
 
 .cookie-banner__logo {
@@ -3510,12 +3511,12 @@ summary::marker {
   }
 
   .nav-cta[aria-current='page'] {
-    color: var(--ink);
-    border-color: var(--sun-light);
-    background: var(--sun-light);
+    color: #3730a3;
+    border-color: #ffffff;
+    background: #ffffff;
   }
 
-    .menu-toggle {
+  .menu-toggle {
     display: none;
   }
 
@@ -3525,18 +3526,18 @@ summary::marker {
     justify-content: center;
     width: 36px;
     height: 36px;
-    border: 1px solid rgba(250, 214, 67, 0.45);
+    border: 1px solid rgba(9, 9, 11, 0.45);
     border-radius: 999px;
-    background: rgba(250, 214, 67, 0.12);
-    color: var(--sun);
+    background: rgba(255, 255, 255, 0.28);
+    color: var(--ink);
     cursor: pointer;
     transition: background 160ms ease, border-color 160ms ease;
   }
 
   .nav-reading-button:hover,
   .nav-reading-button:focus-visible {
-    background: rgba(250, 214, 67, 0.2);
-    border-color: rgba(250, 214, 67, 0.65);
+    background: rgba(255, 255, 255, 0.5);
+    border-color: rgba(9, 9, 11, 0.7);
   }
 }
 
