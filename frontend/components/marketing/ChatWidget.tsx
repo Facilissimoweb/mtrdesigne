@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { resolveLinkHref, resolvePageHref } from '@/lib/chatLinks';
@@ -525,10 +526,14 @@ export default function ChatWidget() {
           ref={toggleRef}
           type="button"
         >
-          <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
-            <path d="M4.5 5.5h15v11h-8l-5.5 3v-14Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.7" />
-            <path d="M8 9.5h8M8 13h5" stroke="currentColor" strokeLinecap="round" strokeWidth="1.7" />
-          </svg>
+          <Image
+            alt=""
+            aria-hidden="true"
+            className="chat-widget__toggle-image"
+            height={64}
+            src="/images/brand/chat-tipo-mio.webp"
+            width={64}
+          />
         </button>
       </div>
     </div>
