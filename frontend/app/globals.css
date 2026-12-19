@@ -1130,16 +1130,14 @@ body.menu-open .chat-widget {
   border-radius: 58% 42% 55% 45% / 45% 52% 48% 55%;
 }
 
-.home-gallery__item--clean .home-gallery__image {
-  padding: 0;
-  object-fit: cover;
+.home-gallery__item--petal {
+  aspect-ratio: 2 / 3;
+  border-radius: 64% 36% 48% 52% / 42% 38% 62% 58%;
 }
 
 .home-gallery__image {
-  padding: 13%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
-  background: var(--surface-muted);
 }
 
 .home-gallery__label {
